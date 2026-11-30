@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://stefanomaurri.github.io/sitemap.php
+Sitemap: https://stefanomaurri.github.io/sitemap.xml
