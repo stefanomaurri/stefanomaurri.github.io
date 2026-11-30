@@ -1,0 +1,31 @@
+table.menu{
+height:8px;
+width:100%;
+border-collapse : collapse;
+}
+table.menu td{
+background-image: url(05_sfondo_menu.gif);
+background-repeat: repeat-x;
+background-position: bottom left;
+color:black;
+font-family:Arial;
+font-weight:bold;
+font-size:11px;
+text-align:center;
+padding:2px 2px 2px 2px;
+border-right:1px solid #CCCCCC;
+border-left:1px solid #CCCCCC;
+border-top:1px solid #CCCCCC;
+}
+table.menu td a{
+color:red;
+font-family:Arial;
+font-weight:bold;
+font-size:11px;
+text-decoration:none;
+display:block;
+width:100%;
+}
+table.menu td a:hover{
+color:black;
+}

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Svegliati e Sogna 2017 - di Stefano Maurri - Riduzione video della multiproiezione originaria effettuata mediante videoproiezione e sistema laser RGB autocostruito.">
+    <meta name="robots" content="index, follow">
+    <meta content="Stefano" name="author">
+    
+    <link rel="canonical" href="https://freecluster.eu/ses2017/">
+    <link rel="icon" type="image/vnd.icon" href="icons8-film-30.png">
+    
+    <title>Svegliati e Sogna 2017 | Stefano Maurri</title>
+
+    <style>
+        /* Contenitore principale tra i due righi di testo */
+        .gallery-container {
+            display: flex;
+            justify-content: space-between; /* Spinge gli elementi ai lati opposti */
+            padding: 20px 50px;             /* 50px di spazio a sinistra e a destra */
+            gap: 20px;                      /* Spazio minimo tra le foto se la pagina si stringe */
+            flex-wrap: wrap;                /* Permette alle foto di andare a capo su schermi molto piccoli */
+        }
+
+        /* Struttura che contiene la foto e il rispettivo commento */
+        .gallery-item {
+            margin: 0;
+            width: 440px;                   /* Forza la larghezza richiesta */
+            max-width: 100%;                /* Impedisce di uscire dallo schermo su dispositivi mobili */
+            text-align: center;             /* Centra il testo del commento sotto la foto */
+        }
+
+        /* Stile delle immagini */
+        .gallery-item img {
+            width: 100%;                    /* Adatta l'immagine alla larghezza del contenitore (440px) */
+            height: auto;                   /* Mantiene le proporzioni originali (diventerà 440x293) */
+            cursor: pointer;                /* Mostra la manina al passaggio del mouse */
+            transition: opacity 0.2s;
+        }
+
+        .gallery-item img:hover {
+            opacity: 0.9;                   /* Piccolo effetto visivo al passaggio del mouse */
+        }
+
+        /* Stile del commento sotto la foto */
+        .gallery-item figcaption {
+            margin-top: 10px;
+            font-family: sans-serif;
+            font-size: 14px;
+            color: #333;
+        }
+
+        /* Stile del Pop-up nativo (Dialog) */
+        dialog {
+            border: none;
+            border-radius: 8px;
+            padding: 0;
+            max-width: 90vw;
+            max-height: 90vh;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Sfondo oscurato quando il pop-up è aperto */
+        dialog::backdrop {
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        /* Immagine dentro il pop-up (grandezza naturale) */
+        dialog img {
+            display: block;
+            max-width: 1200px;              /* Larghezza massima originale */
+            width: 100%;                    /* Si rimpicciolisce solo se lo schermo è più piccolo di 1200px */
+            height: auto;
+        }
+
+        /* Contenitore interno del pop-up necessario per posizionare la crocetta */
+        .dialog-content {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Stile del pulsante di chiusura (crocetta) */
+        .close-btn {
+            position: absolute;
+            top: 15px;                  /* Distanza dal bordo superiore della foto */
+            right: 15px;                /* Distanza dal bordo destro della foto */
+            background: rgba(0, 0, 0, 0.7); /* Sfondo nero semi-trasparente per farla risaltare */
+            color: white;               /* Colore della X */
+            border: none;
+            border-radius: 50%;         /* Rende il pulsante circolare */
+            width: 36px;
+            height: 36px;
+            font-size: 24px;            /* Grandezza della X */
+            line-height: 32px;          /* Allinea la X verticalmente */
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, transform 0.1s;
+            z-index: 10;                /* Rimane sempre sopra l'immagine */
+        }
+
+        /* Effetto visivo quando si passa il mouse sopra la crocetta */
+        .close-btn:hover {
+            background: rgba(0, 0, 0, 0.9);
+            transform: scale(1.05);     /* Si ingrandisce leggermente */
+        }
+		
+/* Stile per la tabella validata */
+.tabella-custom {
+    text-align: left;
+    width: 900px;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    border-collapse: separate; /* Assicura il funzionamento di border-spacing */
+    border-spacing: 2px;       /* Sostituisce cellspacing="2" */
+}
+
+/* Stile per le celle (sostituisce cellpadding="2") */
+.tabella-custom td, .tabella-custom th {
+    padding: 2px;
+}
+
+/* Stile per eliminare il bordo dagli iframe */
+.tabella-custom iframe {
+    border: 0;                 /* Sostituisce frameborder="0" */
+}
+		
+		
+    </style>
+</head>
+<body style="color: rgb(0, 0, 0); background-color: rgb(255, 204, 102); font-family: sans-serif; margin: 0; padding: 0;">
+
+    <main>
+        <!-- Intestazione con immagine banner -->
+        <table style="text-align: left; width: 100%; margin-left: auto; margin-right: auto; background-color: black; border-collapse: collapse;">
+            <tbody>
+                <tr>
+                    <td style="vertical-align: top; text-align: center;">
+                        <img style="width: 1000px; height: 135px; max-width: 100%; height: auto;" alt="header" src="Header_06.png">
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <br>
+
+        <!-- Testo introduttivo poetico -->
+        <div style="font-family: serif; text-align: center; font-size: 1.3em; font-style: italic;">
+            <br>Le Cose Mute vivono nella maniera più intensa<br>
+            sotto l'incanto della Musica:<br>
+            Essa rende sensibili le dimensioni.<br>
+        </div>
+        <br>
+
+        <!-- Pulsante di controllo Info -->
+        <div style="text-align: center;">
+            <button type="submit" onclick="myFunction()" style="padding: 8px 16px; font-size: 1em; cursor: pointer;">Visualizza o Nascondi le Info</button>
+        </div>
+
+        <!-- Sezione informativa a comparsa -->
+        <div style="display: none; padding: 0 20px;" id="myDIV">
+            <br>
+            <div style="text-align: center; font-size: 1.5em; font-weight: bold;">
+                Svegliati e Sogna: le origini e la evoluzione<br>
+            </div>
+            <br>
+<!-- fine 1 -->
+            <div style="font-family: serif; text-align: justify; font-size: 1.1em; max-width: 1000px; margin: 0 auto; line-height: 1.4;">
+                A seguito di una precedente esperienza intitolata "Musica Mente Immagini" presentata nel 1987,
+                parte immediatamente il progetto "Svegliati e Sogna" che si concretizza
+                in una performance multimediale fatta di Musica, Proiezioni, Laser-Art
+                ed altri eventi controllati da computer.&nbsp;
+                Dopo oltre 2 anni di preparazione, il 28 maggio 1990, "Svegliati e
+                Sogna" sarà proiettata nella sala "Spaziouno" di Firenze.<br>
+                <br>
+                Nel 2017, la realizzazione di un aggiornato sistema Laser RGB
+                attraverso un sistema hardware / software in grado di integrare
+                proiezioni video e laser sincrone, mi ha sfidato ad esplorare le possibili
+                potenzialità espressive attraverso questa successiva "Svegliati e Sogna 2017".
+				<br>&nbsp;
+                <!-- BLOCCO IMMAGINI GALLERIA -->
+                <div class="gallery-container">
+                    <!-- Prima Foto (Sinistra) -->
+                    <figure class="gallery-item">
+                        <img src="F1.jpg" alt="Descrizione foto 1" onclick="openPopup('F1.jpg')">
+                        <figcaption>Il sistema di scansione laser che ho realizzato. (click per aprire)</figcaption>
+                    </figure>
+
+                    <!-- Seconda Foto (Destra) -->
+                    <figure class="gallery-item">
+                        <img src="F2.jpg" alt="Descrizione foto 2" onclick="openPopup('F2.jpg')">
+                        <figcaption>Setup per la ripresa degli interventi laser. (click per aprire)</figcaption>
+                    </figure>
+                </div>
+                <!-- FINE BLOCCO IMMAGINI GALLERIA -->
+                <br>
+                Considerato che questa multivisione necessita di spazi adeguati e di
+                un rilevante impegno per la necessaria installazione, all'inizio del
+                2025 ho pensato di realizzarne una riduzione video il più fedele
+                possibile all'originale.&nbsp; E' costituita da 9 video supportati da
+                altrettante tracce musicali da me composte, abbinate ai relativi
+                filmati di materiale selezionato o creato per l' occasione.&nbsp; Ogni
+                video, è stato necessariamente integrato sovrapponendo, in fase di editing, la
+                ripresa video del relativo intervento laser, così come presentato nella esecuzione della multivisione.<br>
+                <br>
+                Tra le immagini proposte, segnalo miniature tratte da rari
+                esemplari di "Tacuinum Sanitatis", manoscritti medievali di scienza
+                medica che descrivevano - anche a favore di analfabeti - le proprietà
+                curative di ortaggi, spezie, cibi, ma anche l' influenza sull' umore
+                delle stagioni, degli eventi naturali e aspetti del comportamento.<br>
+                <br>
+                Altro tema musicale dedica la sua parte video a sorprendenti immagini di pollini vegetali osservati al microscopio.<br>
+                <br>
+                Una traccia video è riservata agli incredibili panorami della
+                Patagonia ed al suo mitico Cerro Torre: obelisco di granito con la cima
+                perennemente ricoperta da un enorme cappello di ghiaccio, vetta eletta
+                come la più difficile da scalare al mondo.<br>
+                <br>
+                Un altro dei temi proposti mostra, attraverso una selezione
+                estratta dal documentario "Cave of forgotten dreams" di Werner Herzog,
+                la grotta di Chauvet, scoperta in Francia nel 1994.&nbsp; Con le sue pitture rupestri risalenti al paleolitico superiore
+                (circa 30000 anni fa), i glifi della grotta di Chauvet sono considerati tra i più antichi
+                esempi di arte preistorica.<br>
+                <br>
+                Un ulteriore tema video che voglio segnalare propone immagini dalla foresta pluviale amazzonica.<br>
+                <br>
+                Nella sua versione nativa, questa multivisione è proiettata su
+                grande schermo in una unica soluzione della durata di circa 45 minuti.<br>
+                Purtroppo la registrazione in video degli interventi laser - spesso - non è
+                in grado di riprodurre fedelmente i colori percepiti durante la esecuzione
+                reale (a causa della estrema dinamica dell' intensità luminosa) né di
+                supportare la più elevata velocità di scansione del laser, né di
+                sostituirsi alla umana "persistenza delle immagini nella retina" quando
+                la velocità di scansione è modesta.<br>
+                Nonostante questo, sono certo che questa rappresentazione
+                filmata, risulti un buon compromesso che permette di cogliere tutto lo
+                "spirito", l' "anima" della proposta.<br>
+                <br>
+                Raccomando la esecuzione "full screen" e, naturalmente, l'utilizzo di un buon impianto audio.
+            </div>
+            
+            <div style="text-align: center; font-size: 1.2em;"><br>Buona visione<br></div>
+        </div>
+        <br>
+<!-- fine 2 -->
+        <!-- Tabella contenente i 9 video di Vimeo -->
+<table class="tabella-custom">            <tbody>
+                <tr>
+                    <td>
+                        <div style="padding: 75% 0pt 0pt; position: relative;">
+                            <iframe src="https://player.vimeo.com/video/1047521004?h=e22f485574&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" style="position: absolute; top: 0pt; left: 0pt; width: 100%; height: 100%;" title="Svegliati e Sogna 2017 - 01 - L' Origine" ></iframe>
+                        </div>
+                        <script src="https://vimeo.com"></script><br>
+                    </td>
+                    <td style="vertical-align: top;">
+                        <div style="padding: 75% 0pt 0pt; position: relative;">
+                            <iframe src="https://player.vimeo.com/video/1047521033?h=390885a394&amp;title=1&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" style="position: absolute; top: 0pt; left: 0pt; width: 100%; height: 100%;" title="Svegliati e Sogna 2017 - 02 - La favola ritrovata" ></iframe>
+                        </div>
+                        <script src="https://vimeo.com"></script><br>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="vertical-align: top;">
+                        <div style="padding: 75% 0pt 0pt; position: relative;">
+                            <iframe src="https://player.vimeo.com/video/1047521090?h=69242023ae&amp;title=1&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" style="position: absolute; top: 0pt; left: 0pt; width: 100%; height: 100%;" title="Svegliati e Sogna 2017 - 03 - Ciò che si vede, è" ></iframe>
+                        </div>
+                        <script src="https://vimeo.com"></script><br>
+                    </td>
+                    <td style="vertical-align: top;">
+                        <div style="padding: 75% 0pt 0pt; position: relative;">
+                            <iframe src="https://player.vimeo.com/video/1047521120?h=3a74f6a97e&amp;title=1&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" style="position: absolute; top: 0pt; left: 0pt; width: 100%; height: 100%;" title="Svegliati e Sogna 2017 - 04 - Il Volo, parte I" ></iframe>
+                        </div>
+                        <script src="https://vimeo.com"></script><br>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="vertical-align: top;">
+                        <div style="padding: 75% 0pt 0pt; position: relative;">
+                            <iframe src="https://player.vimeo.com/video/1047521175?h=b66a46dd9e&amp;title=1&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" style="position: absolute; top: 0pt; left: 0pt; width: 100%; height: 100%;" title="Svegliati e Sogna 2017 - 05 - Autunno" ></iframe>
+                        </div>
+                        <script src="https://vimeo.com"></script><br>
+                    </td>
+                    <td style="vertical-align: top;">
+                        <div style="padding: 75% 0pt 0pt; position: relative;">
+                            <iframe src="https://player.vimeo.com/video/1047521210?h=06b32d57aa&amp;title=1&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" style="position: absolute; top: 0pt; left: 0pt; width: 100%; height: 100%;" title="Svegliati e Sogna 2017 - 06 - Equilibrio" ></iframe>
+                        </div>
+                        <script src="https://vimeo.com"></script><br>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="vertical-align: top;">
+                        <div style="padding: 75% 0pt 0pt; position: relative;">
+                            <iframe src="https://player.vimeo.com/video/1047521245?h=8b7a4c4a4c&amp;title=1&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" style="position: absolute; top: 0pt; left: 0pt; width: 100%; height: 100%;" title="Svegliati e Sogna 2017 - 07 - L' Età del Fuoco" ></iframe>
+                        </div>
+                        <script src="https://vimeo.com"></script><br>
+                    </td>
+                    <td style="vertical-align: top;">
+                        <div style="padding: 75% 0pt 0pt; position: relative;">
+                            <iframe src="https://player.vimeo.com/video/1047521294?h=f06d4dd489&amp;title=1&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" style="position: absolute; top: 0pt; left: 0pt; width: 100%; height: 100%;" title="Svegliati e Sogna 2017 - 08 - Profondo" ></iframe>
+                        </div>
+                        <script src="https://vimeo.com"></script><br>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="vertical-align: top;">
+                        <div style="padding: 75% 0pt 0pt; position: relative;">
+                            <iframe src="https://player.vimeo.com/video/1047521323?h=b88e41b377&amp;title=1&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" style="position: absolute; top: 0pt; left: 0pt; width: 100%; height: 100%;" title="Svegliati e Sogna 2017 - 09 - Il Volo, parte II" ></iframe>
+                        </div>
+                        <script src="https://vimeo.com"></script><br>
+                    </td>
+                    <td style="vertical-align: top;"><br>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <br>
+    </main>
+
+    <footer style="text-align: center; padding: 20px 0;">
+        I "<b>Progetti Speciali</b>" in area Synth: &nbsp;<a href="../synth/pms/pms.html">Sequencer </a> - <a href="../synth/vco/vco.html">Doppio VCO </a> - <a href="../synth/shifter/shifter.html">Phaser </a> - <a href="../synth/wavefolder/wavefolder.html">Wavefolder </a> - <a href="../synth/tunoise/tunoise.html">TuNoise </a>
+    </footer>
+    <footer style="text-align: center; padding: 20px 0;">
+        &copy; Stefano Maurri 2026 &nbsp;/ &nbsp; <a href="https://black-cloud.freecluster.eu/">Home</a>
+    </footer>
+
+    <!-- Struttura del Pop-up con pulsante di chiusura -->
+    <dialog id="photo-dialog">
+        <div class="dialog-content">
+            <button class="close-btn" onclick="document.getElementById('photo-dialog').close()">&times;</button>
+            <img id="popup-img" src="-" alt="Foto ingrandita" onclick="document.getElementById('photo-dialog').close()">
+        </div>
+    </dialog>
+
+    <!-- Funzioni di gestione della pagina -->
+    <script>
+        const dialog = document.getElementById('photo-dialog');
+        const popupImg = document.getElementById('popup-img');
+
+        // Gestione apertura Popup nativo delle immagini
+        function openPopup(imageSrc) {
+            popupImg.src = imageSrc; 
+            dialog.showModal();      
+        }
+
+        // Mostra o nasconde la sezione info (myDIV)
+        function myFunction() {
+            var x = document.getElementById("myDIV");
+            if (x.style.display === "none") {
+                x.style.display = "block";
+            } else {
+                x.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
+
