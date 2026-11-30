@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Schemi elettrici e documentazione per l'autocostruzione del Sequencer Analogico (PMS) per synth modulare di Stefano Maurri.">
+    <link rel="canonical" href="https://black-cloud.freecluster.eu/synth/pms/pms.html">
+    <link rel="icon" type="image/vnd.icon" href="../circuit.png">
+    <title>Diy Sequencer Circuit | Stefano Maurri</title>
+    <meta name="author" content="Stefano">
+    <style>
+        /* STILI GLOBALI VALIDATI */
+        body {
+            background-color: #000000;
+            color: #FFFFFF;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        /* CONTENITORE PRINCIPALE (EX TABELLA) */
+        .main-container {
+            max-width: 1024px;
+            margin: 0 auto;
+            background: url("../icons/STUCCO_S_n_v.gif") repeat;
+            border: 1px solid #ffffff;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* FORMATTAZIONE TESTI */
+        .title-cyan {
+            color: #008080;
+            font-size: 2.5em;
+            text-align: center;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle-darkred {
+            color: #800000;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .heading-section {
+            color: #800000;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: justify;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+.text-blue {
+    color: #0000ff;
+    font-size: 1.2em;
+    text-align: justify;
+    font-family: serif;
+    line-height: 1.2;
+}
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* IMMAGINI RESPONSIVE */
+        .responsive-img {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .img-header { width: 870px; }
+        .img-panel { width: 799px; }
+
+        /* STRUTTURE ELENCHI */
+        .index-list {
+            color: #800000;
+            font-weight: bold;
+            font-size: 1.15em;
+            line-height: 1.6;
+            padding-left: 20px;
+        }
+        
+        .index-list a {
+            color: #800000;
+            text-decoration: none;
+        }
+        
+        .index-list a:hover {
+            text-decoration: underline;
+        }
+
+        .features-list {
+            color: #000000;
+            font-size: 1.15em;
+            line-height: 1.5;
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* TABELLE STRUTTURATE E VALIDE */
+        .components-table {
+            width: 90%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            color: #000000;
+            background-color: #ffffff;
+        }
+        
+        .components-table th, .components-table td {
+            border: 1px solid #000000;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .components-table th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        
+        .components-table td:first-child {
+            width: 10%;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>DIY SEQUENCER CIRCUIT</h1>
+
+    <main class="main-container">
+        
+        <p class="title-cyan">PICMICRO MUSIC SEQUENCER</p>
+        
+        <p class="subtitle-darkred">
+            Modulo sequencer con spiccate attitudini live per sintetizzatori analogici dotati di vco lineari
+        </p>
+        
+        <p class="subtitle-darkred">con PIC16F876</p>
+        
+        <div class="text-center">
+            <img class="responsive-img img-header" alt="PICMICRO Music Sequencer Front" src="gfx/00_IMG_PMS_0718_870.jpg" width="870" height="462">
+        </div>
+
+        <p class="heading-section">Introduzione</p>
+        
+        <p class="text-blue">
+            Midi? grande, niente da dire. La possibilità di programmare minuti, ore di musica (e audio!) su più tracce, a suo tempo mi rese euforico, e (oltre alla mancanza di spazio) fu il motivo principale che mi spinse a gettare nel cassonetto il vecchio sequencer analogico, un dinosauro autocostruito che, più che alla “Crystal Machine” di Tim Blake, somigliava alla consolle di una centrale atomica russa dei tempi della guerra fredda.<br>
+            Col tempo, però, iniziò ad assalirmi il sospetto che, con tutto il rispetto per le sconfinate prestazioni dei nuovi sistemi, ora mancasse qualcosa di fondamentale: la possibilità di smanettare qua e là, modificando in tempo reale i loop senza aver preparato niente prima. Insomma, sfruttando le prerogative dell’analogico, avere anche la possibilità di patchare cavi, premere bottoni e girare manopole per sentire cosa viene fuori piuttosto che programmare sempre e tutto davanti al monitor. Come avrete modo di valutare presto, questo progetto non ripropone il “solito” sequencer da 8 step realizzato con un NE555, un 4017 ed una fila di potenziometri. Per le sue caratteristiche è piuttosto una macchina che ha l’aspirazione di integrarsi con il miglior set di moduli che potete avete sotto mano.
+        </p>
+
+        <p class="text-blue">
+            Inoltre…<br>
+            Con questo progetto ho iniziato ad espandere il mio synth analogico con una ulteriore fila di pannelli. I moduli qui presentati occupano 39 cm di larghezza. In seguito ho completato la fila con altri moduli la cui descrizione è disponibile seguendo i collegamenti a fondo pagina.<br>
+            Questo articolo riguarda in modo principale gli appassionati di musica elettronica, ma attenzione, come spesso succede anche altri potrebbero trovare informazioni interessanti. Un esempio: dopo aver superato svariate difficoltà nello sviluppo di questo progetto, per non “azzopparlo” mi sono convinto a cercare un sistema (coordinando l’estetica con quella del mio synth) per realizzare i pannelli di controllo con un buon livello qualitativo. Sono piuttosto orgoglioso del risultato. Se volete realizzare un pannello per il vostro progetto potete provare a dare una occhiata a come ho fatto qui. Perché no? Subito.
+        </p>
+
+        <p class="heading-section">Descrizione</p>
+
+        <p class="text-blue">
+            A costo di apparire eccentrico, inizio l’esposizione di questo progetto con la realizzazione del pannello di comando “logica”. Tra l’altro devo sottolineare che immaginare in dettaglio i comandi mi ha aiutato non poco nel compito di scrivere il codice per la MCU non tralasciando funzionalità che, poi, avrei dovuto implementare in seguito, magari modificando l’hardware. Dopo molte correzioni di rotta, ecco qua:
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Pannello di comando Logica" src="gfx/01_PAN_PANNELLO_COMANDI_08-v2.jpg" width="799" height="367">
+        </div>
+        <p class="text-blue">
+            Il pannello può essere forato incollandoci sopra una copia della stampa che abbiamo visto in precedenza (prima di forare controllate la corrispondenza con la posizione dei pulsanti sul master del PCB… con i driver delle stampanti non si sa mai)<br>
+            Ma come “serigrafarlo”? Dopo molte ipotesi e qualche test, ecco il sistema che ho adoperato. Ho stampato la grafica del pannello con una buona stampante laser a colori su etichette autoadesive giganti, formato A4 (MISCO Cod. 0B80 AVERY JAMFREE ADDRESSING LABELS). Risultato eccellente. Facendo aderire l’etichettona sul pannello già forato però, rimaneva il problema di come forare in modo perfetto l’etichetta. Infatti, se per i potenziometri e per i Jack il problema non esiste (il foro è nascosto dal dado di fissaggio), per i numerosissimi pulsanti e led è stato necessario cercare un modo per forare al diametro desiderato e senza sbavature il foglio già stampato, prima di farlo aderire. Ecco qua:<br>
+            Ho imbullonato saldamente da un lato due scarti di lastrina in alluminio piuttosto spessa uno sull’altro. Poi li ho forati dal lato “libero” con le punte opportune (il foro deve essere comunque di diametro leggermente maggiore rispetto a quello corrispondente già praticato sul pannello)
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Foratura pannello" src="gfx/02_IMG_PAN_FOR_0696_799.JPG" width="799" height="383">
+        </div>
+
+        <p class="text-blue">
+            Si prende poi un foglio di carta trasparente da ricalco e si fissa sopra la stampa per proteggerla. A questo punto si inserisce il tutto all’interno delle lastrine, si centra il foro stringendole (il foglio rimane bloccato all’interno) e con una lima tonda appuntita si sfonda il foro e si insiste sulla circonferenza fino a consumare tutta la carta ed aver ottenuto un foro perfetto.<br>
+            Al termine della foratura si toglie la pellicola di protezione e si fa aderire la nostra stampa-etichetta, centrandola perfettamente sui fori del pannello. Premere bene ma senza strofinare per non rovinare la stampa.<br>
+            Quindi si rifila l’eccesso di carta ai bordi e si protegge con almeno un paio di mani (la prima molto leggera) di vernice trasparente spray opaca a rapida essiccazione. Io ho adoperato “Professional Color - Incolore Opaco Special” acquistato da OBI.
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Attrezzo foratura" src="gfx/03_IMG_PAN_FOR_0692_0695_799.jpg" width="799" height="292">
+        </div>
+
+        <p class="text-blue">
+            Ecco il risultato finito del pannello. Questo sistema ha anche la interessante caratteristica di poter nascondere (como è capitato di fare a me) eventuali fori “fantasma” dietro l’etichetta. Le grafiche in alta risoluzione di questo pannello, dell’altro e quelle utili per la foratura le potete trovare, insieme a tutto ciò che è utile scaricare, in fondo all’articolo.<br>
+            È il momento di iniziare ad entrare nel merito del progetto.
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Risultato finale pannello" src="gfx/04_IMG_PAN_PMS_799.jpg" width="799" height="355">
+        </div>
+
+        <!-- Sezione Indice (Validata con elenco semantico strutturato) -->
+        <p class="heading-section" style="font-size: x-large;">Indice</p>
+        <ol class="index-list">
+            <li><a href="#sec1">Ma cos’è un sequencer analogico?</a></li>
+            <li><a href="#sec2">Da solo suona?</a></li>
+            <li><a href="#sec3">Caratteristiche di PICMICRO MUSIC SEQUENCER</a></li>
+            <li><a href="#sec4">PCB1: Power Supply: +5, +9, -9, -3</a></li>
+            <li><a href="#sec5">PCB2: Pitch Monitor Board</a></li>
+            <li><a href="#sec6">PCB3: Step Monitor Board</a></li>
+            <li><a href="#sec7">PCB4: Pannello Comandi</a></li>
+            <li><a href="#sec8">PCB5: Mainboard</a></li>
+            <li><a href="#sec9">Assemblaggio dei PCB dietro al pannello “Logica”</a></li>
+            <li><a href="#sec10">PCB6: Clock Control</a></li>
+            <li><a href="#sec11">PCB7 &amp; PCB8: Output Board + cablaggio</a></li>
+            <li><a href="#sec12">PCB9: Modulo Linear Glide</a></li>
+            <li><a href="#sec13">Guida Sintetica</a></li>
+            <li><a href="#sec14">Area download</a></li>
+        </ol>
+        <p id="sec1" class="heading-section">1. Ma cos’è un sequencer analogico?</p>
+        <p class="text-blue">
+            …preambolo inutile per gli irriducibili del settore ma che può almeno soddisfare un minimo di curiosità in tutti gli altri.<br>
+            Nella CV (Control Voltage) Music (i sintetizzatori analogici, per intendersi), il sequencer serve a creare una sequenza di tensioni (STEP) che, applicate ad un VCO (Voltage Control Oscillator) produrrà la caratteristica sequenza di note (o arpeggio) in loop. Inoltre, al sequencer spetta anche almeno il compito di fornire un trigger (GATE) in corrispondenza dell’inizio di ogni nota per poter controllare attraverso un opportuno generatore di inviluppo (EG o ADSR) esterno, eventuali filtri o modulatori utilizzati nella catena audio del sintetizzatore. Il nostro sequencer-base quindi, è una scatola con almeno 2 uscite: una analogica, in grado di guidare il VCO in un certo range musicale, ed una on-off adatta a controllare il GATE di un ADSR. I controlli del sequencer permettono di impostare la sequenza delle note, e magari anche di poter organizzare sottosequenze di note – i pattern - che potranno essere ripetuti un certo numero di volte o richiamati manualmente.
+        </p>
+
+        <p id="sec2" class="heading-section">2. Da solo suona?</p>
+        <p class="text-blue">
+            No. Ci vuole un VCO. Il sequencer fornisce solo la tensione di controllo all’oscillatore. In questo caso un oscillatore lineare, o V/F (Voltage/Frequency), dove, all’interno del range operativo, la frequenza di uscita è funzione diretta della tensione di ingresso. Ad esempio, un raddoppio della tensione di ingresso produrrà sempre il conseguente raddoppio della frequenza di uscita (in questo caso la nota sale di una ottava). Per quanto riguarda gli oscillatori, il mondo Voltage Control non ha mai saputo (o voluto) concordare uno standard per il loro controllo. Fino dalle origini, si sono sempre contrapposte due filosofie. Oltre al controllo di tipo V/F (che viene rispettato da questo sequencer), esistono anche oscillatori V/Oct (Volt su Ottava) che rispondono con un raddoppio di frequenza ad una variazione costante della tensione di controllo. Per questi occorre specificare la sensibilità di controllo in Volt/Ottava Esempio: un VCO di questo tipo da 1V/Oct se con 1 volt genera 100 Hz con 2v saranno 200 , con 3v 400, con 4v 800 Hz e così via, con andamento esponenziale.
+        </p>
+
+        <p id="sec3" class="heading-section">3. Caratteristiche di PICMICRO MUSIC SEQUENCER</p>
+        <ul class="features-list">
+            <li>Compatibilità di controllo: VCO lineari (V/F)</li>
+            <li>Sequenze di lunghezza programmabile fino a 16-32* step configurabili in patterns da 2 a 8 step con possibilità di 2,4,8 repeat ciascuno, oppure avanzamento manuale dei patterns.</li>
+            <li>Programmazione/modifica di tutti i parametri del loop durante l’esecuzione.</li>
+            <li>Scrittura/lettura su/da 15 programmi di sequenza (in EEprom) con la possibilità di concatenare la esecuzione di 2 programmi consecutivi per eseguire loop fino a 32* step anche suddivisi in pattern.</li>
+            <li>Possibilità di richiamare 16 programmi di sequenza “Internal Preset” non modificabili.</li>
+            <li>Sezione clock dotata di un oscillatore controllabile in tensione attraverso un ingresso esterno.</li>
+            <li>Possibilità di impostare ciascuno degli step con 0,1,2 o 4 impulses sulla uscita di gate.</li>
+            <li>Controllo di portamento (GLIDE) linearizzato, regolabile da 3 a 120 mSec</li>
+            <li>Impostazione delle note programmate in 2 pitch-split per consentire la copertura musicale su oltre 4 ottave (frammentate) oppure su oltre 2 ottave contigue (28 semitoni DO…RE#)</li>
+            <li>Possibilità di assegnare ad una uscita separata (CpAux) un impulso di controllo (GATE) ausiliario in corrispondenza di uno o più step.</li>
+            <li>Possibilità di generare sequenze di note casuali (random-pitch)</li>
+        </ul>
+        <div class="text-center text-blue" style="margin-top: 20px; font-weight: bold;">
+            Schema a blocchi
+        </div>
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Schema a blocchi" src="gfx/05_GFX_BLOCCHI_SEQ.jpg" width="799" height="443">
+        </div>
+
+        <p class="text-blue">
+            Il progetto è suddiviso in 9 pcb, di cui 5 fissati al pannello “LOGICA” e 3 a quello “ANALOGICA”, l’alimentatore è a parte. Partendo da quest’ultimo li presenterò uno per uno, nell’ordine in cui mi sembra conveniente realizzarli ed eventualmente testarli. Per cercare di limitare le dimensioni, dove necessario ho dovuto utilizzare componenti SMD, ma ci sono diverse eccezioni dovute anche al fatto che, dove non ci sono problemi di spazio preferisco sempre utilizzare il vecchio zoccolo DIL: se c’è un dubbio su un componente, si sfila e si sostituisce… inoltre se si cambia idea su qualcosa risulta più semplice fare patch!
+        </p>
+
+        <p id="sec4" class="heading-section">4. PCB1: Power Supply: +5, +9, -9, -3</p>
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Foto Power Supply" src="gfx/06_IPL_IMG_POWER_SUPPLY_799.jpg" width="799" height="303">
+        </div>
+
+        <p class="text-blue">
+            Per cominciare c’è un bel +5volt per il PIC che va bene per tutta la logica cmos e anche per alimentare i led. Poi, dall’inizio, ho immaginato di poter aggiungere prima o poi anche un modulo VCO che necessitasse di una alimentazione duale di 9 volt. La alimentazione positiva (+9) è utilizzata per i componenti analogici di controllo (operazionali e interruttori analogici). Rimaneva l’annoso problema di assicurare, per questi ultimi, anche uno straccio di tensione negativa per consentirgli di lavorare linearmente anche ad un potenziale di uscita vicino allo 0. Sarebbe potuto andare bene anche il – 9 (già disponibile), ma sfortunatamente con il +9 fanno 18 volt e sarei stato fuori rating per la maggior parte di questi componenti. Per questo motivo ho fornito l’alimentatore anche della tensione negativa di -3volt.
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Schema elettrico alimentatore" src="gfx/07_SCH_POW.SUP.jpg" width="799" height="521">
+        </div>
+
+        <p class="text-blue">
+            Sull’alimentatore c’è veramente poco da dire. La grafica del PCB in alta risoluzione, come tutte le altre potete trovarle in fondo all’articolo nelle loro versioni definitive. Le tensioni positive sono ricavate da relativi regolatori fissi. Le negative, invece, sono fornite da regolatori variabili LM337, per cui, una volta ultimata la scheda, dovranno essere aggiustate attraverso gli appositi trimmers.<br>
+            È bene premettere che, sulle schede, ho inizialmente pensato alla opportunità di separare l’alimentazione dei led da tutte le altre. Alla fine non c’è stato bisogno di utilizzare questa opportunità. Perciò l’ingresso “V Led” sulla mainboard, andrà semplicemente collegato al +5V. L’uscita di alimentazione “-9 v” sarà utilizzata solo per i moduli aggiuntivi citati a fondo pagina. La lista componenti di questo PCB:
+        </p>
+
+        <table class="components-table">
+            <thead>
+                <tr>
+                    <th>Q.tà</th>
+                    <th>Descrizione Componente</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td>Trasformatore: Alpha elettronica, Primario 220v – 2 secondari da 12v</td></tr>
+                <tr><td>2</td><td>Ponti diodi circolari da 600mA</td></tr>
+                <tr><td>2</td><td>Condensatore elettrolitico radiale 2200uF 25 v</td></tr>
+                <tr><td>4</td><td>Condensatore elettrolitico radiale 10uF 25 v</td></tr>
+                <tr><td>2</td><td>Resistore 1K2 ¼ w 5%</td></tr>
+                <tr><td>1</td><td>Resistore 2K2 ¼ w 5%</td></tr>
+                <tr><td>1</td><td>Resistore 4K7 ¼ w 5%</td></tr>
+                <tr><td>1</td><td>Trimmer cermet multigiro verticale 5K</td></tr>
+                <tr><td>1</td><td>Trimmer cermet multigiro verticale 2K</td></tr>
+                <tr><td>4</td><td>Condensatore multistrato 100 nF 50 volt</td></tr>
+                <tr><td>1</td><td>Regolatore 7805 TO220</td></tr>
+                <tr><td>1</td><td>Regolatore 7809 TO220</td></tr>
+                <tr><td>2</td><td>Regolatore LM337 TO220</td></tr>
+                <tr><td>1</td><td>Striscia piedini divisibili (Rs Components cod. 494-8899)</td></tr>
+                <tr><td>4</td><td>Terminali a vite 2 poli (Rs Components cod. 494-8849)</td></tr>
+                <tr><td>4</td><td>Dissipatori per TO220</td></tr>
+            </tbody>
+        </table>
+
+        <p id="sec5" class="heading-section">5. PCB2: Pitch Monitor Board</p>
+        
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="PCB2 Pitch Monitor Board" src="gfx/08_IMG_PITCH_0706.JPG" width="799" height="323">
+        </div>
+
+        <p class="text-blue">
+            Questa schedina supporta la logica e i led che permettono di visualizzare il pitch (la nota) in fase di esecuzione. I supporti di fissaggio che si intravedono nella foto li ho approntati in una fase successiva con spezzoni di canalina tagliati e incollati tra loro con colla bicomponente.
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Schema Pitch Monitor" src="gfx/09_SCH_PITCH_MONITOR_02.jpg" width="799" height="283">
+        </div>
+
+        <p class="text-blue">
+            Il circuito è composto da un decoder (4 binario – 16 decimale) con ingresso a latch, dai driver e relativi led. Il funzionamento è semplice: quando il decoder riceve uno strobe viene acquisito il dato in ingresso, la relativa uscita va alta e attiva il led corrispondente fino alla acquisizione del dato successivo.
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Tracciato Pitch Monitor" src="gfx/10_IPL_PITCH_MONITOR_06.jpg" width="799" height="291">
+        </div>
+
+        <p class="text-blue">
+            La scheda è a montaggio superficiale, c’è più di qualche ponticello realizzato dalla parte di dietro (in blu). I led dovranno passare completamente all’interno dei fori del PCB pannello comandi e affacciarsi all’interno di quelli del pannello stesso. Quindi è fondamentale che siano saldati con molta precisione al centro delle piazzole rettangolari. Il corpo deve distare 2 mm dal bordo della scheda. In caso contrario successivamente potrebbe essere necessario dissaldare qualche led per “aggiustarne” la posizione. Dopo averla realizzata, questa scheda può agevolmente essere testata per verificarne il funzionamento. Al 4514 si può collegare un interruttore collegato al positivo per ciascuno dei 4 ingressi dati, ed un pulsante (sempre collegato al +5volt), sull’ingresso di strobe. Funziona come un convertitore binario-decimale. Impostati gli interruttori si preme il pulsante e deve accendersi il led relativo al numero binario impostato in ingresso. La lista componenti si riduce a:
+        </p>
+
+        <!-- Tabella Componenti PCB2 integrata e validata -->
+        <table class="components-table">
+            <thead>
+                <tr>
+                    <th>Q.tà</th>
+                    <th>Descrizione Componente</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>4514 SOIC 24 SMD</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>ULN2803A SOIC 18 SMD</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>Resist. 22K 0805 SMD</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Resist. 220 Ohm 0805 SMD</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Cond. ceramico 100n 0805 SMD</td>
+                </tr>
+                <tr>
+                    <td>16</td>
+                    <td>Led 5mm giallo</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Spezzone di 9 pin-strip 90° passo 2.54 maschio</td>
+                </tr>
+            </tbody>
+        </table>
+
+
+        <p id="sec6" class="heading-section">6. PCB3: Step Monitor Board</p>
+        
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="PCB3 Step Monitor Board" src="gfx/11_IMG_STEP_MONITOR_0706.JPG" width="799" height="272">
+        </div>
+
+        <p class="text-blue">
+            Questa schedina supporta la logica e i led che permettono di visualizzare lo step in fase di esecuzione, e che attraverso il lampeggio segnalano la quantità di impulsi di gate impostata. Inoltre, attraverso il colore del led (vengono utilizzati led bicolori) , per ogni step viene monitorato il pitch-split impostato. Ma cos’è il “pitch-split”? In ogni configurazione di sequenza ciascuno step ha a disposizione un bit al quale, sulla scheda di uscita, sarà assegnata una specifica ottava selezionabile attraverso un commutatore per ciascuno dei due pitch-split. Questi li ho chiamati “PitchB”(Base) e “PitchT”(Traspose) perché, in un primo momento, avevo immaginato di rendere possibile il traspose di ottava solo su quest’ultimo mantenendo su una ottava intermedia (Base) il primo dei due. Quando poi sono arrivato progettare la sezione di uscita ho realizzato che era comodo, oltre che utile, rendere l’ottava selezionabile per entrambi... In effetti ho potuto constater che la possibilità di cambiare di ottava “al volo” solo per determinati step mentre il sequencer gira permette di ottenere variazioni spesso molto interessanti.<br>
+            La patch che si può vedere in foto riguarda il fatto che, dopo aver montato la schedina ho cambiato idea su quale doveva essere il colore dei led per identificare i pitch-split( “Base”=arancio). Invece di dissaldare e risaldare tutti i led invertendone la posizione è stato più veloce invertire i pilotaggi delle relative colonne. Nel master definitivo che ho postato (vedi lato sinistro della posizionale), ho previsto piazzole aggiuntive sulle resistenze di colonna: in questo modo, per ottenere l’inversione dei colori, è sufficiente saldare le due resistenze da 4K7 in una posizione piuttosto che in un’altra (da A a B o viceversa).
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Tracciato Step Monitor" src="gfx/12_IPL_STEP_MONITOR_07.jpg" width="799" height="310">
+        </div>
+
+        <p class="text-blue">
+            Sempre sulla parte sinistra della schedina è possibile inserire un jumper che inibisce il lampeggio dei led. Questa opzione sarà utile nella fase di test della board. Lo schema:
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Schema Step Monitor" src="gfx/13_SCH_STEP_MONITOR_02.jpg" width="799" height="440">
+        </div>
+
+        <p class="text-blue">
+            Il segnale che ho chiamato “EnvGate” proviene dalla porta RA0 del PIC ed è l’uscita di gate del sequencer. Insieme al segnale “Gate1” (che è alto se allo step è associato un solo impulso di gate) determinano il lampeggio dei led quando sono impostati più impulsi di Gate (2 o 4).
+        </p>
+
+        <p class="text-blue">
+            Inserendo l’apposito jumper è possibile testare questa board come la precedente. Può essere aggiunto un interruttore sull’ingresso PitchT. Quando questo ingresso è basso il led si accenderà con un colore, se alto con il colore alternativo. Attenzione a saldare i led tutti dalla stessa parte. Il catodo (centrale) è il comune, su uno dei due anodi c’è un riferimento. Questo dovrà essere rivolto per tutta la fila di led dalla medesima parte. La lista componenti di questo PCB:
+        </p>
+        <!-- Tabella Componenti PCB3 integrata e validata -->
+        <table class="components-table">
+            <thead>
+                <tr>
+                    <th>Q.tà</th>
+                    <th>Descrizione Componente</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>4514 SOIC 24 SMD</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>ULN2803A SOIC 18 SMD</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>4001 SOIC 14 SMD</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>BC846 SOT23 SMD</td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td>Resist. 22K 0805 SMD</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Resist. 33K 0805 SMD</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Resist. 4K7 0805 SMD</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Resist. 150 Ohm 0805 SMD</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Cond. ceramico 100n 0805 SMD</td>
+                </tr>
+                <tr>
+                    <td>16</td>
+                    <td>Led 5mm arancio/verde (Farnell cod.1581198)</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Spezzone di 13 pin-strip 90° passo 2.54 maschio</td>
+                </tr>
+            </tbody>
+        </table>
+
+
+        <p id="sec7" class="heading-section">7. PCB4: Pannello Comandi</p>
+        
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="PCB4 Pannello Comandi" src="gfx/14_PAN.COM_799.JPG" width="799" height="506">
+        </div>
+
+        <p class="text-blue">
+            Questo PCB sarà fissato a 4 mm di distanza dal pannello comandi e serve a posizionare e collegare i 48 pulsanti SMD di controllo e 2 led (3mm) di segnalazione. Inoltre ci sono 2 file di 16 fori per i led delle schede step-monitor e pitch-monitor che andranno fissate dietro. Le due file pin-strip passo 2.54 inferiori consentiranno di connetterlo direttamente alla Mainboard, la fila superiore invece, è maschio, e per collegarla alla Mainboard necessiterà di un cavo piatto con due file pin-strip femmina.
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Tracciato Pannello Comandi" src="gfx/15_IPL_PAN.COM.jpg" width="799" height="440">
+        </div>
+
+        <p class="text-blue">
+            La posizionale è vista lato rame, i componenti in rosso sono montati a vista, quelli in celeste sono dietro. La scheda può essere forata riferendosi ai segni sullo stampato. Va confrontata la stampa della grafica del PCB con quella di foratura del pannello: devono essere perfettamente sovrapponibili. Inutile dire che anche qui è molto importante praticare tutti i fori e saldare i pulsanti con molta precisione. I led da 5 mm delle schedine “monitor” dovrebbero poter passare con un certo agio attraverso i loro fori. Va tenuto presente che in fondo ai led c’è un ingrossamento, che forse varia un po’ a seconda del produttore. Io ho fatto questi fori con la punta di 6.5 mm.
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Schema Pannello Comandi" src="gfx/16_SCH_PAN.COM.jpg" width="799" height="534">
+        </div>
+
+        <p class="text-blue">
+            Lo schema non aggiunge niente al ragionamento… Qui la lista componenti si reduce a:
+        </p>
+
+        <!-- Tabella Componenti PCB4 integrata e validata -->
+        <table class="components-table">
+            <thead>
+                <tr>
+                    <th>Q.tà</th>
+                    <th>Descrizione Componente</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>16</td>
+                    <td>Switch SMD, 360gf, 6x6mm, H 9.5mm (Farnell cod.2065117)</td>
+                </tr>
+                <tr>
+                    <td>32</td>
+                    <td>Switch SMD, 260gf, 6x6mm, H 9.5mm (Farnell cod.2065112)</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Led, 3mm, blu HE</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Led, 3mm, rosso HE</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Strip femmina, passo 2.54, 17 poli</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Strip femmina, passo 2.54, 20 poli</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Strip maschio diritto, passo 2.54, 18 poli</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p class="text-blue">
+            I pulsanti, a membrana metallica, sono di due tipi, con forza di attuazione leggermente diversa. Li ho scelti diversi solo per un motivo estetico: la differenza di colore. Quelli della fila superiore hanno l’attuatore color arancio pallido, gli altri invece sono bianchi.<br>
+            Prima ancora di saldare i pulsanti sulla scheda mi sembra opportuno verificare che le file di led delle precedenti board passino bene dagli appositi fori. In caso contrario è possibile spostare i led non allineati dissaldandoli. Diamo per scontato che testare questa scheda non dovrebbe servire, magari però, almeno una occhiata non guasta...
+        </p>
+
+        <p id="sec8" class="heading-section">8. PCB5: Mainboard</p>
+        
+        <p class="text-blue">
+            Se il “cuore” risiede nella parte di uscita (analogica), siamo arrivati al ”cervello” digitale del sequencer. Per afferrare il senso dei componenti a bordo di questa scheda è necessario cominciare a descriverne il funzionamento, che ruota attorno al PIC16F876, ma con un certo supporto hardware. Per questo è necessario appoggiarsi allo schema a blocchi della Mainboard:
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Schema a blocchi Mainboard" src="gfx/17_GFX_BLOCCHI_MB.jpg" width="799" height="404">
+        </div>
+
+        <p class="text-blue">
+            I 48 pulsanti del pannello comandi sono suddivisi in 3 file, e a parte gli ultimi 3 pulsanti della fila più in basso, tutti gli altri, di norma, si utilizzano in coppia. I pulsanti della fila superiore hanno doppia funzione. Utilizzando un pulsante della prima fila (Step) in coppia con uno della fila intermedia (Pitch) si programma la nota selezionata all’interno dello step impostato. Esempio: premendo il pulsante “Step #10” assieme al tasto pitch “Sol” il sequencer produrrà la tensione relativa al Sol in corrispondenza del decimo step. Se uno dei pulsanti “Step” viene invece azionato in coppia con uno della fila più in basso (Control) selezioniamo una opzione relativa a quest’ultimo. Ad esempio, premendo contemporaneamente il pulsante “Step # 8” con quello “Sngl” (Control) si imposta una sequenza singola di 8 step. O ancora, premendo il pulsante “Step # 14” insieme a quello “Gate2” (Control) il sequencer produrrà 2 Gate di inviluppo sul 14° step. Tutto questo avviene in tempo reale e senza interruzioni, mentre il sequencer sta girando.<br>
+            La logica tra i pulsanti di comando e le porte di ingresso del PIC ha la doppia funzione di limitare la necessità di porte in ingresso (per 48 pulsanti sono sufficienti 10 bit) e ottimizzare la routine di lettura. Il software, infatti, è tenuto a testare ciclicamente solo RA4 e RA5, che identificano eventuali richieste di modifica dei parametri impostati. Se il codice di richiesta è diverso da 0 il software rileva una richiesta in input, e dopo aver caricato i parametri opportuni dalla porta B compie l’operazione impostata. Ho scritto il codice del programma in PicBasicPro. Il sorgente, l’assembler e il .HEX per programmare il PIC16F876 come tutte le grafiche in alta risoluzione, compreso quella dello schema qui sotto, sono nell’area download, alla fine dell’articolo.
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Schema elettrico Mainboard" src="gfx/18_SCH_MB_11.jpg" width="799" height="544">
+        </div>
+
+        <p class="text-blue">
+            In questo schema ho omesso i piedini di alimentazione degli integrati logici, che su questa scheda sono sempre i soliti: Vss a massa e Vdd a +5Volt.<br>
+            I tre “priority encoder” 16 to 4 realizzati ciascuno attorno a una coppia di 4532 ed un 4071, come già accennato, consentono di trattare i pulsanti per file. Attraverso l’utilizzo di un 4019 (select gate) è possibile limitare a 4 bit il codice occorrente per identificare il pulsante premuto tra le due file inferiori. La rete logica formata dal 4081+ il 4001 permette di comporre il codice di richiesta che consente al PIC di identificare l’operazione da compiere con i dati che troverà sulla PortB. Riguardo l’oscillatore di clock (nello schema in alto a destra), va detto che “gira” ad una frequenza quadrupla a quella di lavoro del sequencer. Questo era il modo più semplice per poter dotare il PIC (attraverso l’uscita RA0) della possibilità di generare impulsi di gate multipli (2 o 4), essenziali per conferire proprietà ritmiche ai loop. L’oscillatore di clock gira tra i 2 e gli 80 Hz, ed è controllato in tensione attraverso il piccolo PCB “Clock cntl” esterno, che vedremo meglio in seguito. Lo schema dell’oscillatore è un classico che ritroviamo in numerosi applicativi di operazionali (anche in quelli del buon vecchio LM324). In questo caso però, il range operativo dell’oscillatore risulta più esteso del solito grazie all’utilizzo di un op-amp (LMP2232) con caratteristiche di uscita rail-to-rail. Da notare, che in questo applicativo, si può ottenere un duty cycle del 50% a patto che il rapporto di alcuni valori resistivi sia, appunto, esattamente 50%. Per raggiungere questo scopo ho realizzato il valore di 102K ponendo in serie resistenze da 51K. La catena dei 2 divisori x 2 collegati all’uscita dell’oscillatore serve solo a rendere disponibili a pannello le uscite “clock x 2” e “clock x 4” e il led di segnalazione alla frequenza di clock. Da notare che, l’uscita di clock va connessa al relativo ingresso del pic utilizzando i pin-strip opportuni: da J6-1 a J4-1 Tutto sommato però, una volta stabilito che la scheda “gira” può essere conveniente un bel collegamento filato direttamente sulla scheda: si evita un inutile filo “a zonzo”<br>
+            Anche in uscita è stato necessario multiplexare i dati per poter avere a disposizione tutti i segnali necessari. Le 4 uscite da RB4 a RB7, attraverso l’impiego di strobe di selezione e un sistema di latch (i 40174) controllano 12 bit tra cui il codice di step e il codice di pitch, ciascuno di 4 bit. Sullo schema, e nella lista, le resistenze di collettore dei due transistor sono da 1K. Sulla posizionale invece c’è un enigmatico asterisco. Perché? Mi è capitato di provare i tipi più disparati di led, da quelli fiacchi a quelli ad altissima efficienza. L’asterisco ricorda che, se si vuole uniformare la luminosità dei LED, potrebbe essere necessario ritoccare il valore della resistenza serie.
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Foto Mainboard reale" src="gfx/19_IMG_0704_799.JPG" width="799" height="547">
+        </div>
+
+        <p class="text-blue">
+            Si tratta di una scheda prevalentemente SMD, ma con qualche variazione sul tema: notare lo zoccolo (ci vuole per forza uno di quelli torniti) del PIC, le SIL resistive, il quarzo e le pin-strip J1 e J2 saldati dal lato piste. La patch di filo bianco a sinistra è dovuta ad una pista interrotta. Riguardo al master, nonostante lo sbroglio fatto alla vecchia maniera… “buona la prima!”, di sviste non ce ne sono state… C’è stata però una sottovalutazione di fondo, che purtroppo ha complicato le cose in fase di realizzazione. La scheda avrebbe meritato di nascere come una doppia faccia a tutti gli effetti. Visto che le metallizzazioni non le posso fare, ogni pista inferiore (uso ponticello), per fare il suo mestiere avrebbe dovuto avere due saldature con relativi microspezzoncini di filo rigido di collegamento a quella superiore, uno all’inizio ed uno al termine della pista.<br>
+            Al momento di iniziare il disegno del master, però, mi è balenata l’idea di fare i passaggi sopra/sotto senza dover saldare, utilizzando i “Track Pins” della Arwin (Farnell cod. 1143874).
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Dettaglio Track Pins" src="gfx/20_IMG_MBB_799.jpg" width="799" height="459">
+        </div>
+
+
+
+        <p class="text-blue">
+            forse qualcuno li conosce, possono essere utilizzati come ribattini (nella foto è possibile scorgerli, meglio nell’ingrandimento a destra). Si fora con punta da 0.8mm, si caccia il “chiodino” nel foro martellandolo in una dima, dalla parte opposta si taglia con una tronchesina, poi una martellata definitiva a schiacciare. Il sistema è geniale e il contatto è sempre affidabilissimo, come la saldatura. Va considerato, però, che al momento attuale sono finiti "fuori produzione" e, sempre che non si trovi qualcosa di equivalente l'unica soluzione è il filo saldato.<br>
+            Dal lato dietro, considerati i numerosi passaggi di massa, ho disegnato il master in “isolamento”, cioè ho delimitato i contorni di ciascuna pista con il bianco in modo che, sia la pista, sia tutto quello che sta al di fuori (massa) fosse nero.<br>
+            In tutta questa operazione, però, oltre agli umani limiti di precisione nell’allineare le due facce e nel forare la scheda, non ho considerato bene le dimensioni dei piedini. Sarebbero state necessarie piazzole più grosse sia sopra che sotto, e una dima maggiore tra piedino e piedino, anche perché quando questi si “schiacciano” può verificarsi una leggera deformazione della pista, soprattutto se è molto sottile. Insomma, dopo averne messi un bel po’ mi sono reso conto che c’era già qualche corto circuito. In conclusione: non era più il caso di insistere. Così, dopo aver “bonificato” i corti, per salvare capre e cavoli ho deciso di proseguire saldando classici ponticelli con filo wire wrap (a quel punto mi è sembrata la soluzione più sicura).
+        </p>
+
+        <p class="text-blue" style="font-weight: bold;">
+            In definitiva per il lato posteriore propongo 2 versioni:
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Versioni PCB MB Bak V1+2" src="gfx/21_PCB_MB_BAK_V1+2.jpg" width="799" height="234">
+        </div>
+
+        <p class="text-blue">
+            Versione 1, a sinistra - Qui la metallizzazione delle piste inferiori (a parte quella di massa) proprio non c’è: è la versione consigliata, e più indicata per chi preferisce saldare il classico ponticello da foro a foro. I fori per i passaggi di massa, invece, (riconoscibili sopra dalla piazzola a 45 gradi) vanno “cuciti” con filo saldato da sopra a sotto.<br>
+            Versione 2 , a destra (per chi proprio non sopporta ponticelli) - Questa è adatta per chi preferisce saldare le singole “cuciture” sopra/sotto, oppure… per chi ha la possibilità di metallizzare i fori!<br>
+            <br>
+            Prima di montare i componenti (e anche dopo) mi sembra consigliabile osservare bene il pcb alla ricerca di eventuali piste interrotte. Inoltre conviene verificare con il tester che non ci siano corti tra alimentazioni e massa.
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Tracciato Mainboard" src="gfx/22_IPL_MB_00.jpg" width="799" height="505">
+        </div>
+
+        <p class="text-blue">
+            La mainboard supporta 9 connessioni maschio pin-strip:<br>
+            <br>
+            J1: pin-strip maschio diritto, 13 contatti, connessione alla schedina “step monitor”<br>
+            J2: pin-strip maschio diritto, 9 contatti, connessione alla schedina “pitch monitor”<br>
+            J3: pin-strip maschio 90°, 16 contatti, connessione di uscita (verso il relativo PCB)<br>
+            J4: pin-strip maschio 90°, 4 contatti, ingressi di clock e alimentazione<br>
+            J5: pin-strip maschio 90°, 3 contatti, connessione alla schedina “Clock Cntl”<br>
+            J6: pin-strip maschio 90°, 3 contatti, connessione alla schedina “Clock Cntl”<br>
+            J7: pin-strip maschio 90°, 18 contatti, connessione al PCB pannello comandi<br>
+            J8: pin-strip maschio 90°, 17 contatti, connessione diretta al PCB pannello comandi<br>
+            J9: pin-strip maschio 90°, 20 contatti, connessione diretta al PCB pannello comandi<br>
+            <br>
+            Lista componenti:
+        </p>
+
+        <!-- Inizio Tabella Componenti PCB5 Mainboard validata -->
+        <table class="components-table">
+            <thead>
+                <tr>
+                    <th>Q.tà</th>
+                    <th>Descrizione Componente</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>6</td>
+                    <td>Rete resistiva SIL 8 resistori 10K</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>4532 SOIC 16 SMD</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>4071 SOIC 14 SMD</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>4019 SOIC 16 SMD</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>4001 SOIC 14 SMD</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>4081 SOIC 14 SMD</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>40174 SOIC 16 SMD</td>
+                </tr>
+
+
+
+                <tr>
+                    <td>1</td>
+                    <td>4027 SOIC 16 SMD</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>LMP2232 SOIC 8 SMD</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>PIC16F876-020 DIP 28</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>BC846 SOT23 SMD</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>1N4148 0805 SMD</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>Resist. 10K 0805 SMD</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Resist. 4K7 0805 SMD</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>Resist. 1K 0805 SMD</td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td>Resist. 51K 0805 SMD</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>Resist. 0 ohm 0805 SMD</td>
+                </tr>
+                <tr>
+                    <td>12</td>
+                    <td>Cond. ceramico 100n 50v 0805 SMD</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Zoccolo DIL28 contatti torniti</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Quarzo 20 MHz</td>
+                </tr>
+                <tr>
+                    <td>&nbsp;</td>
+                    <td>pin-strip maschio passo 2.54 come da lista</td>
+                </tr>
+
+            </tbody>
+        </table>
+
+        <p class="text-blue" style="margin-top: 25px;">
+            Ora, collegando l’hardware già pronto sarà possibile verificarne il corretto funzionamento prima di assemblare i PCB dietro il pannello comandi.<br>
+            E’ il momento di connettere la Mainboard con le altre schede e “dar fuoco alle polveri”...
+        </p>
+
+        <p class="text-blue" style="margin-top: 20px;">
+            <strong><u>Test della logica - 1</u></strong><br>
+            Se non è già stato fatto, vanno preparati e collegati i cavi piatti di collegamento tra la Mainboard e le schedine “Pitch monitor” e “Step Monitor” : lunghezza circa 15 cm, pin-strip femmina pin-to-pin, un cavo da 9 ed uno da 13 fili. Poi va collegato un potenziometro (quello che vi capita a tiro, da 5K a 50K va benissimo) sul connettore J5, cursore al centro. Questo serve a fornire una tensione di controllo variabile all’oscillatore di clock, visto che ancora manca l’apposito PCB. Poi va collegata l’uscita di clock J6-1 al relativo ingresso J4-1.<br>
+            Infine collegare la alimentazione:<br>
+            J4-2 = +5v(VLed)<br>
+            J4-3 = Gnd,<br>
+            J4-4 = +5v<br>
+            Alla accensione, la fila di led “step” mostra che il sequencer esegue il preset di default: una sequenza singola di 16 step con pitch-split alternato (ad ogni step si alternano i colori dei led).<br>
+            Il decimo led della schedina “pitch” è costantemente acceso (su tutti gli step è programmato un monotono “La”.<br>
+            Ruotando il potenziometro varia la velocità di esecuzione o, se preferite, il tempo.
+        </p>
+
+        <p class="text-blue" style="margin-top: 20px;">
+            <strong><u>Test della logica - 2</u></strong><br>
+            Tutto a posto? Bene. Scollegate la alimentazione e recuperate il PCB del pannello comandi.<br>
+            La Mainboard deve inserirsi, attraverso le apposite pin-strip nel pcb del pannello.<br>
+            Va preparato, sempre con pin-strip femmina, il cavo piatto da 18 contatti (per J7) e collegato tra il pannello comandi e la Mainboard. Attenzione! Tra i due PCB questo cavo deve essere innestato invertendolo di 180 gradi: il lato destro “PCB comandi” deve risultare il sinistro “PCB mainboard” e viceversa.<br>
+            Torniamo a dare tensione. Il sequencer riparte col solito loop a 16 step di tutti “La” Adesso che abbiamo collegato il PCB comandi è possibile verificare che il PIC accolga le richieste da tutte le file di tasti.<br>
+            Premendo il tasto “Step # 1” assieme al tasto “Pitch: Do”, al momento di passare sullo Step #1, sulla schedina pitch si accenderà il primo led (Do). Prima e seconda fila sono ok!<br>
+            Premendo il tasto “Step # 4” assieme al tasto “CNTL: Sngl” la sequenza si riduce da 16 a 4 step: anche la terza fila di tasti è ok.<br>
+            Premendo il tasto in basso a destra (run/stop) si spegne il relativo led, il sequencer va in “stop”. E procede passo-passo ad ogni pressione del pulsante “avanti” (a destra, nel centro).<br>
+            Dopo il successo di queste verifiche si può stabilire che l’hardware fin qui realizzato funziona correttamente.
+        </p>
+
+        <p id="sec9" class="heading-section">9. Assemblaggio dei PCB dietro al pannello “Logica”</p>
+        
+        <p class="text-blue">
+            Riguardo il pannello “logica” rimane fuori ancora un ultimo piccolo PCB: “Clock Cntl”, ma intanto vediamo come si possono assemblare i PCB finora realizzati. Ecco una sezione che mostra come sono fissati tra loro i vari componenti:
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Sezione assemblaggio meccanico" src="gfx/23_GFX_ASSY_SEZ.jpg" width="799" height="392">
+        </div>
+
+        <p class="text-blue">
+            Ho utilizzato regoli in PVC spesso 4 mm. Ne ho fatto dei pezzetti di varia lunghezza in modo da sfruttare tutti i fori di fissaggio previsti sul PCB, in modo tale da non invadere zone occupate da tasti o saldature:
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Dettaglio regoli in PVC" src="gfx/24_IMG_ASSY_%20REG_0707.JPG" width="799" height="491">
+        </div>
+
+        <p class="text-blue">
+            Una volta forati e filettati, li ho avvitati senza serrarli troppo al PCB. Solo successivamente ho applicato colla bicomponente. Infine ho sistemato il PCB in posizione sul pannello, in questo modo i distanziatori si incollano esattamente al punto giusto. Dando uno sguardo alla foto risulta evidente che il pannello, ormai tagliato e forato, avrebbe potuto (dovuto) essere un mezzo centimetro più largo... Il distanziatore di fissaggio del PCB infatti “strabuzza” fuori di qualche millimetro. Questo fortunatamente non costituisce un problema insormontabile. La parte in eccesso se ne starà dietro il pannello di uscita e l’unica conseguenza si riduce al fatto che, volendo smontare/montare questo pannello quando quello di uscita è in posizione, è necessario farlo “scivolare” lateralmente di qualche millimetro. Ecco le parti da assemblare:
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Componenti pronti per assemblaggio" src="gfx/25_IMG_ASSY_0706.jpg" width="799" height="478">
+        </div>
+
+        <p class="text-blue">
+            Come già accennato, i supporti di fissaggio alle schedine dei led sono realizzati con pezzi di canalina da impianti elettrici tagliata e incollata con colla bicomponente.
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Fissaggio schedine led" src="gfx/26_IMG_ASSY_0708.JPG" width="799" height="456">
+        </div>
+
+        <p class="text-blue">
+            La mainboard e il PCB comandi sono connessi attraverso due file piuttosto lunghe di pin-strip. Per dare più robustezza meccanica all’ensemble ho realizzato una staffa sagomata con un angolare di alluminio che, nei punti di contatto con le schede è supportato da spessori ritagliati in plexiglas.
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Staffa in alluminio e plexiglas" src="gfx/27_IMG_ASSY_0712.JPG" width="799" height="599">
+        </div>
+
+        <p class="text-blue" style="font-weight: bold; margin-top: 20px;">
+            Le schede assemblate e fissate al pannello comandi:
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Schede montate a pannello" src="gfx/28_IMG_ASSY_0711.JPG" width="799" height="599">
+        </div>
+
+        <p class="text-blue">
+            In questa foto del pannello comandi logica, si può osservare una fila di fori (quella più in alto) che nella versione definitiva è sparita, rimasta coperta dalla etichetta della grafica. Sono fori che potrebbero ospitare la fila di jack in grado di mettere a disposizione del synth le singole uscite di ogni step da utilizzarsi, per esempio, come uscite “gate”. Alla fine, ho deciso di rinunciare a questa opzione per non “affollare” eccessivamente il pannello, anche considerato che nell’hardware definitivo del circuito di uscita (che vedremo successivamente), ho implementato una alternativa (CpAux) meno ingombrante e più flessibile.
+        </p>
+
+        <p id="sec10" class="heading-section">10. PCB6: Clock Control</p>
+        
+        <p class="text-blue">
+            Questo circuito consiste in un preamplificatore – sommatore per la tensione di controllo dell’oscillatore di clock. Come in ogni ingresso CV che si rispetti vengono messi a disposizione del sommatore un potenziometro “bias” con una tensione variabile, ed un potenziometro cntl, che preleva una parte della tensione di controllo in arrivo dall’ingresso esterno.
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Schema e tracciato Clock Control" src="gfx/29_SCH_IPL_CLOCK_CNTL01.jpg" width="799" height="409">
+        </div>
+
+        <p class="text-blue">
+            Il componente attivo adoperato è un doppio comparatore con uscita open-collector: LM393. Avrei potuto utilizzare un operazionale, purché rail-to-rail. Il circuito, infatti, è alimentato a 5 volt e l’uscita, per sfruttare l’intero range di controllo dell’oscillatore deve poter swingare il più vicino possibile al potenziale di alimentazione. Con l’open collector questo è possibile. Inoltre, ne ho approfittato per utilizzare in modo un po’ originale il comparatore b, che “avanzava”. Viene adoperato per alimentare il led in configurazione di convertitore tensione-corrente, ma la resistenza di pull-up, invece di essere collegata al positivo è connessa all’uscita del divisore x4. Il risultato è che il led di segnalazione lampeggia alla frequenza di clock del sequencer (che è quella dell’oscillatore /4) con una intensità luminosa proporzionale alla tensione di controllo. La resistenza da 4K7 sul piedino 6 imposta il coefficiente tensione/corrente. Se non si usa un led ad alta efficienza andrà senz’altro sostituita con una molto più bassa.
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Foto PCB6 Clock Control reale" src="gfx/30_IMG_CLOCK_CNTL0725.JPG" width="799" height="550">
+        </div>
+
+        <p class="text-blue">
+            Il minuscolo PCB è sostenuto dal potenziometro “bias”. Il cavo piatto di collegamento (c’è un filo non utilizzato nel mezzo) lo collega attraverso un pin-strip femmina da 7 contatti a J5+J6 della mainboard (va tolto il potenziometro utilizzato nel test precedente). Il led, con una piccola prolunga di filo rigido è tenuto in posizione utilizzando i suoi stessi reofori. Due fili collegano il PCB al potenziometro/ingresso di controllo, altri due alle mini-boccole di uscita.<br>
+            La lista componenti:
+        </p>
+
+        <!-- Inizio Tabella Componenti PCB6 Clock Control validata -->
+        <table class="components-table">
+            <thead>
+                <tr>
+                    <th>Q.tà</th>
+                    <th>Descrizione Componente</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Resistore 150K ¼ w 5%</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Resistore 100K ¼ w 5%</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Resistore 47K ¼ w 5%</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Resistore 4K7 ¼ w 5%</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Resistore 2K7 ¼ w 5%</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Resistore 2K2 ¼ w 5%</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>Condensatore multistrato 100 nF 50 volt</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>LM393 DIP 8</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Zoccolo DIL 8</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Potenziometro 22K Log</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Led 3mm HE Blu</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Jack 2.5 mm</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Mini boccole 2.0 mm</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p class="text-blue" style="margin-top: 25px;">
+            Con questo PCB connesso, ruotando il potenziometro “bias” (e/o, se si applica una tensione all’ingresso di controllo anche il potenziometro “cntl”) si può modificare il “tempo”, cioè la frequenza di avanzamento del sequencer. Inserendo nell’ingresso di controllo l’uscita di un LFO si possono ottenere curiose sequenze sincopate, per lo più non cicliche. Connettendo, invece, l’ingresso all’uscita di un ADSR settato dal sequencer stesso i loop sono identici tra loro ma i tempi di step dipendono dai parametri dell’inviluppo. Le 2 uscite, prelevate a valle dell’oscillatore di clock, forniscono un segnale rettangolare a frequenza doppia e quadrupla rispetto a quella di avanzamento della sequenza e possono essere utilizzate per lo start di ADSR esterni o altro.<br>
+            <br>
+            Con questo PCB, termina la realizzazione della parte “logica” del sequencer. Ecco uno “specchietto” delle connessioni in uscita:
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Specchietto connessioni J3" src="gfx/31_J3_MB.jpg" width="799" height="370">
+        </div>
+
+        <p class="text-blue">
+            Attraverso il connettore J3 della mainboard, sono ora a disposizione una serie di segnali/livelli che verranno processati dalla parte analogica del sequencer per fornire le uscite “CV Out” e “Trigger Out”.
+        </p>
+
+        <p id="sec11" class="heading-section">11. PCB7 &amp; PCB8: Output Board + cablaggio</p>
+        
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Pannello PCB Output" src="gfx/32_IMG_PAN_PCB_OUT.jpg" width="799" height="295">
+        </div>
+
+        <p class="text-blue">
+            Eccoci arrivati al “cuore” del sequencer. Questa scheda, seppure di dimensioni abbastanza ridotte assolve diverse funzioni essenziali: attua la conversione in “livelli di tensione”, ospita tutti i trimmer necessari (ce ne sono 22!), supporta la logica che rende possibile il pitch-split (cioè il “salto di ottava”), rende disponibili vari controlli e segnalazioni esterne, inoltre, attraverso un modulo aggiuntivo, è in grado di effettuare il glide lineare della tensione di controllo.<br>
+            Nonostante i miei sforzi per “limitare i danni”, le decine di fili che vanno e vengono dai controlli del pannello rendono il cablaggio una operazione veramente tediosa… Ecco qualche immagine di come ho integrato la scheda con il pannello.
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Dettaglio cablaggio Output 1" src="gfx/33_IMG_OUTPUT_0745-7.jpg" width="799" height="400">
+        </div>
+
+        <p class="text-blue" style="font-weight: bold; margin-top: 20px;">
+            E’ necessario allegare qualche immagine in più per ribadire il concetto…
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Dettaglio cablaggio Output 2" src="gfx/34_IMG_OUTPUT_0741-0750.jpg" width="799" height="295">
+        </div>
+
+        <p class="text-blue">
+            La soluzione monoscheda uso contropannello-tutto-a-bordo (con il proposito di azzerare o quasi i collegamenti) la ho trovata molto complicata da immaginare visto la disomogeneità degli elementi fissati a pannello: jack, boccole, led di 2 misure, commutatori, e c’è pure un deviatore. Qualcuno viene fuori dal davanti, qualcuno da dietro, il led hanno bisogno di qualcosa che li tenga su..<br>
+            Inoltre, ci tenevo che i trimmers di regolazione fossero rivolti verso l’alto, per potervi accedere, in caso di taratura, semplicemente inclinando il pannello. Insomma, ne è venuto fuori un cablaggio della serie “si salvi chi può”, che magari ha l’unico vantaggio (per via dei numerosi pin-strip di collegamento) di poter collegare/scollegare i vari elementi singolarmente ad uso test, modifiche o altro.<br>
+            Vediamo ora la disposizione dei vari componenti sulla scheda:
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Tracciato componenti Output" src="gfx/35_IPL_OUTPUT_01.jpg" width="799" height="509">
+        </div>
+
+        <p class="text-blue">
+            Lo stampato è monofaccia ma la tecnologia di montaggio è mista: ci sono componenti a montaggio tradizionale a vista (rosso), qualche ponticello e, sul lato piste, componenti SMD (blu). Molte connessioni in arrivo e in partenza. Due file di pin-strip femmina (a sinistra e in alto) consentiranno successivamente di inserire il modulo “glide”. Altre pin-strip maschio servono le numerose ma indispensabili connessioni verso il pannello. Il PCB è fissato con 2 squadrette di alluminio forate e bloccate sotto il potenziometro “Tuning” e il commutatore “CpAux”. Una patch va fatta con un filo tra i punti contrassegnati dagli asterischi verdi: tra il pin 1 dell’LM393 e il pin-strip maschio di uscita che se ne sta, solo soletto, accanto al 4067.<br>
+            Per poter fissare in posizione i led di segnalazione e cercare di riunire la maggior parte delle connessioni al pannello in un unico punto, insieme alla scheda di uscita ho approntato anche un piccolo pcb “cablaggio” che ospita anche i diodi in serie ai contatti dei commutatori SwOctB e SwOctT.
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Tracciato cablaggio pannello" src="gfx/36_IPL_CAB_PAN_02.jpg" width="799" height="214">
+        </div>
+
+        <p class="text-blue">
+            Le pin-strip femmina di collegamento (sulla schedina c’è una fila maschio a 90° con 24 contatti) sono suddivise a seconda del bisogno. Ad esempio, quelle di collegamento ai commutatori sono di 4 contatti etc etc. In questo modo si possono connettere e/o disconnettere solo parte dei collegamenti. Questo PCB di cablaggio, in cui trova posto un limitato numero di componenti SMD, è stato fissato al pannello con delle mini squadrette in plastica (ricavate da canaline di impianti elettrici) forate e fissate sotto due mini boccole di uscita. Ma ora vediamo lo schema della sezione di uscita:
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Schema elettrico Output" src="gfx/37_SCH_OUTPUT_08.jpg" width="799" height="579">
+        </div>
+
+        <p class="text-blue">
+            In questo schema trovano posto anche i componenti montati sul piccolo PCB cablaggio pannello.<br>
+            La prima cosa che salta agli occhi è IC4: il demultiplexer 4067, che in questo caso funziona da selettore. Ognuna delle sue 16 uscite, attraverso il proprio trimmer, serve a generare un diverso livello di tensione (una nota). Il regolatore IC7 provvede a fornire una tensione stabilizzata di 6.000 volt all’ingresso di IC4. Il codice di nota seleziona una uscita di IC4 che, attraverso una delle 16 serie resistenza-trimmer produce un certo livello di tensione all’ingresso del buffer IC6/1 (pin3). All’uscita di questo c’è un partitore formato dalla resistenza da 10 K e la serie trimmer-resistenza eventualmente connessi a massa attraverso uno dei 3 interruttori analogici IC5 1-2-3. Questi hanno il compito di abbattere la tensione ad ½, ¼ o 1/8, in modo da determinare una variazione della tensione che equivale a scendere di 1, 2 o 3 ottave. Questo dipende dalla posizione dei commutatori SwOctB e SwOctT e a quale dei due pitch-split sia associato lo step in esecuzione. All’uscita di IC6/2 ritroviamo il nostro livello di tensione CV bufferizzato e pronto per essere processato dal circuito di glide, per poi essere inviato in uscita. Le porte da IC3-1-2-3 costituiscono un derivatore: per ogni fronte positivo di gate viene generato un impulso della durata di circa 3 mSec. , utile al modulo glide, ma anche per rendere disponibile in uscita, in alternativa al gate, un impulso stretto, di durata costante e indipendente dalla velocità di avanzamento o “tempo” del sequencer. IC1/1 funziona da traslatore di livello. IC1/2 funziona da invertitore e traslatore di livello. Va ricordato che su questa scheda molti dei componenti sono alimentati tra -3 e +9 volt mentre i segnali in arrivo dalla mainboard ont livelli TTL. A proposito di questo vedi anche i partitori di resistenze che ho inserito tra le uscite dei codici di nota e i relativi ingressi di IC4, che è alimentato tra -3 e + 9 volt. Il commutatore a due vie CPA_Sw, serve ad impostare la modalità di utilizzo dell’impulso di comando ausiliario. In origine questa uscita, programmabile per ogni step, era stata da me riservata per inibire il selettore IC4, cioè, avere 0 volt in uscita dal convertitore (da qui Pitch0, che è rimasto sulla grafica del pannello “logica”). In seguito ho pensato utile
+
+
+            poter avere la possibilità di sfruttare questo controllo anche in altri modi. Ora, con il commutatore CPA_Sw in posizione “Sustain”, questo stato logico, attraverso IC2/1 e IC2/2 forza ad “1” l’uscita di gate , permettendo di congelarla “alta” per più step consecutivi, così da indurre in “sustain” l’eventuale ADSR esterno collegato al gate. Il commutatore CPA_Sw, in posizione “Ext” fornisce anche la possibilità inibire ogni funzionalità interna di questo controllo, permettendone un utilizzo esclusivamente “esterno” tramite la sua uscita su pannello. IC6/4 realizza un convertitore tensione/corrente e rende la luminosità del relativo led, proporzionale alla uscita CV. Si può aggiungere ciò che ho accennato in precedenza riguardo l’efficienza dei led. Per uniformare la luminosità di uno di questi (ultra efficiente) ho dovuto utilizzare una resistenza serie da ben 15K, contro i 270 Ohm di altri led tradizionali! Ecco la lista componenti, comprensiva anche di quelli della schedina di cablaggio:
+        </p>
+
+        <!-- Inizio Tabella Componenti PCB7 & PCB8 validata -->
+        <table class="components-table">
+            <thead>
+                <tr>
+                    <th>Q.tà</th>
+                    <th>Descrizione Componente</th>
+                </tr>
+            </thead>
+<tbody>
+    <tr>
+        <td>1</td>
+        <td>LM393 DIP 8</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>4001 SOIC 14 SMD</td>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>4067 DIP 24</td>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>4016 DIP 14</td>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>MC33204 DIP 14</td>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>LM317L SOIC 8 SMD</td>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Zoccolo DIL 8</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Zoccolo DIL 14</td>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Zoccolo DIL 24</td>
+    </tr>
+    <tr>
+        <td>6</td>
+        <td>BC846 SOT23 SMD</td>
+    </tr>
+    <tr>
+        <td>8</td>
+        <td>1N4148 0805 SMD</td>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Led 3mm HE Blu</td>
+    </tr>
+    <tr> <!-- Corretto: aggiunto tr mancante -->
+        <td>3</td>
+        <td>Led 3mm giallo</td>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Led 3mm Verde</td>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Led 3mm Rosso</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Led 5mm HE Bianco</td>
+    </tr>
+    <tr>
+        <td>4</td>
+        <td>Resistore 22K ¼ w 5%</td>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Resistore 100K ¼ w 5%</td>
+    </tr>
+    <tr>
+        <td>8</td>
+        <td>Resist. 0R0 0805 SMD</td>
+    </tr>
+    <tr>
+        <td>5</td>
+        <td>Resist. 270 0805 SMD</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Resist. 1K0 0805 SMD</td>
+    </tr>
+    <tr>
+        <td>5</td>
+        <td>Resist. 2K2 0805 SMD</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Resist. 3K9 0805 SMD</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Resist. 4K7 0805 SMD</td>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Resist. 5K6 0805 SMD</td>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Resist. 6K8 0805 SMD</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>Resist. 8K2 0805 SMD</td>
+    </tr>
+    <tr> <!-- Corretto: aggiunto tr mancante -->
+        <td>5</td>
+        <td>Resist. 10K 0805 SMD</td>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Resist. 12K 0805 SMD</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>Resist. 15K 0805 SMD</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Resist. 18K 0805 SMD</td>
+    </tr>
+    <tr>
+        <td>11</td>
+        <td>Resist. 22K 0805 SMD</td>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Resist. 39K 0805 SMD</td>
+    </tr>
+    <tr>
+        <td>5</td>
+        <td>Resist. 47K 0805 SMD</td>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Trimmer 1K Cermet Multigiro Verticale</td>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Trimmer 2K Cermet Multigiro Verticale</td>
+    </tr>
+    <tr>
+        <td>11</td>
+        <td>Trimmer 5K Cermet Multigiro Verticale</td>
+    </tr>
+    <tr>
+        <td>8</td>
+        <td>Trimmer 10K Cermet Multigiro Verticale</td>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Trimmer 47K Cermet Multigiro Verticale</td>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Cond. ceramico 4n7 0805 SMD</td>
+    </tr>
+    <tr>
+        <td>11</td>
+        <td>Cond. ceramico 100n 0805 SMD</td>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Potenziometro 2K2 Lin</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Commutatore 4 pos.1 via</td>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Commutatore 3 pos.2 vie</td>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Deviatore 1 via</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Jack 2.5 mm</td>
+    </tr>
+    <tr>
+        <td>7</td>
+        <td>Mini boccole 2.0 mm</td>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Fila pin-strip femmina 5 contatti p. 2.54</td>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Fila pin-strip femmina 7 contatti p. 2.54</td>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Fila pin-strip maschio diritto 16 contatti p. 2.54</td>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Fila pin-strip maschio diritto 13 contatti p. 2.54</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>Fila pin-strip maschio diritto 3 contatti p. 2.54</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Fila pin-strip maschio diritto 2 contatti p. 2.54</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Fila pin-strip maschio 90° 24 contatti p. 2.54</td>
+    </tr>
+</tbody>
+
+        </table>
+
+        <p class="text-blue" style="margin-top: 25px;">
+            La scheda di output si collega attraverso un cavo piatto con 16 contatti pin-strip femmina, al connettore J3 (uscita della mainboard). Il PCB sarà collegato all’alimentatore con tre fili: Gnd, +9v, -3v. La tensione +5v viene fornita attraverso la connessione con la mainboard.<br>
+            Una volta completate le schede, prima di cablare il pannello e senza alimentare il PCB, è opportuna una operazione di pre-taratura di tutti i trimmer. Questo consentirà di velocizzare la calibrazione finale. Ecco le operazioni da compiere:
+        </p>
+
+        <p class="text-blue" style="margin-top: 20px;">
+            <strong><u>Pre-taratura</u></strong><br>
+            Impostare il potenziometro “Tuning” a metà corsa<br>
+            Impostare il trimmer “Tuning adj” a 2700 ohm<br>
+            Impostare il trimmer “Range adj” a 22K<br>
+            Con il programma vcocntl, inclusivo nel file con la documentazione, ho potuto generare una tabella che permette la pre-regolazione e successivamente la calibrazione definitiva dei 16 trimmers “pitch”
+        </p>
+
+
+        <!-- Inizio Tabella Valori Calibrazione Note vcocntl -->
+        <table class="components-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Nota</th>
+                    <th>Pin</th>
+                    <th>Resistenza</th>
+                    <th>Tensione</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Do</td>
+                    <td>9</td>
+                    <td>28.8K</td>
+                    <td>1.3</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Do#</td>
+                    <td>8</td>
+                    <td>26.4K</td>
+                    <td>1.377298</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Re</td>
+                    <td>7</td>
+                    <td>24.3K</td>
+                    <td>1.459208</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>Re#</td>
+                    <td>6</td>
+                    <td>22.3K</td>
+                    <td>1.545978</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>Mi</td>
+                    <td>5</td>
+                    <td>20.3K</td>
+                    <td>1.637904</td>
+                </tr>
+
+
+                <tr>
+                    <td>6</td>
+                    <td>Fa</td>
+                    <td>4</td>
+                    <td>18.6K</td>
+                    <td>1.735295</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>Fa#</td>
+                    <td>3</td>
+                    <td>16.8K</td>
+                    <td>1.838478</td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td>Sol</td>
+                    <td>2</td>
+                    <td>15.2K</td>
+                    <td>1.947811</td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td>Sol#</td>
+                    <td>23</td>
+                    <td>13.7K</td>
+                    <td>2.063633</td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td>La</td>
+                    <td>22</td>
+                    <td>12.2K</td>
+                    <td>2.186335</td>
+                </tr>
+                <tr>
+                    <td>11</td>
+                    <td>La#</td>
+                    <td>21</td>
+                    <td>10.9K</td>
+                    <td>2.316335</td>
+                </tr>
+
+
+
+                <tr>
+                    <td>12</td>
+                    <td>Si</td>
+                    <td>20</td>
+                    <td>9.6K</td>
+                    <td>2.454084</td>
+                </tr>
+                <tr>
+                    <td>13</td>
+                    <td>Do (+)</td>
+                    <td>19</td>
+                    <td>8.4K</td>
+                    <td>2.6</td>
+                </tr>
+                <tr>
+                    <td>14</td>
+                    <td>Do# (+)</td>
+                    <td>18</td>
+                    <td>7.2K</td>
+                    <td>2.754596</td>
+                </tr>
+                <tr>
+                    <td>15</td>
+                    <td>Re (+)</td>
+                    <td>17</td>
+                    <td>6.2K</td>
+                    <td>2.918416</td>
+                </tr>
+                <tr>
+                    <td>16</td>
+                    <td>Re# (+)</td>
+                    <td>16</td>
+                    <td>5.1K</td>
+                    <td>3.091956</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p class="text-blue" style="margin-top: 25px;">
+            Per ora (pre-regolazione) ci interessa solo la colonna “Resistenza”. Senza alimentare il circuito, e togliendo dal suo zoccolo IC4, bisogna impostare il trimmer di ciascuna uscita perché la relativa serie resistenza+trimmer fornisca grossomodo il valore riportato in colonna “Resistenza”. Per fare questo va collegato un terminale dell’ohmmetro al comune dei trimmers, e l’altro, di volta in volta allo zoccolo di IC4, sul piedino listato in colonna “Pin”<br>
+            Successivamente, i trimmer delle ottave /2, /4, /8, vanno impostati per ottenere, con le loro resistenze serie, rispettivamente le letture 10K, 3.33K, 1.43K<br>
+            Per le operazioni successive è necessario ponticellare con un filo rigido i contatti “GLIDE in” e “GLIDE Out” della relativa pin-strip femmina. Il PCB di cablaggio in questa fase non deve essere collegato.
+        </p>
+
+        <p class="text-blue" style="margin-top: 20px;">
+            <strong><u>Taratura</u></strong>
+        </p>
+
+        <p class="text-blue">
+            Proseguendo, al PCB “Output” devono essere connessi solo: il cavo piatto J3 verso la mainboard, le tre linee (+9, Gnd, -3) verso l’alimentatore ed il potenziometro “Tuning”.
+        </p>
+
+
+        <p class="text-blue">
+            Inoltre è necessario un decente voltmetro digitale (almeno 4 cifre significative) collegato tra massa e il il piedino 9 di IC6.<br>
+            Accendere il sequencer e selezionare il preset interno 2, mediante i pulsanti “Intl [#]” e “Step # 2“. Si tratta di una programma che esegue in ordine i sedici semitoni sui sedici step a disposizione. Premendo il tasto di pausa il sequencer si arresta. Premere il tasto “next” finché non si arriva all’esecuzione dello step #1. Il pitch monitor attiva il primo led di segnalazione: Do. Il potenziometro “Tuning” deve essere ruotato fino ad arrivare a leggere sul voltmetro la tensione indicata alla prima riga della tabella: 1.300 volt precisi. A questo punto il potenziometro “Tuning” non va più toccato, si prosegue con il tasto “next” sul secondo step, per ottenere la tensione indicata alla seconda riga (1.377298v) attraverso la taratura del secondo trimmer… e così via fino ad arrivare alla regolazione del sedicesimo trimmer.<br>
+            Adesso, provare per credere, se si collega un VCO ben calibrato sull’uscita del sequencer (pin 9 di IC6) e si torna in esecuzione con il tasto run/stop il VCO produrrà la scala dei 16 semitoni programmata.<br>
+            Per la taratura dei trimmers di ottava (pitch-split) sarà necessario completare il cablaggio, o almeno effettuare tutti i collegamenti indispensabili, e predisporre il sequencer in pausa su una nota intermedia (La). A questo punto va misurata la tensione di uscita sull’ottava più alta per impostare rispettivamente i trimmers da 5K, 2K e 1K in modo che, con l’ottava “2” la tensione sia quella della ottava più alta /2, con l’ottava “4” la tensione sia quella della ottava più alta /4, con l’ottava “8” la tensione sia quella della ottava più alta /8.<br>
+            I trimmers “Tuning Adj” e “Range Adj” sono utili nel caso in cui si desideri effettuare un ritocco complessivo comprimendo o espandendo l’intero range di tensioni generate. Consigliato solo nei casi in cui dovete accordare immediatamente, in fretta, senza strumenti a disposizione o per compensare “al volo” la risposta scorretta di un VCO fuori taratura.
+        </p>
+
+        <p id="sec12" class="heading-section">12. PCB9: Modulo Linear Glide</p>
+        
+        <p class="text-blue">
+            Siamo arrivati all’ultimo modulo, “Last but not Least” perché oltre a conferire al sequencer una peculiarità - almeno fino a pochi anni fa – di esclusivo appannaggio dei sintetizzatori analogici, risolve un problema solo apparentemente semplice. Questo circuito nasce qualche tempo fa quando, insoddisfatto della risposta dello “spartano” controllo “glide” del mio sintetizzatore mi sforzai di capire come mai risultava così raro trovare qualche rif che (invece di guadagnare) non perdesse di ritmica e/o armonia provando a legare le suas note con un tocco di Glide. Il Glide, o Portamento, è quella caratteristica per cui una nota viene “trascinata” fino a quella successiva in modo progressivo, in un certo tempo. La frequenza sale (o scende) dalla nota originale fino ad arrivare a quella consecutiva, progressivamente e nel tempo determinato, appunto, dal controllo “glide”. Considerando che siamo nel mondo CV, e stiamo ragionando con livelli di tensione, la soluzione, semplice e definitiva che viene subito in mente è:
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Schema a blocchi Glide 1" src="gfx/38_BLK_GLIDE_1.jpg" width="799" height="133">
+        </div>
+
+        <p class="text-blue">
+            ...un semplice circuito RC. Ma come si vede… c’è qualcosa che non va! La caratteristica di carica del condensatore è tutt’altro che lineare, e questo rende l’intervento del Glide troppo brusco all’inizio e lo vede tendere solo asintoticamente al valore finale… Questa apparentemente vuota considerazione trigonometrica, si traduce, più praticamente, in un effetto armonicamente “fuori posto”, poco piacevole, innaturale. E’ necessario fare in modo di passare da una frequenza alla successiva con una funzione lineare. Anche per ottenere questo la soluzione non sembrerebbe lontana: il condensatore può essere caricato (o scaricato) attraverso un generatore di corrente costante!
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Schema a blocchi Glide 2" src="gfx/39_BLK_GLIDE_2.jpg" width="799" height="353">
+        </div>
+
+        <p class="text-blue">
+            Ecco qua: un comparatore provvede a determinare la carica (o scarica) – a corrente costante - del condensatore. Ma proviamo a vedere il risultato su tre note, cioè livelli di tensione. I primi due molto vicini. Il terzo invece decisamente più alto degli altri. Purtroppo (ed è evidente anche dall’impressione di ascolto), c’è ancora qualcosa che non va… La funzione di carica del condensatore (e ci mancherebbe altro) è una retta che ha sempre la stessa pendenza, determinata dal controllo “Glide” attraverso il nostro generatore di corrente costante. Visto che la corrente è costante, diventa variabile (e molto) il tempo necessario a coprire l’intervallo che c’è tra un livello di tensione ed un altro.<br>
+            Il tempo di intervento, perché l’effetto sia appropriato, naturale, “rotondo” deve essere sempre il solito… Ma come è possibile caricare/scaricare un condensatore con una funzione lineare la cui pendenza vari a seconda dell’intervallo di tensione da coprire, per mantenere costante (e naturalmente regolabile) il tempo di carica? Naturalmente ho cercato un po’ in giro per vedere se trovavo qualcosa di “già pronto”, ma senza successo. Purtroppo era ancora tutto da rifare. Ad un certo punto mi è venuto in mente di lasciar perdere il condensatore (almeno nella sua accezione classica) e di provare ad utilizzare la tecnica PWM interponendo un elemento variabile tra l’ingresso e la uscita. Dopo qualche tentativo con un singolo elemento, ecco qua:
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Schema a blocchi Glide 3" src="gfx/40_BLK_GLIDE_3.jpg" width="799" height="579">
+        </div>
+
+        <p class="text-blue">
+            Ho realizzato un controllo PWM di discreta qualità col solito trucchetto di sempre: si collega l’uscita di un oscillatore triangolare all’ingresso di un comparatore. L’altro ingresso del comparatore è connesso ad un generatore di rampa lineare in salita. Il generatore può essere resettato dall’impulso “Trigger” (anche stretto) attraverso il relativo ingresso. Questo impulso deve essere presente (immaginando una tastiera) ogni volta che si preme un tasto. A regime, il generatore di rampa ha l’uscita “alta”, perché il controllo PWM inviato all’interruttore analogico SW1 è tale per cui l’interruttore viene azionato con un duty-cycle vicino al 100%. L’ingresso, quindi, è praticamente collegato con l’uscita. Gli interruttori analogici SW1-SW2 formano una specie di “potenziometro PWM” controllato dal generatore di rampa perché SW2 è controllato dal solito segnale di SW1 ma con logica invertita. Quando si preme un tasto (istante “0”), il trigger inizializza il generatore di rampa, che determina istantaneamente su SW1 un duty cycle allo 0% (quindi del 100% per SW2), in crescita, con una pendenza lineare impostata dal controllo “glide” del generatore di rampa. Nello stesso istante l’interruttore analogico SW3 del Sample & Hold si è aperto, ed alla sua uscita (collegata a SW2) è disponibile il livello di tensione pre-esistente. Da qui in poi, il duty cycle del PWM comincia a crescere, per cui l’uscita, controllata da SW1 e SW2, salendo (o scendendo), inizia ad avvicinarsi al potenziale di ingresso (SW1) e ad allontanarsi dal valore di tensione pre-esistente, ancora disponibile su SW2 grazie al Sample & Hold. A metà della rampa il duty cycle sarà al 50% e l’uscita si troverà al 50% del suo cammino, che la porterà, al termine della salita della rampa, al 100% del valore dell’ingresso. Ad un briciolo dal termine della salita della rampa il comparatore 2 determina la chiusura di SW3 che manterrà aggiornato il Sample & Hold sul potenziale dell’ingresso fino al trigger successivo. Problema risolto!... Ed ora lo schema reale:
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Schema elettrico Linear Glide" src="gfx/41_SCH_GLIDE_05.jpg" width="799" height="547">
+        </div>
+
+        <p class="text-blue">
+            IC3/a costituisce lo switch SW1 che vedevamo nello schema a blocchi. Il circuito è costruito attorno al CDA (Current Differential Amplifier) LM3900. Rispetto agli operazionali classici forse questi aggeggi hanno il vantaggio di poter sviluppare parecchie funzionalità solo con 2, massimo 3 resistenze esterne. Mi sa, però, che il rovescio della medaglia (causa il tipo di polarizzazione) sia una dipendenza un po’ troppo asfissiante dalla tensione di alimentazione, soprattutto rispetto agli op-amp tradizionali.
+        </p>
+
+
+
+        <p class="text-blue">
+            IC1/a e IC1/b formano un oscillatore triangolare a circa 13 KHz. IC1/c, assieme al suo transistor di reset, costituisce il generatore di rampa, che attraverso il potenziometro, può essere regolata fino ad una durata massima di 120mSec circa. IC2/a è il comparatore 1 dello schema a blocchi. IC1/d è un comparatore la cui uscita è bassa solo in corrispondenza del fronte di salita della rampa. Tutto il resto del tempo tiene ben chiuso IC3/b che, assieme a IC2/b realizza Sample & Hold. In questo modo, all’impulso di trigger, parte la rampa e si apre IC3/b che così lascia fluttuante l’ingresso di IC2/b e relativo condensatore (0.33uF). In questo momento il condensatore è rimasto carico con il “vecchio” valore di tensione, e ci resterà un bel pezzo perché IC2 è un operazionale con ingresso a fet. Siamo quindi nella fase di inizio della rampa e alla uscita di IC2/b abbiamo disponibile il “vecchio” valore di tensione per tutto il tempo che può servire. IC3/c serve solo ad invertire la logica di controllo PWM per IC3/d. A questo punto, IC3/a ed IC3/d (che sono pilotati con logica invertita), grazie al PWM si comportano come un potenziometro che porta progressivamente l’uscita dal “vecchio” valore di tensione (sul piedino 10 di IC3/d) al “nuovo” valore (piedino 1 di IC3/a) rispettando il tempo di intervento e l’andamento lineare della rampa.<br>
+            <br>
+            Rimane il fatto che, nel momento di intervento del “glide” l’uscita CV viene modulata in PWM. Dopo una attenta osservazione del funzionamento non mi sono preoccupato di aggiungere neanche un filtrino. Perché? La frequenza di lavoro PWM è molto al di sopra della banda udibile, mentre la banda passante dell’ingresso di controllo dei VCO arriva a coprire si e no la prima parte della banda audio: la modulazione in ingresso viene integrata perfettamente.
+        </p>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Foto PCB Glide reale" src="gfx/42_IMG_IPL_GLIDE.jpg" width="799" height="309">
+        </div>
+
+        <p class="text-blue">
+            Questo modulo è realizzato con tecnologia di montaggio tradizionale e, come già accennato, trova posto sopra al PCB di output, inserito sulle apposite pin-strip femmina. A questo proposito, devo precisare che, come in altre occasioni all’interno di questo progetto, le file pin-strip maschio impiegate in questa scheda sono utilizzate dal medesimo lato in cui sono saldate (attenzione a non stagnare la parte di pin che deve scorrere nella femmina!). In questo caso, inserendo il modulo a fondo la distanza tra i PCB si riduce troppo. Sarebbero necessarie file di connessione un po’ più alte. Per ora ho risolto aggiungendo, sotto ad ognuna delle due file, un maschio ed una femmina saldati insieme: una specie di prolunga.<br>
+            La lista componenti:
+        </p>
+
+        <!-- Inizio Tabella Componenti PCB9 Glide validata -->
+        <table class="components-table">
+            <thead>
+                <tr>
+                    <th>Q.tà</th>
+                    <th>Descrizione Componente</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Resistore 1M2 ¼ w 5%</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Resistore 1M ¼ w 5%</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Resistore 680K ¼ w 5%</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Resistore 180K ¼ w 5%</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Resistore 120K ¼ w 5%</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Resistore 82K ¼ w 5%</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Resistore 68K ¼ w 5%</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Resistore 39K ¼ w 5%</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Resistore 22K ¼ w 5%</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Resistore 15K ¼ w 5%</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Resistore 10K ¼ w 5%</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Resistore 68K ¼ w 5%</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Resistore 3K3 ¼ w 5%</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Resistore 2K2 ¼ w 5%</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Condensatore poliestere 330 nF 50 volt</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Condensatore poliestere 220 nF 50 volt</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Condensatore multistrato 100 nF 50 volt</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Condensatore ceramico 68 pF</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>LM3900 DIP 14</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>4066 DIP 14</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>TL082 DIP 8</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Zoccolo DIL 8</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Zoccolo DIL 14</td>
+                </tr>
+               <tr>
+                    <td>1</td>
+                    <td>Transistor BC237</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Diodo 1N4148</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Zoccolo DIL 8</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Potenziometro 470K Log</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Fila pin-strip maschio diritto 7 contatti p. 2.54</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Fila pin-strip maschio diritto 5 contatti p. 2.54</td>
+                </tr>
+
+
+</tbody>
+</table>
+
+
+        <p id="sec13" class="heading-section">13. Guida Sintetica</p>
+        
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Pannello Completo" src="gfx/43_IMG_PAN_FULL_0714.jpg" width="799" height="220">
+        </div>
+        
+        <p class="text-blue">
+            <strong>CLOCK</strong><br>
+            Il potenziometro “bias” determina la frequenza del clock di avanzamento del sequencer, il potenziometro “control” imposta la percentuale CV che, dall’ingresso di controllo “c”, incrementa la frequenza di clock. Le uscite “2” e “4” forniscono rispettivamente segnali rettangolari 2 e 4 volte la frequenza di avanzamento di clock.
+        </p>
+        
+        <p class="text-blue">
+            <strong>PICMICRO SEQUENCER ENGINE</strong><br>
+            Utilizzando un pulsante della prima fila (STEP) in coppia con uno della fila intermedia (PITCH) si programma la nota selezionata all’interno dello step impostato.<br>
+            Utilizzando un pulsante della prima fila (STEP) in coppia con uno dei primi 13 tasti della fila inferiore (CNTL) i parametri attribuiti dalla fila superiore vengono utilizzati per impostare una opzione selezionata dalla fila inferiore:
+        </p>
+
+        <!-- Tabella Opzioni Controllo validata HTML5 -->
+        <table class="components-table">
+            <thead>
+                <tr>
+                    <th>N.</th>
+                    <th>Descrizione Funzione Opzione</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Pitch0[#] attiva/disattiva CpAux (impulso di comando ausiliario) su step selezionato</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>PitchT[#] inverte il pitch-split di ottava per lo step selezionato</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Gate0[#] disabilita impulsi gate per lo step selezionato</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>Gate1[#] imposta un impulso gate per lo step selezionato*</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>Gate2[#] imposta 2 impulsi gate per lo step selezionato*</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>Gate4[#] imposta 4 impulsi gate per lo step selezionato*</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>Sngl[#] imposta loop singolo (no pattern) fino allo step selezionato (2-16)</td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td>Rpts[#] avvia modo pattern con q.tà di ripetizioni: 1=2 rpts; 2=4 rpts; 3=8 rpts</td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td>Wide[#] imposta la q.tà di step per pattern (2-8)</td>
+                </tr>
+
+                <tr>
+                    <td>10</td>
+                    <td>Ptrs[#] imposta la q.tà di patterns per loop (2-8)</td>
+                </tr>
+                <tr>
+                    <td>11</td>
+                    <td>Save[#] salva i parametri della sequenza corrente in EEProm (1-15)</td>
+                </tr>
+                <tr>
+                    <td>12</td>
+                    <td>Load[#] carica la sequenza da EEProm (1-15) oppure imposta modo random (16)</td>
+                </tr>
+                <tr>
+                    <td>13</td>
+                    <td>Intl[#] carica una sequenza Internal preset (1-16)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p class="text-blue">
+            *Quando il tasto “loop” è attivato, il sequencer permette variazioni di gate in tempo reale senza memorizzarle.<br>
+            Gli ultimi 3 pulsanti di destra della fila inferiore attivano comandi immediati che non necessitano di parametri aggiuntivi:
+        </p>
+
+        <ul class="features-list" style="color: #0000ff;">
+            <li>Loop: attiva/disattiva modo loop tra l’ultima sequenza caricata da EEprom e/o abilita variazioni di gate.</li>
+            <li>Avanti: se in run, avanza a pattern successivo; se in stop avanza a step successivo.</li>
+            <li>Run/Stop: avvia o arresta il sequencer.</li>
+        </ul>
+
+        <p class="text-blue">
+            <strong><u>CV OUT</u></strong><br>
+            Il potenziometro “Tuning” permette di accordare il sequencer in un ambito di circa 4 semitoni.<br>
+            Il potenziometro “Glide” attribuisce al CV un Glide compreso tra 4 e 120 mSec.<br>
+            I commutatori “PitchB” e “PitchT” (pitch-split) permettono ciascuno di selezionare tra 4 ottave la propria di riferimento.<br>
+            Il jack “CV Out” è l’uscita analogica da collegare all’ingresso di controllo del VCO esterno.<br>
+            Le uscite “PitchB” e “PitchT” sono a livello logico alto quando il relativo pitch-split è attivo.
+        </p>
+
+        <p class="text-blue">
+            <strong><u>TR OUT</u></strong><br>
+            Il commutatore CpAux Mode permette di selezionare l’impulso di comando ausiliario come:<br>
+            Pitch0: Durante gli step attivati viene azzerata l’uscita analogica CV.<br>
+            Sustain: Durante gli step attivati viene forzata a “1” l’uscita gate per condurre in fase di “sustain” gli ADSR esterni connessi.<br>
+            Ext: Nessuna funzionalità interna, il comando può essere utilizzato esternamente attraverso la relativa uscita.<br>
+            Il deviatore Trig Sel seleziona, per l’uscita verso l’ADSR:<br>
+            “Gate”: di durata dipendente dalla frequenza di clock e dal numero di gate programmati.<br>
+            “Pulse”: un impulso trigger sempre con 3 mSec. di durata.<br>
+            Le uscite G1, G2, G4, si trovano a livello alto durante l’esecuzione degli step in cui sono programmati 1, 2 o 4 Gate.<br>
+            L’ uscita CpA si trova a livello alto durante l’esecuzione degli step in cui risulta attivo l’impulso di comando ausiliario.<br>
+            <br>
+            <strong>Sequenze “Internal Preset”</strong>
+        </p>
+
+        <ul class="features-list" style="color: #0000ff;">
+            <li>Internal Preset #1: Taratura - ”La” su 16 step; PitchB- PitchT alternati</li>
+            <li>Internal Preset #2: Taratura - scala 16 semitoni su 16 step</li>
+            <li>Internal Preset #3: Taratura - scala toni do-DO-do su 16 step</li>
+            <li>Internal Preset da #4 a #16: Sequenze preset</li>
+        </ul>
+
+        <div class="text-center">
+            <img class="responsive-img img-panel" alt="Box Sequencer" src="gfx/44_IMG_BOX_0757.jpg" width="799" height="220">
+        </div>
+
+        <p class="text-blue">
+            Ho costruito il box del sequencer della larghezza adatta per integrarsi alla struttura del mio synth, tuttavia, in caso di utilizzo “da tavolo”, i supporti di fissaggio al sintetizzatore consentono di inclinarlo per operare più agevolmente. Più di recente, ho occupato lo spazio ancora a disposizione del box con un <a style="color: red; text-decoration: none; font-weight: bold;" href="../vco/vco.html">doppio vco</a> V/F ed un filtro <a style="color: red; text-decoration: none; font-weight: bold;" href="../shifter/shifter.html">phase shifter</a>.
+        </p>
+
+        <p id="sec14" class="heading-section">14. Area Download</p>
+        
+        <p class="text-blue">
+            Potete trovare l’intera documentazione del progetto nell’archivio <a style="color: red; font-weight: bold;" href="doc/Progetto_PMS.rar">Progetto_PMS.rar</a>
+        </p>
+        
+        <p class="text-blue" style="font-weight: bold; margin-top: 20px;">
+            Il demo su Youtube:
+        </p>
+
+        <!-- Sezione Video YouTube Flexbox (Sostituisce la vecchia tabella layout) -->
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin: 20px 0;">
+            <iframe src="https://www.youtube.com/embed/CQZbjmilZuY" height="345" width="420" style="border: none; max-width: 100%;"></iframe>
+            <iframe src="https://www.youtube.com/embed/bbfdZrPnNF0" height="345" width="420" style="border: none; max-width: 100%;"></iframe>
+        </div>
+
+        <!-- Footer dei Collegamenti -->
+        <div style="display: flex; justify-content: space-between; border-top: 1px solid #ffffff; padding-top: 20px; margin-top: 30px;">
+            <div>
+                <a href="../index.html" style="color: #ff0000; text-decoration: none; font-weight: bold; font-size: 1.15em;">Synth Page</a>
+            </div>
+            <div>
+                <a href="https://black-cloud.freecluster.eu/" style="color: #ff0000; text-decoration: none; font-weight: bold; font-size: 1.15em;">Home</a>
+            </div>
+        </div>
+
+    </main>
+
+</body>
+</html>
+

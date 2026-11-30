@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Schemi elettrici e documentazione per l'autocostruzione del Sequencer Analogico (PMS) per synth modulare di Stefano Maurri.">
+    <link rel="canonical" href="https://black-cloud.freecluster.eu/synth/pms/pms.html">
+    <link rel="icon" type="image/vnd.icon" href="../circuit.png">
+    <title>Diy Sequencer Circuit | Stefano Maurri</title>
+    <meta name="author" content="Stefano">
+    <style>
+        /* STILI GLOBALI VALIDATI */
+        body {
+            background-color: #000000;
+            color: #FFFFFF;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        /* CONTENITORE PRINCIPALE (EX TABELLA) */
+        .main-container {
+            max-width: 1024px;
+            margin: 0 auto;
+            background: url("../icons/STUCCO_S_n_v.gif") repeat;
+            border: 1px solid #ffffff;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* FORMATTAZIONE TESTI */
+        .title-cyan {
+            color: #008080;
+            font-size: 2.5em;
+            text-align: center;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle-darkred {
+            color: #800000;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .heading-section {
+            color: #800000;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: justify;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+.text-blue {
+    color: #0000ff;
+    font-size: 1.2em;
+    text-align: justify;
+    font-family: serif;
+    line-height: 1.2;
+}
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* IMMAGINI RESPONSIVE */
+        .responsive-img {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .img-header { width: 870px; }
+        .img-panel { width: 799px; }
+
+        /* STRUTTURE ELENCHI */
+        .index-list {
+            color: #800000;
+            font-weight: bold;
+            font-size: 1.15em;
+            line-height: 1.6;
+            padding-left: 20px;
+        }
+        
+        .index-list a {
+            color: #800000;
+            text-decoration: none;
+        }
+        
+        .index-list a:hover {
+            text-decoration: underline;
+        }
+
+        .features-list {
+            color: #000000;
+            font-size: 1.15em;
+            line-height: 1.5;
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* TABELLE STRUTTURATE E VALIDE */
+        .components-table {
+            width: 90%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            color: #000000;
+            background-color: #ffffff;
+        }
+        
+        .components-table th, .components-table td {
+            border: 1px solid #000000;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .components-table th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        
+        .components-table td:first-child {
+            width: 10%;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>DIY SEQUENCER CIRCUIT</h1>
+
+    <main class="main-container">
+        
+        <p class="title-cyan">PICMICRO MUSIC SEQUENCER</p>
+        
+        <p class="subtitle-darkred">
+            Modulo sequencer con spiccate attitudini live per sintetizzatori analogici dotati di vco lineari
+        </p>
+        
+        <p class="subtitle-darkred">con PIC16F876</p>
+        
+        <div class="text-center">
+            <img class="responsive-img img-header" alt="PICMICRO Music Sequencer Front" src="gfx/00_IMG_PMS_0718_870.jpg" width="870" height="462">
+        </div>
+
+        <p class="heading-section">Introduzione</p>
+        
+        <p class="text-blue">
+            Midi? grande, niente da dire. La possibilità di programmare minuti, ore di musica (e audio!) su più tracce, a suo tempo mi rese euforico, e (oltre alla mancanza di spazio) fu il motivo principale che mi spinse a gettare nel cassonetto il vecchio sequencer analogico, un dinosauro autocostruito che, più che alla “Crystal Machine” di Tim Blake, somigliava alla consolle di una centrale atomica russa dei tempi della guerra fredda.<br>
+            Col tempo, però, iniziò ad assalirmi il sospetto che, con tutto il rispetto per le sconfinate prestazioni dei nuovi sistemi, ora mancasse qualcosa di fondamentale: la possibilità di smanettare qua e là, modificando in tempo reale i loop senza aver preparato niente prima. Insomma, sfruttando le prerogative dell’analogico, avere anche la possibilità di patchare cavi, premere bottoni e girare manopole per sentire cosa viene fuori piuttosto che programmare sempre e tutto davanti al monitor. Come avrete modo di valutare presto, questo progetto non ripropone il “solito” sequencer da 8 step realizzato con un NE555, un 4017 ed una fila di potenziometri. Per le sue caratteristiche è piuttosto una macchina che ha l’aspirazione di integrarsi con il miglior set di moduli che potete avete sotto mano.
+        </p>
+
+        <p class="text-blue">
+</div>
+      
+<div class="text-center">
+      <img class="responsive-img img-panel" alt="Foratura pannello" src="gfx/02_IMG_PAN_FOR_0696_799.JPG" width="799" height="383">
+    </div>
+
+        <p class="text-blue">
+            Si prende poi un foglio di carta trasparente da ricalco e si fissa sopra la stampa per proteggerla. A questo punto si inserisce il tutto all’interno delle lastrine, si centra il foro stringendole (il foglio rimane bloccato all’interno) e con una lima tonda appuntita si sfonda il foro e si insiste sulla circonferenza fino a consumare tutta la carta ed aver ottenuto un foro perfetto.<br>
+            Al termine della foratura si toglie la pellicola di protezione e si fa aderire la nostra stampa-etichetta, centrandola perfettamente sui fori del pannello. Premere bene ma senza strofinare per non rovinare la stampa.<br>
+            Quindi si rifila l’eccesso di carta ai bordi e si protegge con almeno un paio di mani (la prima molto leggera) di vernice trasparente spray opaca a rapida essiccazione. Io ho adoperato “Professional Color - Incolore Opaco Special” acquistato da OBI.
+        </p>
+
+        <div class="text-center"> </div>
+
+        <p class="text-blue">
+            Ecco il risultato finito del pannello. Questo sistema ha anche la interessante caratteristica di poter nascondere (como è capitato di fare a me) eventuali fori “fantasma” dietro l’etichetta. Le grafiche in alta risoluzione di questo pannello, dell’altro e quelle utili per la foratura le potete trovare, insieme a tutto ciò che è utile scaricare, in fondo all’articolo.<br>
+            È il momento di iniziare ad entrare nel merito del progetto.
+        </p>
+
+
+
+ 
+        <p id="sec1" class="heading-section">1. Schemi</p>
+        
+        <div class="text-center">
+      <img class="responsive-img img-panel" alt="Foratura pannello" src="gfx/02_IMG_PAN_FOR_0696_799.JPG" width="799" height="383">
+    </div>   
+           
+           
+           <p class="text-blue">
+            …preambolo inutile per gli irriducibili del settore ma che può almeno soddisfare un minimo di curiosità in tutti gli altri.<br>
+            Nella CV (Control Voltage) Music (i sintetizzatori analogici, per intendersi), il sequencer serve a creare una sequenza di tensioni (STEP) che, applicate ad un VCO (Voltage Control Oscillator) produrrà la caratteristica sequenza di note (o arpeggio) in loop. Inoltre, al sequencer spetta anche almeno il compito di fornire un trigger (GATE) in corrispondenza dell’inizio di ogni nota per poter controllare attraverso un opportuno generatore di inviluppo (EG o ADSR) esterno, eventuali filtri o modulatori utilizzati nella catena audio del sintetizzatore. Il nostro sequencer-base quindi, è una scatola con almeno 2 uscite: una analogica, in grado di guidare il VCO in un certo range musicale, ed una on-off adatta a controllare il GATE di un ADSR. I controlli del sequencer permettono di impostare la sequenza delle note, e magari anche di poter organizzare sottosequenze di note – i pattern - che potranno essere ripetuti un certo numero di volte o richiamati manualmente.
+        </p>
+
+               <div class="text-center">
+      <img class="responsive-img img-panel" alt="Foratura pannello" src="gfx/02_IMG_PAN_FOR_0696_799.JPG" width="799" height="383">
+    </div>   
+           
+           
+           <p class="text-blue">
+            …preambolo inutile per gli irriducibili del settore ma che può almeno soddisfare un minimo di curiosità in tutti gli altri.<br>
+            Nella CV (Control Voltage) Music (i sintetizzatori analogici, per intendersi), il sequencer serve a creare una sequenza di tensioni (STEP) che, applicate ad un VCO (Voltage Control Oscillator) produrrà la caratteristica sequenza di note (o arpeggio) in loop. Inoltre, al sequencer spetta anche almeno il compito di fornire un trigger (GATE) in corrispondenza dell’inizio di ogni nota per poter controllare attraverso un opportuno generatore di inviluppo (EG o ADSR) esterno, eventuali filtri o modulatori utilizzati nella catena audio del sintetizzatore. Il nostro sequencer-base quindi, è una scatola con almeno 2 uscite: una analogica, in grado di guidare il VCO in un certo range musicale, ed una on-off adatta a controllare il GATE di un ADSR. I controlli del sequencer permettono di impostare la sequenza delle note, e magari anche di poter organizzare sottosequenze di note – i pattern - che potranno essere ripetuti un certo numero di volte o richiamati manualmente.
+        </p>
+ 
+          <div class="text-center">
+      <img class="responsive-img img-panel" alt="Foratura pannello" src="gfx/02_IMG_PAN_FOR_0696_799.JPG" width="799" height="383">
+    </div>   
+           
+           
+           <p class="text-blue">
+            …preambolo inutile per gli irriducibili del settore ma che può almeno soddisfare un minimo di curiosità in tutti gli altri.<br>
+            Nella CV (Control Voltage) Music (i sintetizzatori analogici, per intendersi), il sequencer serve a creare una sequenza di tensioni (STEP) che, applicate ad un VCO (Voltage Control Oscillator) produrrà la caratteristica sequenza di note (o arpeggio) in loop. Inoltre, al sequencer spetta anche almeno il compito di fornire un trigger (GATE) in corrispondenza dell’inizio di ogni nota per poter controllare attraverso un opportuno generatore di inviluppo (EG o ADSR) esterno, eventuali filtri o modulatori utilizzati nella catena audio del sintetizzatore. Il nostro sequencer-base quindi, è una scatola con almeno 2 uscite: una analogica, in grado di guidare il VCO in un certo range musicale, ed una on-off adatta a controllare il GATE di un ADSR. I controlli del sequencer permettono di impostare la sequenza delle note, e magari anche di poter organizzare sottosequenze di note – i pattern - che potranno essere ripetuti un certo numero di volte o richiamati manualmente.
+        </p>     
+                   
+        <p id="sec2" class="heading-section">2. Circuiti stampati</p>
+        
+                <div class="text-center">
+      <img class="responsive-img img-panel" alt="Foratura pannello" src="gfx/02_IMG_PAN_FOR_0696_799.JPG" width="799" height="383">
+    </div>   
+           
+           
+           <p class="text-blue">
+            …preambolo inutile per gli irriducibili del settore ma che può almeno soddisfare un minimo di curiosità in tutti gli altri.<br>
+            Nella CV (Control Voltage) Music (i sintetizzatori analogici, per intendersi), il sequencer serve a creare una sequenza di tensioni (STEP) che, applicate ad un VCO (Voltage Control Oscillator) produrrà la caratteristica sequenza di note (o arpeggio) in loop. Inoltre, al sequencer spetta anche almeno il compito di fornire un trigger (GATE) in corrispondenza dell’inizio di ogni nota per poter controllare attraverso un opportuno generatore di inviluppo (EG o ADSR) esterno, eventuali filtri o modulatori utilizzati nella catena audio del sintetizzatore. Il nostro sequencer-base quindi, è una scatola con almeno 2 uscite: una analogica, in grado di guidare il VCO in un certo range musicale, ed una on-off adatta a controllare il GATE di un ADSR. I controlli del sequencer permettono di impostare la sequenza delle note, e magari anche di poter organizzare sottosequenze di note – i pattern - che potranno essere ripetuti un certo numero di volte o richiamati manualmente.
+        </p>
+
+               <div class="text-center">
+      <img class="responsive-img img-panel" alt="Foratura pannello" src="gfx/02_IMG_PAN_FOR_0696_799.JPG" width="799" height="383">
+    </div>   
+           
+           
+           <p class="text-blue">
+            …preambolo inutile per gli irriducibili del settore ma che può almeno soddisfare un minimo di curiosità in tutti gli altri.<br>
+            Nella CV (Control Voltage) Music (i sintetizzatori analogici, per intendersi), il sequencer serve a creare una sequenza di tensioni (STEP) che, applicate ad un VCO (Voltage Control Oscillator) produrrà la caratteristica sequenza di note (o arpeggio) in loop. Inoltre, al sequencer spetta anche almeno il compito di fornire un trigger (GATE) in corrispondenza dell’inizio di ogni nota per poter controllare attraverso un opportuno generatore di inviluppo (EG o ADSR) esterno, eventuali filtri o modulatori utilizzati nella catena audio del sintetizzatore. Il nostro sequencer-base quindi, è una scatola con almeno 2 uscite: una analogica, in grado di guidare il VCO in un certo range musicale, ed una on-off adatta a controllare il GATE di un ADSR. I controlli del sequencer permettono di impostare la sequenza delle note, e magari anche di poter organizzare sottosequenze di note – i pattern - che potranno essere ripetuti un certo numero di volte o richiamati manualmente.
+        </p>
+       
+        <p id="sec3" class="heading-section">3. Cablaggio</p>
+          <div class="text-center">
+      <img class="responsive-img img-panel" alt="Foratura pannello" src="gfx/02_IMG_PAN_FOR_0696_799.JPG" width="799" height="383">
+    </div>   
+           
+           
+           <p class="text-blue">
+            …preambolo inutile per gli irriducibili del settore ma che può almeno soddisfare un minimo di curiosità in tutti gli altri.<br>
+            Nella CV (Control Voltage) Music (i sintetizzatori analogici, per intendersi), il sequencer serve a creare una sequenza di tensioni (STEP) che, applicate ad un VCO (Voltage Control Oscillator) produrrà la caratteristica sequenza di note (o arpeggio) in loop. Inoltre, al sequencer spetta anche almeno il compito di fornire un trigger (GATE) in corrispondenza dell’inizio di ogni nota per poter controllare attraverso un opportuno generatore di inviluppo (EG o ADSR) esterno, eventuali filtri o modulatori utilizzati nella catena audio del sintetizzatore. Il nostro sequencer-base quindi, è una scatola con almeno 2 uscite: una analogica, in grado di guidare il VCO in un certo range musicale, ed una on-off adatta a controllare il GATE di un ADSR. I controlli del sequencer permettono di impostare la sequenza delle note, e magari anche di poter organizzare sottosequenze di note – i pattern - che potranno essere ripetuti un certo numero di volte o richiamati manualmente.
+        </p>
+
+
+
+      <p id="sec4" class="heading-section">4. WaveFolder su Oscilloscopio</p>
+        <div class="text-center">
+      <img class="responsive-img img-panel" alt="Foratura pannello" src="gfx/02_IMG_PAN_FOR_0696_799.JPG" width="799" height="383">
+        </div>
+
+        <p class="text-blue">
+            Per cominciare c’è un bel +5volt per il PIC che va bene per tutta la logica cmos e anche per alimentare i led. Poi, dall’inizio, ho immaginato di poter aggiungere prima o poi anche un modulo VCO che necessitasse di una alimentazione duale di 9 volt. La alimentazione positiva (+9) è utilizzata per i componenti analogici di controllo (operazionali e interruttori analogici). Rimaneva l’annoso problema di assicurare, per questi ultimi, anche uno straccio di tensione negativa per consentirgli di lavorare linearmente anche ad un potenziale di uscita vicino allo 0. Sarebbe potuto andare bene anche il – 9 (già disponibile), ma sfortunatamente con il +9 fanno 18 volt e sarei stato fuori rating per la maggior parte di questi componenti. Per questo motivo ho fornito l’alimentatore anche della tensione negativa di -3volt.
+        </p>
+
+ 
+
+        <p id="sec5" class="heading-section">5. Considerazioni</p>
+        
+ 
+
+        <p class="text-blue">
+            Questa schedina supporta la logica e i led che permettono di visualizzare il pitch (la nota) in fase di esecuzione. I supporti di fissaggio che si intravedono nella foto li ho approntati in una fase successiva con spezzoni di canalina tagliati e incollati tra loro con colla bicomponente.
+        </p>
+
+ 
+
+
+        <p id="sec6" class="heading-section">6. Audio Samples</p>
+        
+ 
+
+        <p class="text-blue">
+            Questa schedina supporta la logica e i led che permettono di visualizzare lo step in fase di esecuzione, e che attraverso il lampeggio segnalano la quantità di impulsi di gate impostata. Inoltre, attraverso il colore del led (vengono utilizzati led bicolori) , per ogni step viene monitorato il pitch-split impostato. Ma cos’è il “pitch-split”? In ogni configurazione di sequenza ciascuno step ha a disposizione un bit al quale, sulla scheda di uscita, sarà assegnata una specifica ottava selezionabile attraverso un commutatore per ciascuno dei due pitch-split. Questi li ho chiamati “PitchB”(Base) e “PitchT”(Traspose) perché, in un primo momento, avevo immaginato di rendere possibile il traspose di ottava solo su quest’ultimo mantenendo su una ottava intermedia (Base) il primo dei due. Quando poi sono arrivato progettare la sezione di uscita ho realizzato che era comodo, oltre che utile, rendere l’ottava selezionabile per entrambi... In effetti ho potuto constater che la possibilità di cambiare di ottava “al volo” solo per determinati step mentre il sequencer gira permette di ottenere variazioni spesso molto interessanti.<br>
+            La patch che si può vedere in foto riguarda il fatto che, dopo aver montato la schedina ho cambiato idea su quale doveva essere il colore dei led per identificare i pitch-split( “Base”=arancio). Invece di dissaldare e risaldare tutti i led invertendone la posizione è stato più veloce invertire i pilotaggi delle relative colonne. Nel master definitivo che ho postato (vedi lato sinistro della posizionale), ho previsto piazzole aggiuntive sulle resistenze di colonna: in questo modo, per ottenere l’inversione dei colori, è sufficiente saldare le due resistenze da 4K7 in una posizione piuttosto che in un’altra (da A a B o viceversa).
+        </p>
+
+ 
+      <!-- Tabella Componenti PCB3 integrata e validata -->
+        <table class="components-table">
+            <thead>
+                <tr>
+                    <th>Q.tà</th>
+                    <th>Descrizione Componente</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>4514 SOIC 24 SMD</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>ULN2803A SOIC 18 SMD</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>4001 SOIC 14 SMD</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>BC846 SOT23 SMD</td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td>Resist. 22K 0805 SMD</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Resist. 33K 0805 SMD</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Resist. 4K7 0805 SMD</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Resist. 150 Ohm 0805 SMD</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Cond. ceramico 100n 0805 SMD</td>
+                </tr>
+                <tr>
+                    <td>16</td>
+                    <td>Led 5mm arancio/verde (Farnell cod.1581198)</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Spezzone di 13 pin-strip 90° passo 2.54 maschio</td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+        <!-- Sezione Video YouTube Flexbox (Sostituisce la vecchia tabella layout) -->
+        <!-- Footer dei Collegamenti -->
+        <div style="display: flex; justify-content: space-between; border-top: 1px solid #ffffff; padding-top: 20px; margin-top: 30px;">
+            <div>
+                <a href="../index.html" style="color: #ff0000; text-decoration: none; font-weight: bold; font-size: 1.15em;">Synth Page</a>
+            </div>
+            <div>
+                <a href="mailto:black-cloud@libero.it" style="color: #ff0000; text-decoration: none; font-weight: bold; font-size: 1.15em;">Stefano</a>
+            </div>
+        </div>
+
+    </main>
+
+</body>
+</html>
+
