@@ -1,291 +1,597 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <link rel="canonical" href="https://black-cloud.freecluster.eu/">
-    <link rel="icon" type="image/vnd.icon" href="circuit.png">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Qui puoi trovare soluzioni per costruire un sintetizzatore modulare o una originale pista per bilie da spiaggia. E puoi accedere alle riduzioni video della multiproiezione 'Svegliati e Sogna 2017' ">
-    <meta name="robots" content="index, follow">
-
-    <title>Immaginare per costruire - Stefano Maurri</title>
-    <style>
-        /* Reset di base */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #2c3e50; /* Colore di sfondo scuro per il portale */
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-            align-items: center;
-        }
-
-        /* Contenitore principale: ora ha flex-direction e gestisce gli ordini */
-        .main-container {
-            width: 100%;
-            max-width: 1024px;
-            padding: 15px;
-            display: flex;
-            flex-direction: column; 
-            gap: 15px;
-            flex-grow: 1;
-        }
-
-        /* STILE DELLE CELLE (CONTENITORI) */
-        .box {
-            position: relative; /* Necessario per posizionare il testo sopra l'immagine */
-            overflow: hidden;   /* Nasconde le parti di foto che "escono" dai bordi */
-            border-radius: 12px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-        }
-
-        /* L'IMMAGINE DENTRO LA CELLA */
-        .box-bg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-size: cover;
-            background-position: center;
-            transition: transform 0.5s ease;
-        }
-
-        /* MESSAGGIO IN SOVRAPPOSIZIONE (OVERLAY) */
-        .box-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.6); /* Sfondo scuro semi-trasparente */
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            opacity: 0; /* Invisibile di base */
-            transition: opacity 0.4s ease;
-            text-decoration: none; /* Rimuove la sottolineatura dal link */
-            padding: 20px;
-            text-align: center;
-            z-index: 2;
-        }
-
-        .box-overlay h2 {
-            font-size: 1.8rem;
-            margin-bottom: 10px;
-            transform: translateY(20px);
-            transition: transform 0.4s ease;
-        }
-
-        .box-overlay p {
-            font-size: 1rem;
-            background: #3498db;
-            padding: 8px 16px;
-            border-radius: 20px;
-            transform: translateY(20px);
-            transition: transform 0.4s ease 0.1s;
-        }
-
-        /* COMPORTAMENTO AL PASSAGGIO DEL MOUSE (HOVER) */
-        .box:hover .box-bg {
-            animation-play-state: paused; /* ARRESTA IL MOVIMENTO */
-            transform: scale(1.05); /* Un leggerissimo zoom statico d'effetto */
-        }
-
-        .box:hover .box-overlay {
-            opacity: 1; /* Mostra il messaggio */
-        }
-
-        .box:hover .box-overlay h2,
-        .box:hover .box-overlay p {
-            transform: translateY(0); /* Fa scivolare il testo elegantemente verso l'alto */
-        }
-
-        /* ASSEGNAZIONE DELLE FOTO E DELLE ANIMAZIONI */
-        /* Foto A: Si muove in orizzontale */
-        .box-a .box-bg {
-            background-image: url('FA.jpg'); 
-            background-size: auto 100%; /* Sforza lo scorrimento laterale dato che è molto schiacciata */
-            animation: scorriOrizzontale 20s ease-in-out infinite alternate;
-        }
-
-        /* Foto B: Muove da sinistra a destra */
-        .box-b .box-bg {
-            background-image: url('FB.jpg'); 
-            animation: scorriOrizzontale 25s ease-in-out infinite alternate;
-        }
-
-        /* Foto C: Muove da destra a sinistra (inversa) */
-        .box-c .box-bg {
-            background-image: url('FC.jpg'); 
-            animation: scorriOrizzontaleInverso 25s ease-in-out infinite alternate;
-        }
-
-        /* DEFINIZIONE DEI MOVIMENTI (FOTOGRAMMI) */
-        @keyframes scorriVerticale {
-            0% { background-position: center top; }
-            100% { background-position: center bottom; }
-        }
-
-        @keyframes scorriOrizzontale {
-            0% { background-position: left center; }
-            100% { background-position: right center; }
-        }
-
-        @keyframes scorriOrizzontaleInverso {
-            0% { background-position: right center; }
-            100% { background-position: left center; }
-        }
-
-        /* ==========================================
-           CONFIGURAZIONE BASE (Verticale / Mobile)
-        ========================================== */
-        .row-bc {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            width: 100%;
-            order: 1; /* Gruppo B e C appare per primo in alto su Mobile */
-        }
-
-        /* Altezze verticali */
-        .box-b, .box-c { height: 35vh; }
-        
-        .box-a { 
-            height: 12vh; /* Nuova altezza schiacciata */
-            width: 100%;
-            order: 2; /* Spinge l'elemento A sotto anche in verticale */
-        }
-
-        /* ==========================================
-           CONFIGURAZIONE ORIZZONTALE (PC / Landscape)
-        ========================================== */
-        @media (orientation: landscape) {
-            .row-bc {
-                flex-direction: row; /* Affianca B e C */
-                order: 1;            /* Resta in alto */
-            }
-            
-            .row-bc .box {
-                height: 50vh; 
-                transition: flex 0.3s ease;
-            }
-
-            /* Proporzione cella B (35% della larghezza) */
-            .box-b {
-                flex: 35; 
-            }
-
-            /* Proporzione cella C (65% della larghezza) */
-            .box-c {
-                flex: 65; 
-            }
-
-            .box-a {
-                height: 20vh; /* Altezza schiacciata per PC, originariamente 25 */
-                width: 100%;
-                order: 2;     /* Resta in basso */
-            }
-        }
-
-        /* Footer D */
-        footer {
-            width: 100%;
-            max-width: 1024px;
-            background-color: #111;
-            color: #888;
-            text-align: center;
-            padding: 15px;
-            font-size: 0.9rem;
-            margin-top: auto;
-        }
-		h1 {
-    font-size: 30px; /* Cambia questo valore in base alle tue preferenze */
-margin-bottom: 20px;
+<link rel="canonical" href="https://black-cloud.freecluster.eu/synth/">
+<link rel="icon" type="image/vnd.icon" href="circuit.png">
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <meta name="description" content="Schemi elettrici e documentazione per l'autocostruzione del Sintetizzatore Analogico Modulare (SAM) di Stefano Maurri. Ex progetto ospitato su unifi.it online dal 1997.">
+   <meta name="robots" content="index, follow">
+   <meta content="Stefano" name="author">
+   <title>SAM - Sintetizzatore Analogico Modulare DIY | Stefano Maurri</title>
+   <style>
+       body {
+           background-image: url('icons/DUMMYSM2.JPG');
+           background-color: #000000;
+           color: #000000;
+       }
+       a:link { color: #99ff99; }
+       a:visited { color: #99ff99; }
+       a:active { color: #ff0000; }
+       .centered { display: flex; justify-content: center; width: 100%; text-align: center; }
+       .font-white-large { color: #ffffff; font-size: 1.2em; }
+       .font-small-black { color: #000000; font-size: 0.75em; }
+       .font-red-bold { color: #ff0000; font-weight: bold; }
+       .font-yellow-small { font-family: Arial, Helvetica, sans-serif; color: #ffff00; font-size: 0.8em; }
+       .font-gray-italic { color: #c0c0c0; font-style: italic; }
+       .font-gray-text { color: #888888; }
+	   .font-white-text { color: #ffffff; }
+       .grid-module {border: 5px outset #888; border-collapse: separate; border-spacing: 6px; margin: 0 auto;}
+       .grid-module td { padding: 0; vertical-align: middle; border: 1px solid #777777;line-height: 3px;}
+	   h1, h2 { font-weight: bold; text-transform: uppercase; } 
+	   
+	   
+	   .grid-module2 {
+	   border: 5px outset #888;
+       border-collapse: separate;
+       border-spacing: 6px;
+       margin: 0 auto;
+       /* 1. Blocca la larghezza totale della tabella */
+       width: 880px; /* Sostituisci con la vecchia larghezza totale */
+       table-layout: fixed; 
 }
 
-    </style>
+      .grid-module2 td {
+      padding: 0;
+      vertical-align: middle;
+      border: 1px solid #777777;
+      line-height: 3px;
+      /* 2. Ripristina l'altezza delle righe */
+      height: 20px; /* Sostituisci con l'altezza dell'oggetto grafico rimosso */
+      /* 3. Riallinea il contenuto a destra come nell'ultima colonna */
+      text-align: right; 
+      padding-right: 10px; /* Opzionale: crea un po' di margine interno a destra */
+}
+
+     h1, h2 {
+     font-weight: bold;
+     text-transform: uppercase;
+}
+
+	   
+	   
+	   
+	   
+   </style>
 </head>
 <body>
-
-
-    <main class="main-container">
-        
-        <!-- Elemento A -->
-        <div class="box box-a">
-            <div class="box-bg"></div>
-            <a href="ses2017/index.html" class="box-overlay">
-                <h1>Svegliati e Sogna 2017</h1>
-                <p>Scopri di più</p>
-            </a>
-        </div>
-        
-        <!-- Gruppo B e C -->
-        <div class="row-bc">
-            <!-- Elemento B -->
-            <div class="box box-b">
-                <div class="box-bg"></div>
-                <a href="synth/index.html" class="box-overlay">
-                    <h1>Synth modulare</h1>
-                    <p>Visita la pagina</p>
-                </a>
-            </div>
-
-            <!-- Elemento C -->
-            <div class="box box-c">
-                <div class="box-bg"></div>
-                <a href="espietton/hyt/espietton.html" class="box-overlay">
-                    <h1>La pista Espietton !</h1>
-                    <p>Scopri di più</p>
-                </a>
-            </div>
-        </div>
-
-    </main>
-
-<!-- Sezione Link Interni per Ottimizzazione Indicizzazione Moduli SAM -->
-<div style="text-align: center; margin: 20px auto; padding: 15px; font-family: sans-serif; font-size: 0.9em; border-top: 1px dashed #ccc;">
-    <p style="margin-bottom: 8px; font-weight: bold; color: #555;">Esplora i moduli speciali del Sintetizzatore Analogico Modulare (SAM):</p>
-    <p style="line-height: 1.6;">
-        <a href="https://black-cloud.freecluster.eu/synth/vco/vco.html" style="text-decoration: none; color: #0066cc; font-weight: 500;">Doppio VCO v/f</a> &bull; 
-        <a href="https://black-cloud.freecluster.eu/synth/shifter/shifter.html" style="text-decoration: none; color: #0066cc; font-weight: 500;">Phase Shifter</a> &bull; 
-        <a href="https://black-cloud.freecluster.eu/synth/wavefolder/wavefolder.html" style="text-decoration: none; color: #0066cc; font-weight: 500;">Modulo WaveFolder</a> &bull; 
-        <a href="https://black-cloud.freecluster.eu/synth/tunoise/tunoise.html" style="text-decoration: none; color: #0066cc; font-weight: 500;">TuNoise Drive Noiser</a> &bull; 
-        <a href="https://black-cloud.freecluster.eu/synth/pms/pms.html" style="text-decoration: none; color: #0066cc; font-weight: 500;">Sequencer PIC Controlled (PMS)</a>
-    </p>
+<a id="top"></a>
+<table>
+<tr>
+<td>
+<a href="https://black-cloud.freecluster.eu/">Stefano Home</a>
+</td>
+</tr>
+</table>
+<div class="centered">
+<table style="border-collapse: collapse; width: 100%;">
+<tbody><tr style="text-align: center; vertical-align: top;">
+<td style="text-align: left; vertical-align: top; width: 20%;"><span class="font-white-large">Synth</span></td>
+<td><img src="icons/MUSLOGO.JPG" height="22" width="425" alt=""></td>
+<td style="text-align: right; width: 20%;"><span class="font-white-large">&nbsp;Page</span></td>
+</tr>
+</tbody></table>
 </div>
 
+<div class="centered"><span class="font-gray-italic">&nbsp;</span></div>
+
+<div class="centered">
+<table style="border: 1px solid #ffffff; border-collapse: collapse; width: 100%;">
+<tbody><tr>
+<td>
+<h1 class="font-red-bold centered" style="font-size: 1.3rem;">SINTETIZZATORE ANALOGICO MODULARE VOLTAGE-CONTROLLED</h1>
+
+</td>
+</tr>
+</tbody></table>
 
 
-    <footer>
-        <p>&copy; 2026 <a href="#" id="email-link" style="color: #808080; text-decoration: underline; font-weight: 400; font-size: 1.0em;">Stefano Maurri</a></p>
-    </footer>
 
-<script>
-  // Dividi l'email in più parti per ingannare i bot
-  const user = "black-cloud";
-  const domain = "libero";
-  const tld = "it";
-  
-  const emailLink = document.getElementById("email-link");
-  const fullEmail = `${user}@${domain}.${tld}`;
-  
-  // Quando l'utente passa il mouse o clicca, viene generato il mailto
-  emailLink.addEventListener("pointerover", () => {
-    emailLink.href = `mailto:${fullEmail}`;
-  });
-  emailLink.addEventListener("click", () => {
-    emailLink.href = `mailto:${fullEmail}`;
-  });
-</script>
+
+</div>
+
+<div class="centered"><b><span class="font-small-black">SAM</span></b></div>
+
+<div class="centered">
+<table style="border-collapse: collapse; width: 100%;">
+<tbody><tr style="text-align: right;">
+<td style="text-align: left; width: 340px;">
+<div class="centered"><br></div>
+<div class="centered">
+
+
+<table style="border-collapse: collapse; width: 100%;">
+<tbody><tr>
+<td>
+
+            <div style="text-align: left;">
+
+            </div>
+<div style="text-align: left;" class="centered"><span class="font-yellow-small">Online dal 1997 su:<br>
+diefi.die.unifi.it/~maurri/synth.html<br>
+mwpc1.det.unifi.it/~maurri/synth.html<br>
+</span></div>
+</td>
+</tr>
+</tbody></table>
+</div>
+<div class="centered">&nbsp;</div>
+</td>
+
+<td style="text-align: center;">
+<div class="centered">
+
+<a href="synthdoc/SYNTH_1200x1024.jpg" target="_blank">
+<img style="border: 0px; width: 410px; height: 349px;" alt="Synth" title="Full screen image" src="synthdoc/SYNTH_410x349.gif">
+</a>
+</div>
+</td>
+
+<td style="text-align: right; width: 340px;">
+<div class="centered">&nbsp;<br></div>
+<div class="centered">
+<table style="border-collapse: collapse; width: 100%;">
+<tbody><tr>
+<td>
+            <div style="text-align: right;">
+            </div>
+<div style="text-align: right;" class="centered"><span class="font-yellow-small">Online since 1997 on:<br>
+diefi.die.unifi.it/~maurri/synth.html<br>
+mwpc1.det.unifi.it/~maurri/synth.html<br>
+</span></div>
+</td>
+</tr>
+</tbody></table>
+</div>
+&nbsp;</td>
+</tr>
+</tbody></table>
+</div>
+
+<div class="centered">&nbsp;</div>
+
+<div class="centered">
+<table style="border: 1px solid #ffffff; width: 100%; border-collapse: separate; border-spacing: 10px;">
+<tbody><tr>
+<td style="text-align: justify; padding: 20px; vertical-align: top; width: 50%; border: 1px solid #777777;"><img src="icons/TRICO.JPG" height="11" style="margin: 0 10px;" width="40" alt=""><i><span class="font-gray-italic">A
+chi &egrave; curioso, o si vuol cimentare nella realizzazione di qualche
+modulo musicale controllato in tensione metto a disposizione la
+documentazione relativa al synth analogico da me realizzato.&nbsp;
+Esso si compone di circuiti i cui progetti provengono da varie
+fonti.&nbsp;
+Una parte sono stati sviluppati integralmente dal sottoscritto, altri
+pi&ugrave;
+o meno radicalmente modificati nella sostanza, provengono da fonti
+specializzate
+nel settore, applicativi varii, riviste tecniche o ancora, dalla
+"copiatura"
+(mediante smontaggio !) di schede commerciali facenti parte di
+sintetizzatori
+"vintage".&nbsp; Il tutto &egrave; stato da me sviluppato tra la fine degli
+anni '70 e i primi anni '80 quando, dopo qualche anno di sviluppo
+vertiginoso,
+l'utilizzo di queste macchine croll&ograve; per l'avvento della tecnologia
+digitale.
+&nbsp;Il primo "upgrade", che risale al 1995, consiste nella realizzazione
+della interfaccia "midi-to-control voltage" per poter controllare il
+synth anche via midi.
+<br>Ho realizzato il secondo upgrade nel 2012. Riguarda tre circuiti: un <a href="pms/pms.html">Sequencer</a> ad uscita v/f controllato da pic, un <a href="vco/vco.html">doppio VCO</a> ad ingresso v/f e un <a href="shifter/shifter.html">Phase Shifter</a>.
+<br>Il pi&ugrave; recente upgrade (2025) riguarda 2 circuiti.&nbsp; Un modulo <a href="wavefolder/wavefolder.html">WaveFolder</a> e "TuNoise": un <a href="tunoise/tunoise.html">Frequency Drive Noiser</a>. Circuito molto particolare (forse originale) che permette di ottenere un "noise colorato" a frequenze multiple di quella del segnale "drive" di ingresso. 
+<br>Qui sotto, schemi elettrici e disegni sono in formato .jpg mentre le note di commento in semplice formato testo (.txt).</span></i></td>
+
+<td style="text-align: justify; padding: 20px; vertical-align: top; width: 50%; border: 1px solid #777777;"><img src="icons/UNJACK.JPG" height="11" style="margin: 0 10px;" width="40" alt=""><i><span class="font-gray-italic">To
+those who are curious, or turns into the creation of some
+voltage-controlled musical module I make the documentation relating to
+the analog synth from me available. It consists of circuits whose
+projects come from various sources. A part have been developed in full
+by the undersigned, others more or less radically modified in the
+substance, come from sources specialized in the sector, various
+applications, technical magazines or yet, from "copying" (by
+disassembly!) Of trade cards that are part of synthesizers " Vintage ".
+Everything has been developed by me between the late 1970s and the
+early 1980s when, after a few years of dizzying development, the use of
+these machines collapsed for the advent of digital technology. The
+first "upgrade", which dates back to 1995 consists in the creation of
+the "Midi-To-Control Voltage" interface to be able to control the synth
+even via Midi.&nbsp;
+<br>I made the second upgrade in 2012. It concerns three circuits: a&nbsp; 
+</span></i><i><span class="font-gray-italic"><a href="pms/pms.html">Sequencer</a>&nbsp;</span></i><i><span class="font-gray-italic">Pic Controlled with output v/f &nbsp;, a <a href="vco/vco.html">double VCO</a> input V / F and a <a href="shifter/shifter.html">Phase Shifter</a>.
+<br>The most recent upgrade (2025) concerns 2 circuits.&nbsp; A <a href="wavefolder/wavefolder.html">WaveFolder</a> module and "TuNoise": a <a href="tunoise/tunoise.html">Frequency Drive Noiser</a>. Very particular circuit (perhaps original) that allows you to obtain a "colored noise" at multiple frequencies than the input "drive" signal.
+<br>Below, electrical diagrams and drawings are in .jpg format while the comment notes in simple text format (.txt)</span></i></td>
+</tr>
+</tbody></table>
+</div>
+
+<div class="centered">&nbsp;</div>
+<div style="text-align: right;"><span style="font-size: 0.8em;">&nbsp;<span class="font-white-text">|</span> |</span></div>
+
+<!-- incollare qui-->
+
+
+<h2 class="font-red-bold centered" style="font-size: 1.1rem;">IL SINTETIZZATORE: ULTIMI AGGIORNAMENTI !</h2>
+
+
+
+
+
+<table class="grid-module2">
+
+
+<tbody>
+
+
+<tr>
+
+<td style="text-align: left; width: 800px;"><span class="font-white-text"><a href="pms/pms.html">PMS - Picmicro Music Sequencer</A> : Sequencer con spiccate attitudini live fino a 16-32* step. Con PIC16F876. </span></td>
+</tr>
+
+
+<tr>
+
+<td style="text-align: left; width: 800px;"><span class="font-white-text"><a href="vco/vco.html">TC9400 Matched pair VCO</A> : Doppio VCO Lineare - 6 forme d’onda: Triangle, Ramp, Pwm, Scrambled1, Scrambled2, F/2.</span></td>
+</tr>
+
+
+<tr>
+
+<td style="text-align: left; width: 800px;"><span class="font-white-text"><a href="shifter/shifter.html">PH6S - Audio Phase Shifter</A> : Phaser a 6 stadi controllato in CV. Con selettore di polarità e controllo di Feedback.</span></td>
+</tr>
+<tr>
+
+<td style="text-align: left; width: 800px;"><span class="font-white-text"><a href="wavefolder/wavefolder.html">Wavefolder - Wave Multiplier</A> : WaveFolder con opzione ALC (Automatic Level Control) del segnale applicato in ingresso.</span></td>
+</tr>
+<tr>
+
+<td style="text-align: left; width: 800px;"><span class="font-white-text"><a href="tunoise/tunoise.html">TuNoise - Frequency Drive Noiser</A> : Modulo generatore di "noise colorato" a frequenze multiple di quella del segnale applicato.</span></td>
+</tr>
+
+
+
+</tbody></table>
+<BR><BR>
+
+<h2 class="font-red-bold centered" style="font-size: 1.1rem;">IL SINTETIZZATORE: I MODULI CLASSICI</h2>
+
+
+
+<!-- termina qui-->
+
+<table style="margin-left: auto; margin-right: auto; width: 880px; border: 1px solid #ffffff; border-collapse: separate; border-spacing: 10px;">
+<tbody><tr>
+<td style="text-align: center; vertical-align: baseline; border: 1px solid #777777;">
+<div class="centered"><span style="color: #000000;">.</span></div>
+<div class="centered"><span class="font-gray-text">Interpretazione dei bottoni di selezione&nbsp;/&nbsp;Buttons function:</span></div>
+<div class="centered" style="color: #888888;">- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -</div>
+<table style="width: 100%; border-collapse: separate; border-spacing: 6px;">
+<tbody><tr>
+<td class="font-white-text"><img src="icons/T.GIF" style="vertical-align: text-top;" height="20" width="20" alt=""> Testo/Text</td>
+<td class="font-white-text"><img src="icons/S.GIF" style="vertical-align: text-top;" height="20" width="20" alt=""> Schema/Schematic&nbsp;</td>
+<td class="font-white-text"><img src="icons/I.GIF" style="vertical-align: text-top;" height="20" width="20" alt=""> Immagine/Picture&nbsp;</td>
+<td class="font-white-text"><img src="icons/P.GIF" style="vertical-align: text-top;" height="20" width="20" alt=""> Programma/Program&nbsp;</td>
+<td class="font-white-text"><img src="icons/A.GIF" style="vertical-align: text-top;" height="20" width="20" alt=""> Audio Sample&nbsp;</td>
+</tr>
+</tbody></table>
+&nbsp;</td>
+</tr>
+</tbody></table>
+
+
+
+<div class="centered">&nbsp;</div>
+<div class="centered">&nbsp;</div>
+<table class="grid-module">
+<tbody>
+<tr>
+<td style="height: 20px; width: 20px;"><a href="synthdoc/synthblk.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td style="height: 20px; width: 20px;"><a href="synthdoc/SYNTHBLK.JPG"><img src="icons/S.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td style="text-align: left; width: 800px;"><span class="font-white-text">Caratteristiche generali - Schema a blocchi (65K).</span></td>
+</table>
+
+<div class="centered">&nbsp;</div>
+<BR>
+
+
+
+
+<table class="grid-module">
+<tbody>
+
+
+<tr>
+<td><a href="synthdoc/modsynth.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/MODSYNTH.JPG"><img src="icons/I.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td style="text-align: left; width: 800px;"><span class="font-white-text">Elenco e funzioni dei moduli installati - Riproduzione del pannello comandi (489K).</span></td>
+</tr>
+
+
+<tr>
+<td style="height: 20px; width: 20px;"><a href="synthdoc/paiasch.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td style="height: 20px; width: 20px;"><a href="synthdoc/PAIASCH.JPG"><img src="icons/S.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td style="text-align: left; width: 800px;"><span class="font-white-text">VCO lineare: Note sulla calibrazione - Schema elettrico (285K).</span></td>
+</tr>
+
+
+<tr>
+<td><a href="synthdoc/vcoausch.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/VCOAUSCH.JPG"><img src="icons/S.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><span class="font-white-text">Circuiti ausiliari dei VCO 1,2 e 3: Descrizione delle funzioni - Schema elettrico (338K).</span></td>
+</tr>
+<tr>
+<td><a href="synthdoc/vcocntl.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/VCOCNTL.rar"><img src="icons/P.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><span class="font-white-text">Programma di calcolo delle tensioni di controllo di un VCO lineare: Descrizione - File eseguibile (64K).</span></td>
+</tr>
+<tr>
+<td><a href="synthdoc/vcasch.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/VCASCH.JPG"><img src="icons/S.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><span class="font-white-text">VCA: Note sulla calibrazione - Schema elettrico (66K).</span></td>
+</tr>
+<tr>
+<td><a href="synthdoc/vcflpsch.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/VCFLPSCH.JPG"><img src="icons/S.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><span class="font-white-text">VCF lowpass: Peculiarit&agrave; e note sulla calibrazione - Schema elettrico (116K)</span></td>
+</tr>
+<tr>
+<td><a href="synthdoc/kprblk.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/KPRBLK.JPG"><img src="icons/S.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><span class="font-white-text">Unit&agrave; Keyboard program: Descrizione e utilizzo dei comandi - Schema a blocchi (152K)</span></td>
+</tr>
+<tr>
+<td><a href="synthdoc/kpf1sch.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/KPF1SCH.JPG"><img src="icons/S.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><span class="font-white-text">Unit&agrave; Keyboard program; sezione 1 di 3: Note - Schema elettrico (324K)</span></td>
+</tr>
+<tr>
+<td><a href="synthdoc/kpf2sch.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/KPF2SCH.JPG"><img src="icons/S.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><span class="font-white-text">Unit&agrave; Keyboard program; sezione 2 di 3: Note - Schema elettrico (321K)</span></td>
+</tr>
+<tr>
+<td><a href="synthdoc/kpf3sch.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/KPF3SCH.JPG"><img src="icons/S.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><span class="font-white-text">Unit&agrave; Keyboard program; sezione 3 di 3: Note - Schema elettrico (338K)</span></td>
+</tr>
+<tr>
+<td><a href="synthdoc/vcfapsch.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/VCFAPSCH.JPG"><img src="icons/S.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><span class="font-white-text">VCF Cauer, Phase shift e High filter con SSM2040: Note e calibrazione - Schema elettrico (199K)</span></td>
+</tr>
+<tr>
+<td><a href="synthdoc/lfo12sch.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/LFO12SCH.JPG"><img src="icons/S.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><span class="font-white-text">LFO Voltage controlled, 4 fdo selezionabili: Note - Schema elettrico (115K)</span></td>
+</tr>
+<tr>
+<td><a href="synthdoc/env1sch.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/ENV1SCH.JPG"><img src="icons/S.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><span class="font-white-text">ADSR, 4 parametri voltage controlled, con SSM2055: Note - Schema elettrico (86K)</span></td>
+</tr>
+<tr>
+<td><a href="synthdoc/env2sch.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/ENV2SCH.JPG"><img src="icons/S.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><span class="font-white-text">ADSR, 4 parametri voltage controlled, con SSM2056: Note - Schema elettrico (94K)</span></td>
+</tr>
+<tr>
+<td><a href="synthdoc/ringsch.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/RINGSCH.JPG"><img src="icons/S.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><span class="font-white-text">RING MODULATOR con LS025: Note - Schema elettrico (132K)</span></td>
+</tr>
+<tr>
+<td><a href="synthdoc/dlysch.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/DLYSCH.JPG"><img src="icons/S.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><span class="font-white-text">DELAY LINE Voltage controlled con TDA1022: Note - Schema elettrico (152K)</span></td>
+</tr>
+<tr>
+<td><a href="synthdoc/exisch.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/EXISCH.JPG"><img src="icons/S.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><span class="font-white-text">EXTERNAL INPUT con clipping limiter voltage controlled: Note - Schema elettrico (154K)</span></td>
+</tr>
+<tr>
+<td><a href="synthdoc/sh2sch.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/SH2SCH.JPG"><img src="icons/S.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><span class="font-white-text">SAMPLE &amp; HOLD (SH2); include clock + divisore, noise source: Note - Schema elettrico (250K)</span></td>
+</tr>
+<tr>
+<td><a href="synthdoc/sh1sch.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/SH1SCH.JPG"><img src="icons/S.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><span class="font-white-text">SAMPLE &amp; HOLD (SH1); include clock controllato in tensione, random gate: Note - Schema elettrico (247K)</span></td>
+</tr>
+<tr>
+<td><a href="synthdoc/env34sch.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/ENV34SCH.JPG"><img src="icons/S.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><span class="font-white-text">ENVELOPE A.D. (2 parametri); controllabile in gate o trigger mode: Note - Schema elettrico (125K)</span></td>
+</tr>
+<tr>
+<td><a href="synthdoc/lfo3sch.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/LFO3SCH.JPG"><img src="icons/S.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><span class="font-white-text">LFO Voltage controlled, 2 fdo selezionabili e controllo sul duty cycle: Note - Schema elettrico (98K)</span></td>
+</tr>
+<tr>
+<td><a href="synthdoc/outusch.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/OUTUSCH.JPG"><img src="icons/S.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><span class="font-white-text">OUTPUT UNIT - Unita' di uscita e Modulazione panoramica: Note - Schema elettrico (246K)</span></td>
+</tr>
+<tr>
+<td><a href="synthdoc/pwrrsch.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/PWRRSCH.JPG"><img src="icons/S.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><span class="font-white-text">POWER SUPPLY : Note - Schema elettrico (162K)</span></td>
+</tr>
+<tr>
+<td><a href="synthdoc/vcodvsch.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/VCODVSCH.JPG"><img src="icons/S.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><span class="font-white-text">Unita' divisori, selezione fdo per VCO4/VCO5: Note - Schema elettrico (165K)</span></td>
+</tr>
+<tr>
+<td><a href="synthdoc/exvcosch.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/EXVCOSCH.JPG"><img src="icons/S.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><span class="font-white-text">VCO esponenziale (VCO6): Note - Schema elettrico (147K).</span></td>
+</tr>
+<tr>
+<td><a href="synthdoc/noisesch.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/NOISESCH.JPG"><img src="icons/S.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><span class="font-white-text">NOISE Source: Note - Schema elettrico (103K)</span></td>
+</tr>
+<tr>
+<td><a href="synthdoc/vcflbsch.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/VCFLBSCH.JPG"><img src="icons/S.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><span class="font-white-text">VCF&nbsp; low, band a variabile di stato (VCF4): Note - Schema elettrico (143K)</span></td>
+</tr>
+<tr>
+<td><a href="synthdoc/chopsch.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/CHOPSCH.JPG"><img src="icons/S.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><span class="font-white-text">CHOPPER audio: Note e calibrazione - Schema elettrico (166K)</span></td>
+</tr>
+
+
+</tbody></table>
+
+<div class="centered">&nbsp;<b><span style="color: #000000;">TASTIERA</span></b></div>
+<h2 class="font-red-bold centered" style="font-size: 1.1rem;">LA TASTIERA</h2>
+
+<div class="centered">
+<table class="grid-module">
+<tbody>
+<tr style="vertical-align: middle;">
+<td style="height: 20px; width: 20px;"><a href="synthdoc/keyblk.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td style="height: 20px; width: 20px;"><a href="synthdoc/KEYBLK.JPG"><img src="icons/S.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td style="text-align: left; width: 800px;"><span class="font-white-text">Caratteristiche tecniche - Schema a blocchi (185K).</span></td>
+</tr>
+<tr style="vertical-align: middle;">
+<td><a href="synthdoc/keybrpl.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/KEYBRPL.JPG"><img src="icons/I.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td style="text-align: left;"><span class="font-white-text">Descrizione delle funzioni - Riproduzione del pannello comandi (42K).</span></td>
+</tr>
+<tr style="vertical-align: middle;">
+<td><a href="synthdoc/vcocntl.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/VCOCNTL.rar"><img src="icons/P.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td style="text-align: left;"><span class="font-white-text">Programma di calcolo delle tensioni di controllo di un VCO lineare: Descrizione - File eseguibile (64K).</span></td>
+</tr>
+<tr style="vertical-align: middle;">
+<td><a href="synthdoc/miditovc.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/MIDITOVC.JPG"><img src="icons/S.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td style="text-align: left;"><span class="font-white-text">Interfaccia MIDI: Caratteristiche - Schema elettrico (222K).</span></td>
+</tr>
+<tr style="vertical-align: middle;">
+<td><a href="synthdoc/codsch.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/CODSCH.JPG"><img src="icons/S.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td style="text-align: left;"><span class="font-white-text">Codifica di nota e di ottava; gate; latch: Funzione dei moduli - Schema elettrico (229K).</span></td>
+</tr>
+<tr style="vertical-align: middle;">
+<td><a href="synthdoc/decsch.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/DECSCH.JPG"><img src="icons/S.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td style="text-align: left;"><span class="font-white-text">Decodificatore; convertitori: Funzione dei moduli - Schema elettrico (344K).</span></td>
+</tr>
+<tr style="vertical-align: middle;">
+<td><a href="synthdoc/kyenvsch.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/KYENVSCH.JPG"><img src="icons/S.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td style="text-align: left;"><span class="font-white-text">Generatore di inviluppo (ADSR):&nbsp; Note - Schema elettrico (59K).</span></td>
+</tr>
+<tr style="vertical-align: middle;">
+<td><a href="synthdoc/viblk.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/VIBLK.JPG"><img src="icons/S.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td style="text-align: left;"><span class="font-white-text">Vibrato: Caratteristiche - Schema a blocchi (122K).</span></td>
+</tr>
+<tr style="vertical-align: middle;">
+<td><a href="synthdoc/vibsch.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/VIBSCH.JPG"><img src="icons/S.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td style="text-align: left;"><span class="font-white-text">Vibrato: Note sulla calibrazione - Schema elettrico (239K).</span></td>
+</tr>
+<tr style="vertical-align: middle;">
+<td><a href="synthdoc/kalisch.txt"><img src="icons/T.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td><a href="synthdoc/KALISCH.JPG"><img src="icons/S.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td style="text-align: left;"><span class="font-white-text">Alimentatore: Note - Schema elettrico (50K).</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="centered">&nbsp;<b><span style="color: #000000;">AUDIO SAMPLES</span></b></div>
+<h2 class="font-red-bold centered" style="font-size: 1.1rem;">AUDIO SAMPLES</h2>
+
+<div class="centered">
+<table class="grid-module">
+<tbody>
+<tr style="vertical-align: middle;">
+<td style="height: 20px; width: 20px;"><a href="synthdoc/c4lp_01.mp3"><img src="icons/A.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td style="text-align: left; width: 826px;"><span class="font-white-text">VCO + VCF Low Pass (high emphasis)</span></td>
+</tr>
+<tr style="vertical-align: middle;">
+<td><a href="synthdoc/c4mod_01.mp3"><img src="icons/A.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td style="text-align: left;"><span class="font-white-text">Modulated VCO + VCF Low Pass (high emphasis)</span></td>
+</tr>
+<tr style="vertical-align: middle;">
+<td><a href="synthdoc/c4pan_01.mp3"><img src="icons/A.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td style="text-align: left;"><span class="font-white-text">Stereo pan filtered VCO pulses</span></td>
+</tr>
+<tr style="vertical-align: middle;">
+<td><a href="synthdoc/c4sh_01.mp3"><img src="icons/A.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td style="text-align: left;"><span class="font-white-text">Filtered VCO, Feedback modulation sequence (Midi Controlled)</span></td>
+</tr>
+
+<tr style="vertical-align: middle;">
+<td><a href="shifter/demo/03_Sample&Hold_efx.mp3"><img src="icons/A.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td style="text-align: left;"><span class="font-white-text"><a href="shifter/shifter.html">Phase Shifter</a>, random sequence modulated</span></td>
+</tr>
+<tr style="vertical-align: middle;">
+<td><a href="tunoise/demo/demo1_02.mp3"><img src="icons/A.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td style="text-align: left;"><span class="font-white-text"><a href="tunoise/tunoise.html">Tunoise</a> Demo. Right: drive signal (4 notes scale) - Left: Tunoise output (some manual variation)</span></td>
+</tr>
+<tr style="vertical-align: middle;">
+<td><a href="vco/demo/Sequence_Double_Pwm1_Pwm2_Pwm3_Mod.mp3"><img src="icons/A.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td style="text-align: left;"><span class="font-white-text"><a href="vco/vco.html">Double VCO</a> clean waveform in sequence: PWM output waveform check</span></td>
+</tr>
+<tr style="vertical-align: middle;">
+<td><a href="wavefolder/demo/1_Bass_slow_LFO.mp3"><img src="icons/A.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td style="text-align: left;"><span class="font-white-text"><a href="wavefolder/wavefolder.html">Wavefolder</a> demo: triangular input, bass frequency, slow modulation</span></td>
+</tr>
+<tr style="vertical-align: middle;">
+<td><a href="pms/PMS_room_rec.mp3"><img src="icons/A.GIF" style="border: 0;" height="20" width="20" alt=""></a></td>
+<td style="text-align: left;"><span class="font-white-text"><a href="pms/pms.html">Picmicro Sequencer</a> Room recording quick check</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="centered" style="color: #000000; margin: 10px 0;">..</div>
+
+<table style="width: 800px; text-align: left; margin-left: auto; margin-right: auto; border-collapse: collapse;">
+ <tbody>
+ <tr style="vertical-align: top;">
+  <td style="text-align: left;"><span class="font-white-text">|</span><a href="#top" title="Torna all'inizio di questa pagina">Torna ad inizio pagina</a><span class="font-white-text">|</span></td>
+  <td style="vertical-align: top; background-color: black; color: grey;">
+
+<div class="centered" id="contatore-box">.</div>
+
+<div class="centered">.
+  <script>
+    if (window.location.hostname.endsWith("freecluster.eu")) {
+      document.write('<script src="https://counter.topster.de/?user=1750344246"><\/script>');
+    }
+  </script>
+.</div>
+
+
+<!--   <div class="centered">.
+   <script src="https://counter.topster.de/?user=1750344246"></script>.</div>-->
+  </td>
+  <td style="text-align: right; width: 360px;"> <span style="font-size: 0.8em;">&nbsp;</span><span class="font-white-text">| <a href="https://black-cloud.freecluster.eu/">Home</a><span class="font-white-text">|</span>&nbsp; </span></td>
+ </tr>
+ </tbody>
+</table>
+
+<div class="centered"><hr style="width: 100%; border: 0; border-top: 1px solid #777; margin: 10px 0;"></div>
+<div class="centered"><span style="color: #cccccc;">Synth </span><span style="color: #666666;"></span><b><span class="font-red-bold">|</span></b><span style="color: #888888;"> &copy; 1996-2026 Stefano Maurri </span><b><span class="font-red-bold">|</span></b><span style="color: #666666;"></span><span style="color: #cccccc;"> Page</span></div>
+<div class="centered"><hr style="width: 100%; border: 0; border-top: 1px solid #777; margin: 10px 0;"></div>
 
 </body>
 </html>
