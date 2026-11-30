@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Modulo WaveFolder analogico ispirato al Buchla 259 con Automatic Level Control (ALC) e profondità di modulazione controllabile in tensione (CV). Schemi e PCB.">
+    <link rel="canonical" href="https://black-cloud.freecluster.eu/synth/wavefolder/wavefolder.html">
+    <link rel="icon" type="image/vnd.icon" href="../circuit.png">
+    <title>DIY WaveFolder & Wave Multiplier con ALC e Controllo CV | Stefano Maurri</title>
+    <meta name="author" content="Stefano">
+    <style>
+        /* STILI GLOBALI VALIDATI */
+        body {
+            background-color: #000000;
+            color: #FFFFFF;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        /* CONTENITORE PRINCIPALE (EX TABELLA) */
+        .main-container {
+            max-width: 1024px;
+            margin: 0 auto;
+            background: url("../icons/STUCCO_S_n_v.gif") repeat;
+            border: 1px solid #ffffff;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* FORMATTAZIONE TESTI */
+        .title-cyan {
+            color: #008080;
+            font-size: 2.5em;
+            text-align: center;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle-darkred {
+            color: #800000;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .heading-section {
+            color: #800000;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: justify;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+.text-blue {
+    color: #0000ff;
+    font-size: 1.2em;
+    text-align: justify;
+    font-family: serif;
+    line-height: 1.2;
+}
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* IMMAGINI RESPONSIVE */
+        .responsive-img {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .img-header { width: 870px; }
+        .img-panel { width: 799px; }
+
+        /* STRUTTURE ELENCHI */
+        .index-list {
+            color: #800000;
+            font-weight: bold;
+            font-size: 1.15em;
+            line-height: 1.6;
+            padding-left: 20px;
+        }
+        
+        .index-list a {
+            color: #800000;
+            text-decoration: none;
+        }
+        
+        .index-list a:hover {
+            text-decoration: underline;
+        }
+
+        .features-list {
+            color: #000000;
+            font-size: 1.15em;
+            line-height: 1.5;
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* TABELLE STRUTTURATE E VALIDE */
+        .components-table {
+            width: 90%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            color: #000000;
+            background-color: #ffffff;
+        }
+        
+        .components-table th, .components-table td {
+            border: 1px solid #000000;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .components-table th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        
+        .components-table td:first-child {
+            width: 10%;
+            text-align: center;
+        }
+.retro-table {
+  width: 100%;
+  border-collapse: separate; 
+  border-spacing: 2px; 
+  background-color: transparent; 
+  
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.95rem;   /* iniziale 0.85 */
+  color: #000000;
+
+  /* --- LUCI E OMBRE BORDO ESTERNO --- */
+  border-top: 2px solid rgba(255, 255, 255, 0.4);    /* Luce bianca trasparente al 60% */
+  border-left: 2px solid rgba(255, 255, 255, 0.4);   /* Luce bianca trasparente al 60% */
+  border-bottom: 2px solid rgba(0, 0, 0, 0.2);       /* Ombra nera trasparente al 40% */
+  border-right: 2px solid rgba(0, 0, 0, 0.2);        /* Ombra nera trasparente al 40% */
+}
+
+.retro-table td {
+  vertical-align: top;
+  padding: 2px; 
+  background-color: transparent;
+
+  /* --- LUCI E OMBRE CELLE INTERNE --- */
+  border-top: 1px solid rgba(0, 0, 0, 0.3);          /* Ombra nera trasparente al 30% */
+  border-left: 1px solid rgba(0, 0, 0, 0.3);         /* Ombra nera trasparente al 30% */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5); /* Luce bianca trasparente al 50% */
+  border-right: 1px solid rgba(255, 255, 255, 0.5);  /* Luce bianca trasparente al 50% */
+}
+
+
+  /* Link rossi */
+  .retro-table a {
+    color: #ff0000;
+    text-decoration: underline;
+  }
+
+  .retro-table a:hover {
+    color: #cc0000;
+  }
+
+    </style>
+</head>
+<body>
+
+    <h1>DIY WAVEFOLDER (AKA Wave "Timbre" or "Multiplier")</h1>
+
+    <main class="main-container">
+        
+        <p class="title-cyan">WAVEFOLDER</p>
+        
+        <p class="subtitle-darkred">
+            Modulo WaveFolder con opzione ALC (Automatic Level Control) del segnale applicato in ingresso.  Controllo in tensione (CV) della profondità di modulazione.
+        </p>
+        
+        <p class="subtitle-darkred">Per sintetizzatore analogico.</p>
+        
+        <div class="text-center">
+            <img class="responsive-img img-header" alt="Wavefolder Box" src="gfx/00_IMG_3465_870.JPG" width="870" height="462">
+        </div>
+
+        <p class="heading-section">Introduzione</p>
+        
+        <p class="text-blue">
+            Uno tra i primi costruttori ad introdurre questo tipo di modulazione è stato, nel 1978, Don Buchla, con il suo "Waveform Timbre", incluso nel modulo 259.  Tra gli altri, anche Serge Tcherepnin ha sviluppato un progetto con le stesse finalità, chiamandolo "Wave Multiplier".  Oggi, in rete, possiamo trovare diversi circuiti derivati da questi due "capostipiti", ma anche altri con hardware inedito.  Io ho provato a costruire 3 diversi circuiti WaveFolder.  Alla fine, quello derivato dal Buchla "Waveform Timbre" mi è piaciuto più degli altri.  Qui sotto lo schema Buchla 2590-3 che ho reperito in rete.  Il circuito WaveFolder è evidenziato in rosso.
+        </p>
+
+        <p class="text-blue">
+
+      
+<div class="text-center">
+      <img class="responsive-img img-panel" alt="Buchla 259 schematic diagram" src="gfx/01_buchla_259_870.jpg" width="799" height="509">
+    </div>
+
+        <p class="text-blue">
+ Allo scopo di generare per via digitale lo stesso comportamento dell' hardware Buchla, è <a style="color: red;" href="https://www.dafx17.eca.ed.ac.uk/papers/DAFx17_paper_82.pdf" target="_blank">qui</a> disponibile  un interessante documento che analizza il comportamento del circuito.  Dato un segnale sinusoidale o triangolare in ingresso, si tratta di "ripiegarlo" tutte le volte che un picco tende a superare una certa ampiezza.  Questo aggiunge alla fondamentale alcune armoniche la cui quantità e frequenza (entro certi limiti) sono direttamente proporzionali alla ampiezza del segnale di ingresso. 
+A questo punto sono evidenti due problemi da risolvere.  Il primo: la quantità di modulazione dipende fortemente dalla ampiezza del segnale di ingresso.  Il secondo:  Non c'è (ancora) nessun modo di controllare la modulazione attraverso un ingresso di controllo CV.
+Per questi motivi ho integrato il progetto utilizzando un circuito ALC (Automatic Level Control) ed un VCA.  Segue lo schema a blocchi, che dovrebbe chiarire il principio di funzionamento.  Cliccando sulla immagine si accede al pdf del diagramma a blocchi.
+        </p>
+
+
+
+ 
+        <p id="sec1" class="heading-section">1. Schemi</p>
+        
+        <div class="text-center">
+      <a href="allegati/02_wf_blocchi.pdf"><img class="responsive-img img-panel" alt="Block Diagram" src="gfx/02_wf_blocchi_02_870.JPG" width="799" height="420"></a>
+    </div>   
+           
+           
+           <p class="text-blue">
+            Se selezionato, il segnale di ingresso viene normalizzato dal circuito ALC.  Questo consente di avere, alla sua uscita, un segnale di una ampiezza costante di 4Vpp, indipendente da quella del segnale di ingresso, che può variare da 40 mVpp a 5 Vpp.  Segue Preamp che rende possibile amplificare ulteriormente il segnale inoltrato al VCA, il quale si occupa della sua ampiezza, ed  è utilizzato per controllare la modalità (positiva o negativa) e la profondità di modulazione del WaveFolder. Alla sua uscita, la ampiezza del segnale modulato è sempre normalizzata a 4Vpp.  Segue lo schema elettrico dei circuiti ALC e Preamp.   Cliccando sulla immagine si accede al pdf.
+        </p>
+
+               <div class="text-center">
+      <a href="allegati/03_ALC_%20SCH_02.pdf"><img class="responsive-img img-panel" alt="ALC &amp; Preamp" src="gfx/03_ALC_%20SCH_02_870.JPG" width="799" height="383"></a>
+    </div>   
+           
+           
+           <p class="text-blue">
+            Il circuito ALC è costituito da pochissimi componenti intorno al IC TDA7284. La funzione ALC è supportata per una coppia di canali (stereo).  Per la corretta normalizzazione è necessario montare anche i componenti del canale inutilizzato e collegare a massa il suo ingresso attraverso un condensatore.  In questo modo è sicuro che nessun rumore indesiderato possa penetrare nell'ingresso "aperto" e interferire con il funzionamento.  Il ciruito ALC può essere bypassato quando il relativo switch è in posizione "Dir".  Il circuito Preamp permette di incrementare l'ampiezza del segnale inviato alla Mainboard.  Questo serve ad accrescere la profondità di modulazione, specialmente quando non si usa  ALC.  Ma è utile anche perchè, superata una certa ampiezza, il segnale inviato verso il VCA ne provocherà il clipping, che porterà il circuito Wavefolder in saturazione.  Questo "rinforza" l'effetto generando armoniche a frequenza più alta e producendo anche un "riaffioramento" della frequenza fondamentale.  Insomma, un particolare comportamento che può essere apprezzato.  Segue lo schema elettrico della Mainboard.  Cliccando sulla immagine si accede al pdf.
+        </p>
+ 
+          <div class="text-center">
+      <a href="allegati/04_WF_2025_main_02.pdf"><img class="responsive-img img-panel" alt="Mainboard: VCA +Wavefolder" src="gfx/04_WF_2025_main_02_870.jpg" width="799" height="383"></a>
+    </div>   
+           
+           
+           <p class="text-blue">
+Il VCA controlla l'ampiezza del segnale in ingresso al WaveFolder, e quindi la profondità di modulazione del segnale in uscita.  Attraverso questa soluzione circuitale, con il  potenziometro CV Mode al centro, la sensibilità alla tensione di controllo CV è nulla.  Ruotando il potenziometro in senso orario aumenta.  Ruotandolo, invece, in senso antiorario, diventa negativa, capovolgendo la logica di controllo.  Perciò, in questo caso, applicata una tensione di controllo CvIn: da 0 a 5volt al relativo ingresso e impostando in modo opportuno il potenziometro CV Init, il circuito si comporta come per  CvIn: da 5 a 0volt.  A proposito del circuito WaveFolder, c'è una cosa che vale veramente la pena di notare: nel 1978, non esistevano ancora programmi di simulazione circuitale.  Molti complimenti al progettista!
+I circuiti di questo modulo richiedono tre tensioni di alimentazione: +12v, +6v, -6v.
+        </p>     
+                   
+        <p id="sec2" class="heading-section">2. Circuiti stampati</p>
+        
+                <div class="text-center">
+      <a href="allegati/05_ALCxWF_pcb_02.pdf"><img class="responsive-img img-panel" alt="Foratura pannello" src="gfx/05_ALCxWF_pcb_02_870.jpg" width="799" height="383"></a>
+    </div>   
+           
+           
+           <p class="text-blue">
+            Forse è evidente che ho disegnato il PCB del ALC per un altro scopo, ma è stato sufficiente non montare i componenti inutili per poterlo utilizzare anche qui. Il trimmer di uscita deve essere regolato al massimo. Cliccando sulla immagine si accede al pdf.   Segue il circuito stampato Mainboard:
+        </p>
+
+               <div class="text-center">
+      <a href="allegati/06_main_PCB_02.pdf"><img class="responsive-img img-panel" alt="Mainboard" src="gfx/06_main_PCB_02.jpg" width="799" height="383"></a>
+    </div>   
+           
+           
+           <p class="text-blue">
+            E' necessario notare che, sotto la mainboard, sono montati 3 componenti SMD: il diodo LS103C, un ponticello e un resistore da 10Kohm.  Inoltre, in corrispondenza di alcuni resistori ci sono doppie doppie forature che, in caso di mancata disponibilità del valore resistivo richiesto, consentono di realizzarlo attraverso 2 resistori in parallelo. Il trimmer di ingresso da 22k deve essere regolato in modo che, con un segnale normalizzato da ALC (GainX1) e il potenziometro CV Init al massimo, sulla uscita ci sia una modulazione del 100%.
+        </p>
+       
+        <p id="sec3" class="heading-section">3. Cablaggio</p>
+          <div class="text-center">
+      <img class="responsive-img img-panel" alt="Cabllaggio" src="gfx/07_IMG_3467_870.JPG" width="799" height="383">
+    </div>   
+           
+           
+           <p class="text-blue">
+            Il circuito Preamp fa parte di un upgrade successivo a vari test.  Per questo, e anche dato l'esiguo numero di componenti, non dispone di PCB ma è ancora su una basetta sperimentale che ho posizionato sopra la mainboard.  Come già specificato i circuiti di questo modulo richiedono un power supply che disponga di tre tensioni di alimentazione: +12v, +6v, -6v.
+        </p>
+
+
+
+      <p id="sec4" class="heading-section">4. WaveFolder su Oscilloscopio</p>
+        <div class="text-center">
+      <img class="responsive-img img-panel" alt="Foratura pannello" src="gfx/08_osc1_870_dt.jpg" width="799" height="383">
+        </div>
+
+        <p class="text-blue">
+            Quattro esempi di come la modulazione agisce sul risultato in uscita.  In ingresso è stato introdotto un segnale di frequenza 200Hz con forma d'onda triangolare.  Processato attraverso ALC, raggiunge la ampiezza ideale.  Preamp è impostato su GainX1.  Con il potenziometro VC Init da 0 a 50%, in uscita si presenta, con ampiezza crescente, lo stesso segnale di ingresso.  Quando viene superato il 50% i picchi della forma d'onda non superano mai la ampiezza di 4Vpp ma si capovolgono dando luogo ad armoniche di frequenza crescente.
+        </p>
+
+ 
+
+        <p id="sec5" class="heading-section">5. Considerazioni</p>
+        
+ 
+
+        <p class="text-blue">
+            Per le proprie caratteristioche progettuali, WaveFolder sfrutta la pendenza dei fronti di salita e discesa del segnale di ingresso.  E' logico, quindi, che il suo miglior contributo lo regali con forme d'onda di ingresso non impulsive, come la sinusoide e la triangolare.  L'effetto ottenuto, entro un certo range di frequenza può assomigliare a quello prodotto da un filtro passa basso con enfasi vicino alla risonanza, ma allargando l'estensione a tutta la gamma è evidente che la frequenza delle armoniche prodotte da WaveFolder è direttamente proporzionale alla frequenza del segnale di ingresso, e non, come per i filtri, dalla frequenza di cutoff del filtro stesso.  Questo vuol dire che, quando  Wavefolder processa suoni della gamma bassa, le armoniche prodotte, al massimo arrivano ad interessare gamma medio-alta.  Quando, invece, vengono modulati suoni della gamma alta, le armoniche possono arrivare facilmente oltre la gamma udibile (> 10 Khz).
+Da notare che il circuito ALC ha una certa latenza nella risposta.  Questo, però, nella gran parte dei casi  non crea nessun problema perchè il modulo è connesso preferibilmente alla uscita di un VCO, dove a variare è la frequenza del segnale, e non la ampiezza.
+        </p>
+
+ 
+
+
+        <p id="sec6" class="heading-section">6. Audio Samples</p>
+        
+ 
+
+        <p class="text-blue">
+            Segue una serie di campioni audio adatti ad "esplorare" alcune sonorità (canale sinistro) generabili attraverso il modulo .
+        </p>
+
+ 
+      <!-- Tabella Componenti PCB3 integrata e validata -->
+        <table class="retro-table">
+            
+            <tbody>
+                <tr>
+					<td><a style="color: red;" href="demo/1_Bass%20slow%20LFO.mp3">Bass slow LFO</a></td>
+                    <td>Left: uscita Wavefolder (in: Paia VCO Sine - CV: LFO triangle - GainX3)<br>
+Right: ingresso WaveFolder (Paia VCO Sine)</td>
+                </tr>
+                <tr>
+                    <td><a style="color: red;" href="demo/2_Random%20sequence.mp3">Random Sequence</a></td>
+                    <td>Left: uscita Wavefolder [in: Sequencer to TC9400 VCO Triangle (single) - CV: TC9400 VCO Out - GainX3]
+Right: ingresso WaveFolder (<a style="color: red;" href="../pms/pms.html" target="_blank">PMS Sequencer</a> to <a style="color: red;" href="../vco/vco.html" target="_blank">TC9400 VCO</a> Triangle (single)</td>
+                </tr>
+                <tr>
+                    <td><a style="color: red;" href="demo/3_Mantra%20sequence.mp3">Mantra Sequence</a></td>
+                    <td>Left: uscita Wavefolder [in: Sequencer to TC9400 VCO Triangle (double, detuned)- CV: LFO triangle - GainX1]
+Right: ingresso WaveFolder elaborato (enveloped low pass + bass + WaveFolder delay)</td>
+                </tr>
+                
+            </tbody>
+        </table>
+
+
+
+        <!-- Sezione Video YouTube Flexbox (Sostituisce la vecchia tabella layout) -->
+        <!-- Footer dei Collegamenti -->
+        <div style="display: flex; justify-content: space-between; border-top: 1px solid #ffffff; padding-top: 20px; margin-top: 30px;">
+            <div>
+                <a href="../" style="color: #ff0000; text-decoration: none; font-weight: bold; font-size: 1.15em;">Synth Page</a>
+            </div>
+            <div>
+                <a href="../../" style="color: #ff0000; text-decoration: none; font-weight: bold; font-size: 1.15em;">Home</a>
+            </div>
+        </div>
+
+    </main>
+
+</body>
+</html>
+
