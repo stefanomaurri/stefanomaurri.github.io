@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="it"><head>
+<link rel="canonical" href="https://black-cloud.freecluster.eu/synth/vco/vco.html">
+  <meta content="text/html;charset=ISO-8859-1" http-equiv="Content-Type">
+  
+  <title>Diy Vco Circuit</title>
+<meta content="Stefano" name="author"></head>
+
+<body bgcolor="#000000">
+<font color="#FFFFFF"><center><h1>DIY VCO CIRCUIT</h1></center></font>
+
+<div style="text-align: center;">
+<table style="width: 1024px; text-align: left; margin-left: auto; margin-right: auto;" border="1" cellpadding="20" cellspacing="50">
+  <tbody nosave="" background="../icons/STUCCO_S_n_v.gif">
+    <tr>
+      <td style="text-align: left;">
+      <h1 align="center"><font><font color="#008080" size="7">TC9400 matched pair VCO</font></font></h1>
+      <p style="text-align: center;"><img style="width: 870px; height: 557px;" alt="" src="gfx/00_IMG_0044_6_VCO_FRONT.jpg"></p>
+      <div>
+      <h1 align="center"><span style="font-size: x-large;"><font><font color="#008080">Ovvero: doppio VCO Lineare - 6 forme d&#8217;onda
+- per sintetizzatore analogico</font></font></span><font><font color="#008080" size="7"> </font></font></h1>
+      <br>
+      <font color="#800000"><strong><font size="5">Introduzione</font></strong></font></div>
+      <p style="text-align: justify;"><font color="#0000ff" size="4">Si tratta di un modulo che
+supporta una coppia di VCO gemelli di ottime caratteristiche, ideali
+per essere controllati da qualsiasi modulo di sintetizzatore
+CV-Lineare, adatti perci&ograve per
+lavorare con </font><a href="../pms/pms.html"><span style="color: rgb(255, 0, 0);"><font size="4">&#8220;</font></span><font color="#0000ff" size="4"><span style="color: rgb(255, 0, 0);">Picmicro Music Sequencer</span></font><span style="color: rgb(255, 0, 0);"><font size="4">&#8221;</font></span></a><font color="#0000ff" size="4">.&nbsp; E&#8217; un progetto
+che nel suo
+insieme, pu&ograve interessare gli amici che come me, ostinatamente, pensano
+che anche negli strumenti elettronici, il digitale debba comunque, in
+certi casi, lasciare il posto che spetta
+all&#8217;analogico.&nbsp;&nbsp;
+Altri, invece, potrebbero trovare utile qualche soluzione descritta,
+magari applicandola in altri settori diversi dalla quello della musica
+elettronica.&nbsp;&nbsp; Posso aggiungere di essermi
+imposto che questo progetto non mi facesse rimpiangere gli
+intramontabili VCO Paia 4720 di cui dispongo e, anzi, ne superasse
+certe caratteristiche che in seguito non mancher&ograve di accennare.<br>
+      <br>
+Al diavolo gli avanzi nei cassettini, per prima cosa
+ho cercato di individuare qualche componente di questa era geologica
+che fosse dedicato allo scopo.&nbsp; Purtroppo per&ograve, l&#8217;industria
+elettronica odierna non produce pi&ugrave componentistica rivolta
+espressamente a questo settore&#8230;&nbsp; quindi sono andato alla
+ricerca,
+pi&ugrave genericamente, di componenti idonei ad effettuare il compito base
+di un VCO: la conversione Voltage-to-Frequency.&nbsp; Cerca cerca,
+mi sono imbattuto in un certo numero di moderni IC progettati per
+questo
+scopo.&nbsp; Alla fine, tra diverse alternative mi sono concentrato
+sulla serie TC940X prodotta da Microchip e da Texas.&nbsp; Ecco i
+campi
+di applicazione dichiarati dal produttore:<br>
+      <br>
+      <span style="color: rgb(0, 0, 0);">Microprocessor
+Data Acquisition<br>
+13-bit Analog-to-Digital converters<br>
+Analog Data Trasmission and Recording<br>
+Phase Locked Loops<br>
+Frequency Meters/Tachometer<br>
+Motor Control<br>
+FM Demodulation</span><br>
+      <br>
+???&#8230;praticamente tutto lo scibile esistente. O quasi.&nbsp; Ma
+nessun
+riferimento ad &#8220;Oscillator&#8221;, n&eacute tantomeno a &#8220;VCO&#8221;?&nbsp; Possibile?
+      <br>
+Stupito, ho provato a cercare le parole &#8220;Oscillator&#8221; e &#8220;VCO&#8221; nel pdf
+originale della Microchip (28 pagine).&nbsp; Niente&#8230; nessun
+riscontro! <br>
+Ma che cos&#8217;&egrave un convertitore V/F se non un VCO lineare ideale?<br>
+      <br>
+Bah, veramente a volte non mi spiego come (anche nella documentazione
+tecnica!) si riesca a risultare ridondanti su particolari a volte fin
+troppo esotici e poi si perda di vista l&#8217;aspetto generale delle cose:
+Insomma, mi sarebbe sembrato di buonsenso che nella lista delle
+applicazioni (magari al primo posto) ci avessero messo &#8220;VCO up to 100
+Khz&#8221;.&nbsp; Cos&igrave, dopo aver dato per scontato che alla conversione
+V/F
+dovesse per forza corrispondere un sacrosanto VCO Lineare, mi sono
+preoccupato di capire se da questo benedetto chip avrei potuto ricavare
+le forme d&#8217;onda necessarie.&nbsp; B&egrave, fortunatamente, questa
+famiglia di IC possiede anche una uscita &#8220;Amp Out&#8221;, che &#8211; specifiche
+alla mano -
+altro non &egrave che un &#8220;dente di sega&#8221;, o rampa, che dir si voglia,
+perfetta per generare le forme d&#8217;onda di cui un VCO per usi musicali
+deve
+necessariamente disporre.<br>
+      <br>
+Insomma, a questo punto ho pensato che valesse la pena provare, e ho
+deciso di acquistare 2 chip TC9400 (Farnell, circa 7 euro cad. spesi
+bene!).&nbsp; E&#8217; il tipo pi&ugrave diffuso della famiglia e dichiara una
+linearit&agrave dello 0.05% fondo scala.&nbsp; Poi c&egrave il TC9402 con
+linearit&agrave
+0.25% (il &#8220;brutto anatroccolo&#8221;), e il mega-lineare TC9401 con lo 0.01%
+(esagerato!)<br>
+La linearit&agrave del TC9400 sarebbe stata sufficiente?&nbsp; Boh,
+quando si
+tratta di suoni le specifiche non possono avere l&#8217;ultima parola&#8230; alla
+fine &egrave proprio l&#8217;orecchio il giudice finale: bisognava provare.<br>
+      <br>
+Ma perch&eacute un &#8220;doppio oscillatore&#8221;? Alla faccia di tutta la effettistica
+possibile e immaginabile, quasi sempre mi capita di utilizzare 2 VCO
+accoppiati con gli ingressi di controllo collegati insieme e tunati per
+girare QUASI all&#8217; unisono.&nbsp; <br>
+Meglio di un effetto, quando si rende questa dissonanza
+sufficientemente marcata si ottiene un sound da fisarmonica di strada,
+tanto caro a Jean Michel Jarre.<br>
+Quando invece si limita lo scostamento di frequenza a qualche frazione
+di Hertz il suono si scalda, diventa morbido e profondo grazie al lento
+battimento dovuto alla leggera dissonanza tra i due
+oscillatori.&nbsp;
+Certo, questo risultato si pu&ograve emulare anche con un phaser ma spesso
+non con la stessa naturalezza.<br>
+Imperativo &egrave che i VCO in questione reggano bene la taratura, siano
+stabili e perfettamente lineari perch&eacute diventa evidentissimo (e
+fastidioso) quando, all&#8217;interno del range di controllo la dissonanza
+tende a salire pi&ugrave di tanto (la impressione &egrave quella di uno strumento
+scordato!).<br>
+E qui casca l&#8217;asino.&nbsp; In genere, oscillatori&nbsp; senza
+pretese
+e/o non specifici per scopi musicali quando sottoposti a questa
+&#8220;prova-tortura&#8221; spesso si rivelano inadeguati.&nbsp; I motivi?
+Principalmente derive termiche eccessive e non omogenee, eccessiva
+criticit&agrave e instabilit&agrave del punto di taratura., ma a volte, come
+vedremo, anche scarsa reiezione delle derive sulla linea di
+alimentazione, da cui, fatalmente, per il VCO possono dipendere valori
+di riferimento critici.<br>
+      <br>
+Prima di proseguire, mi sembra opportuno specificare il motivo per cui
+l&#8217;hardware completo si compone di una coppia di Pcb per ognuno dei due
+VCO.&nbsp;&nbsp; Una volta sviluppato l&#8217;hardware essenziale al
+supporto
+del TC9400 e quello per generare e/o prelevare le forme d&#8217;onda di
+uscita irrinunciabili (triangolo, rampa, pwm, f/2 rettangolare ) ho
+stampato i relativi pcb (uno per ogni VCO), e ho dovuto mettere sotto
+torchio il
+progetto per stabilire se tutto funzionava a dovere.&nbsp; Pi&ugrave che
+altro (particolare fondamentale!) mi preoccupavo di verificare che i
+TC9400
+soddisfassero le aspettative in fatto di stabilit&agrave in frequenza. Alla
+fine: obbiettivo raggiunto e superato!!!&nbsp; A quel punto, mi &egrave
+venuto in mente di provare a generare altre forme d&#8217;onda Pwm
+processando i
+segnali gi&agrave disponibili.&nbsp; Dopo diversi tentativi con prove
+effettuate su basetta sperimentale e componenti volanti, ho raggiunto
+dei risultati intriganti, e ho realizzato che un&nbsp; modesto
+hardware
+aggiuntivo (un comparatore, due porte xor e pochi altri componenti)
+permetteva di ottenere due ulteriori forme d&#8217;onda Pwm piuttosto
+particolari, ricche di armoniche.&nbsp; B&egrave, dopo aver realizzato i
+piccoli pcb e verificato che anche questa parte funzionava&#8230; non me la
+sono sentita di destinare altro tempo ed energie per riunire tutto in
+un&#8217;unica scheda&#8230; per cui&#8230; mi sono limitato a fissare per bene e
+collegare tra loro le due coppie di schedine dietro il pannello comandi.<br>
+      </font></p>
+      <p style="text-align: justify;">&nbsp;<br>
+      <font color="#800000"><strong><font size="5">Indice</font></strong></font><font color="#0000ff" size="4"><br>
+      </font></p>
+      <p style="text-align: justify;"><font size="4">1.
+Piccolo glossario<br>
+2. Il VCO: Pietra angolare del sintetizzatore analogico.<br>
+3. Caratteristiche di &#8220;TC9400 matched pair VCO&#8221;<br>
+4. Schema a blocchi VCO<br>
+5. Schema elettrico VCO<br>
+6. Alimentazione<br>
+7. L&#8217;integrato TC9400<br>
+8. Convertitore Ramp-Triangle<br>
+9. Convertitore Ramp-Pwm<br>
+10. Scrambler Pwm<br>
+11. I Pcb<br>
+12. Liste componenti<br>
+13. Cablaggio Pcb-Pannello comandi <br>
+14. Il pannello comandi<br>
+15. Realizzazione pratica<br>
+16. Calibrazione &#8220;Zero intercept&#8221;<br>
+17. Taratura simmetr&igravea Fdo Triangolare<br>
+18. Allineamento manopole!<br>
+19. Un&#8217;occhiata all&#8217;oscilloscopio<br>
+20. Demo audio<br>
+21. Area Download</font><font color="#0000ff" size="4"><br>
+      <br>
+      </font></p>
+      <div align="left">
+      <div align="left"><font color="#800000"><strong><font size="5">1. Piccolo glossario.<br>
+      </font></strong></font></div>
+      <p style="text-align: justify;"><font color="#0000ff" size="4">CV =
+&#8220;Control Voltage&#8221;.&nbsp; In campo musicale indica strumenti,
+dispositivi o moduli i cui parametri possono variare attraverso una
+tensione di
+controllo.<br>
+VCO = &#8220;Voltage Control Oscillator&#8221; o &#8220;Oscillatore controllato in
+tensione&#8221;<br>
+VCO Lineare (o V/F) =&nbsp; Oscillatore in cui frequenza di uscita
+&egrave
+funzione lineare della tensione di controllo. In pratica, all&#8217;interno
+del range operativo, un raddoppio della tensione di controllo produce
+sempre un raddoppio della frequenza di uscita.<br>
+      </font><font color="#0000ff" size="4">Pwm
+= &#8220;Pulse Width Modulation&#8221; o &#8220;Modulazione di larghezza dell&#8217;impulso&#8221;<br>
+Fdo = Forma d&#8217;onda<br>
+Duty-Cycle = Rapporto tra le durate dei livelli &#8220;0&#8221; e &#8220;1&#8221; del segnale
+rettangolare, espresso in percentuale.<br>
+LFO = "Low Frequency Oscillator" : oscillatore a frequenza sub-audio,
+da 0 fino a ~ 50 Hz</font></p>
+      </div>
+      <div align="left">&nbsp;</div>
+      <div align="left"><font color="#800000"><strong><font size="5">2. Il VCO: Pietra angolare del sintetizzatore
+analogico.</font></strong></font>&nbsp;</div>
+      <font color="#0000ff" size="4"><br>
+C&#8217;&egrave poco da fare: essendo il punto di origine di (quasi) tutti i suoni
+il VCO
+sta alle fondamenta dell&#8217;architettura di qualsiasi
+sintetizzatore.&nbsp; Non esiste sintetizzatore che non disponga
+almeno di 2 VCO.&nbsp;
+Riguardo gli oscillatori controllati in tensione, il mondo &#8220;Control
+Voltage&#8221; non ha mai saputo (o voluto) concordare uno standard per il
+loro controllo.&nbsp;</font>
+      <p style="text-align: center;"><img style="width: 799px; height: 301px;" alt="" src="gfx/01_GFX_LIN_EXP_799.jpg"><font color="#800000"><strong></strong></font></p>
+      <font color="#0000ff" size="4">Fino dalle
+origini, si sono sempre
+contrapposte due filosofie. Oltre al controllo di tipo V/F (osservato
+da questo VCO), esistono anche oscillatori V/Oct (Volt su Ottava) che
+rispondono con un raddoppio di frequenza ad una variazione costante
+della tensione di controllo.&nbsp; Per questi occorre specificare
+la
+sensibilit&agrave di controllo in Volt/Ottava&nbsp; Esempio: un VCO di
+questo
+tipo da 1V/Oct se con 1 volt genera 100 Hz con 2v saranno 200 , con 3v
+400, con 4v 800 Hz e cos&igrave via, con andamento esponenziale. </font>
+      <div style="text-align: justify;">&nbsp;</div>
+      <div align="left">&nbsp;</div>
+      <div align="left"><font color="#800000"><strong><font size="5">3. Caratteristiche di &#8220;TC9400 matched pair VCO&#8221;<br>
+      </font></strong></font></div>
+      <ul>
+        <li><font size="4">Compatibilit&agrave di
+controllo VCO: Risposta Lineare (V/F).<br>
+          </font></li>
+        <li><font size="4">Range operativo:
+superiore a 9 ottave.<br>
+          </font></li>
+        <li><font size="4">Linearit&agrave di controllo:
+migliore dello 0.05%.<br>
+          </font></li>
+        <li><font size="4">Forme d&#8217;onda di uscita:
+Triangolare, Rampa, Pwm-1, Pwm-2, Pwm-3 e Rettangolare (f/2).<br>
+          </font></li>
+        <li><font size="4">Regolazioni &#8220;Frequency
+Range&#8221; (comune): Coarse (Ampia) e Fine (tuning).<br>
+          </font></li>
+        <li><font size="4">Regolazione &#8220;Detune&#8221;:
+determina lo scostamento di frequenza tra i due VCO.<br>
+          </font></li>
+        <li><font size="4">Selettori di
+inclusione/esclusione per ciascun VCO dalla linea di uscita.<br>
+          </font></li>
+        <li><font size="4">Impedenza di uscita
+(comune): ~ 5 KOhm.<br>
+          </font></li>
+        <li><font size="4">Impedenza ingresso
+Controllo VCO (accoppiati): ~ 10 KOhm / 10Vmax.<br>
+          </font></li>
+        <li><font size="4">Impedenza ingresso
+Controllo PWM (comune): ~ 50 KOhm / 5Vmax.<br>
+          </font></li>
+        <li><font size="4">Modalit&agrave di controllo PWM
+Bias e PWM Cntl: diretta o inversa, con regolazione continua.<br>
+          </font></li>
+        <li><font size="4">Alimentazione: compresa
+tra +/- 7.5 e +/- 12 volt (duale).</font><font color="#0000ff" size="4"><br>
+          </font></li>
+      </ul>
+      <font color="#0000ff" size="4"><br>
+      </font><br>
+      <font color="#800000"><strong><font size="5">4.
+Schema a blocchi VCO</font></strong></font><br>
+      <font color="#0000ff" size="4"><br>
+Questo schema a blocchi si riferisce ad un VCO singolo.&nbsp;
+Ricordo
+che nel progetto ne sono impiegati 2 identici le cui uscite saranno
+utilizzate in parallelo.</font>
+      <p style="text-align: center;"><img style="width: 799px; height: 694px;" alt="" src="gfx/02_GFX_BLOCCHI_VCO.jpg"></p>
+      <div style="text-align: justify;"><font color="#0000ff" size="4">Il circuito integrato TC9400
+svolge la funzione fondamentale di
+VCO.&nbsp; Ho utilizzato il piedino &#8220;Amp Out&#8221; (che mette a
+disposizione
+una Fdo a dente di sega) e quello f/2 Out, che seguendo un divisore
+interno, fornisce un segnale rettangolare (Duty-Cycle 50%) a met&agrave della
+frequenza di lavoro.&nbsp; Il collegamento di &#8220;Amp Out&#8221; passa
+attraverso il convertitore Ramp-Triangle per generare, appunto,
+l&#8217;uscita
+triangolare.&nbsp; &#8220;Amp Out&#8221;, oltre a rendere disponibile la forma
+d&#8217;onda &#8220;Ramp&#8221;, costituisce uno degli ingressi del convertitore
+Ramp-Pwm.&nbsp; L&#8217;altro ingresso di questo convertitore rappresenta
+l&#8217;entrata di modulazione CV relativa al Duty-Cycle del Pwm.&nbsp;
+Come
+si pu&ograve vedere, non ho equipaggiato l&#8217; oscillatore di uscita
+sinusoidale.&nbsp; In realt&agrave questa &egrave una opzione che ritengo
+indispensabile solo negli LFO utilizzati per controllare filtri o
+modulatori.&nbsp;&nbsp; Una opzione che nei&nbsp; VCO
+audio, mi capita
+piuttosto raramente di utilizzare.&nbsp; Ho sempre sentito,
+piuttosto,
+il bisogno di qualche tipo di Fdo carica di armoniche per poter
+esaltare al massimo le caratteristiche dei filtri&#8230; e qui entra in gioco
+il
+blocco che ho chiamato &#8220;Scrambler Pwm&#8221; che &egrave, in pratica, il piccolo
+Pcb con l&#8217;hardware aggiuntivo che serve a generare le uscite Pwm-2 e
+Pwm-3.&nbsp; Ma passiamo allo schema elettrico vero e proprio di
+una
+singola unit&agrave VCO.&nbsp; </font><br>
+      <font color="#0000ff" size="4"></font></div>
+      <p style="text-align: justify;">&nbsp;</p>
+      <p style="text-align: left;"><font color="#800000"><strong><font size="5">5. Schema elettrico VCO</font></strong></font><font color="#0000ff" size="4"><br>
+      </font></p>
+      <p style="text-align: center;"><img style="width: 799px; height: 407px;" alt="" src="gfx/03_SCH_VCO.jpg"></p>
+      <p style="text-align: center;"></p>
+      <div style="text-align: justify;"><font color="#0000ff" size="4">la grafica dello schema,
+come tutte le altre in alta risoluzione &egrave
+possibile scaricarla in fondo all&#8217;articolo, nell&#8217;area
+download.&nbsp;&nbsp; Anche questo schema, come quello a
+blocchi,
+rappresenta un VCO singolo con la opzione &#8220;6 forme d&#8217;onda&#8221;, che,
+ricordo, oltre al pcb del VCO vero e proprio necessita di quello del
+retrofit &#8220;Scrambler Pwm&#8221;.</font><br>
+      </div>
+      <font color="#0000ff" size="4"><br>
+      </font><font color="#800000"><strong><font size="5">6. Alimentazione</font></strong></font><font color="#0000ff" size="4"><br>
+      </font><br>
+      <div style="text-align: justify;"><font color="#0000ff" size="4">Ogni VCO dispone di due
+piccoli
+regolatori +/- 5 Volt (78-79L05 - case TO39) per una totale
+stabilizzazione della alimentazione.&nbsp;&nbsp; Attenzione,
+pu&ograve
+sembrare una cautela eccessiva.&nbsp; Io stesso sui prototipi avevo
+montato solo una coppia di regolatori, derivando da l&igrave la alimentazione
+duale per entrambi i VCO.&nbsp; Apparentemente tutto a posto, ma
+poi mi
+sono accorto che utilizzando i VCO insieme si verificava un fatto
+curioso: Quando le due frequenze di lavoro erano estremamente vicine
+(tipo 1/10 Hz) i VCO tendevano ad &#8220;agganciarsi&#8221; di fase, girando
+&#8220;incollati&#8221; alla solita frequenza.&nbsp; Tutto ad un tratto,
+perci&ograve,
+spariva il caratteristico battimento dovuto alla dissonanza.&nbsp;
+Problema legato alla non totale reiezione sulla tensione di
+alimentazione.&nbsp; Il problema si attenuava (ma senza risolversi)
+caricando di capacit&agrave i terminali di uscita dei regolatori.&nbsp;
+Devo
+dire che ho provato ad osservare all&#8217;oscilloscopio attentamente
+l&#8217;alimentazione per cercare la anomal&igravea che creava questa fastidiosa
+interdipendenza ma alla fine&#8230; io e il mio vecchio Hameg a doppia
+traccia abbiamo dovuto arrenderci.&nbsp; In fondo era un puntiglio
+puramente
+accademico.&nbsp; La soluzione radicale &egrave stata anche molto
+semplice:&nbsp; montare anche sul secondo VCO la sua bella
+coppietta di
+78-79L05.&nbsp; Naturalmente gli ingressi dei regolatori dovranno
+essere collegati ad un alimentatore duale da 2-3 centinaia di
+milliampere.&nbsp; La tensione pu&ograve essere compresa tra +/-7.5 e
++/-12
+volt.&nbsp; A chi lo dovesse realizzare apposta consiglio
+l&#8217;alimentatore del </font><a href="../pms/pms.html"><font color="#0000ff" size="4"><span style="color: rgb(255, 0, 0);">&#8220;</span><span style="color: rgb(255, 0, 0);">Picmicro Music Sequencer</span><span style="color: rgb(255, 0, 0);">&#8221;</span></font></a><font color="#0000ff" size="4"> utilizzando solo le uscite
++/- 9 volt (perci&ograve si pu&ograve evitare di montare i componenti che
+realizzano le altre alimentazioni)</font><br>
+      </div>
+      <font color="#0000ff" size="4"><br>
+      </font><font color="#800000"><strong><font size="5">7. L&#8217;integrato TC9400</font></strong></font>
+      <p style="text-align: justify;"><font color="#0000ff" size="4">A chi fosse interessato,
+consiglio di scaricare il <a href="http://ww1.microchip.com/downloads/en/DeviceDoc/21483d.pdf"><span style="color: rgb(255, 0, 0);">datasheet</span></a>
+di questo &#8220;diavolo&#8221; per dargli una occhiata.&nbsp; Io lo ho
+utilizzato
+in una delle configurazioni consigliate per impiegarlo come
+convertitore V/F (ma pu&ograve funzionare anche &#8220;a rovescio&#8221;, da convertitore
+F/V).&nbsp;
+Devo spendere due parole sulla sua stabilit&agrave e linearit&agrave, che mi sembra
+di poter definire stupefacenti.&nbsp; Il segreto &egrave dovuto ad una
+circuiter&igravea interna che utilizza, oltre alla capacit&agrave indispensabile a
+far &#8220;girare&#8221; l&#8217;oscillatore, una ulteriore capacit&agrave esterna di
+riferimento.&nbsp; Questa tecnica costruttiva conferisce una ottima
+linearit&agrave e riduce le derive in temperatura insite negli oscillatori
+RC, disperazione degli utilizzatori di synth analogici.&nbsp; Devo
+riconoscere che, volendo utilizzare i miei pur ottimi VCO Paia 4720, &egrave
+sempre opportuno accendere il sintetizzatore un quarto d&#8217;ora prima, e
+successivamente non guasta un ritocchino ai controlli per tornare in
+sinton&igravea col corista.&nbsp; Con i TC9400 invece, dopo 10 secondi
+dalla
+accensione (se i controlli non sono stati spostati) questi VCO vanno
+gi&agrave perfettamente d'accordo con la mia Korg M1, esattamente come
+l&#8217;ultima
+volta che ci ho suonato: una meraviglia.<br>
+      <br>
+      </font><font color="#0000ff" size="4"><br>
+      </font><font color="#800000"><strong><font size="5">8. Convertitore Ramp-Triangle</font></strong></font><br>
+      <br>
+      <font color="#0000ff" size="4">Derivato
+dall&#8217;oscillatore PAIA 4720, &egrave
+terribilmente semplice ed efficace.&nbsp; Nello schema elettrico lo
+potete individuare a destra del TC9400.&nbsp; E&#8217; costituito
+dal&nbsp;
+transistor BC337 e dall&#8217;operazionale IC1/d.&nbsp; A chi vuole
+approfondire, consiglio di scaricarsi il pdf del <a href="http://www.paia.com/talk/download/file.php?id=174"><span style="color: rgb(255, 0, 0);">VCO PAIA 4720A</span></a>
+(molto interessante) direttamente dal sito della PAIA.<br>
+Tra l&#8217;altro, a chi non se la sente proprio di rinunciare all&#8217;uscita
+sinusoidale, nel VCO 4720 PAIA &egrave incluso un convertitore sinusoidale
+semplice ma dignitoso che, scommetto, potrebbe essere adattato per
+attrezzare anche questo VCO con la sospirata sinusoide.<br>
+      </font></p>
+      <p style="text-align: justify;"><font color="#0000ff" size="4"><br>
+      </font><font color="#800000"><strong><font size="5">9. Convertitore Ramp-Pwm</font></strong></font></p>
+      <p style="text-align: justify;"><font color="#0000ff" size="4">Questa
+parte del progetto &egrave il frutto di un certo lavoro di cui vale la pena
+illustrare i risultati.&nbsp; Con l&#8217;uscita Pwm-1 deve rendersi
+disponibile un segnale rettangolare con un duty-cycle variabile tra
+l&#8217;1% e il 99%, e regolabile attraverso il rispettivo ingresso di
+controllo.&nbsp; Questo tipo di operazione viene in genere
+realizzata in modo molto semplice, attraverso l&#8217;utilizzo di un
+comparatore.&nbsp; In
+uno degli ingressi viene inviato il segnale, rampa o triangolare che
+sia.&nbsp; Nell&#8217;altro ingresso del comparatore si entra con la
+tensione
+di controllo.&nbsp; Tutto qui.&nbsp; Ma ci sono almeno 2
+problemi che
+spesso costringono a domare la modulazione Pwm con la seggiola e la
+frusta, come i leoni del circo. <br>
+1) La tensione di controllo all&#8217;ingresso del comparatore deve poter
+variare esattamente tra i 2 livelli di picco della Fdo sull&#8217;ingresso di
+segnale.&nbsp; Se &egrave all&#8217;interno di questi valori senza poterli
+raggiungere si arriva a modulare il segnale solo parzialmente
+(frustrazione!), ma se si eccede anche di poco dai valori di picco:
+orrore&#8230; il segnale scompare perch&egrave l&#8217;uscita del comparatore si ritrova
+&#8220;inchiodata&#8221; in alto o in basso&#8230; cose che fanno male al cuore.<br>
+Generare questi 2 livelli di riferimento attraverso punti di taratura
+(anche ammesso che siano molto accurati) non elimina completamente le
+criticit&agrave, perch&eacute i livelli di picco del segnale di riferimento,
+possono essere influenzati da qualche pur modesta variazione dovuta
+alla
+frequenza di lavoro o alla temperatura, rendendo inadeguati i punti di
+taratura precedentemente stabiliti.<br>
+2) Nella configurazione tradizionale la tensione del controllo &#8220;Bias&#8221;
+viene sommata a quella dell&#8217;ingresso di controllo pwm attraverso un
+sommatore resistivo e questo spesso non permette di dosare in modo
+opportuno il punto di intervento e/o la quantit&agrave di modulazione
+desiderati.&nbsp; Inoltre, risulta utile anche imporre il senso
+della
+modulazione controllata dal relativo ingresso.&nbsp;&nbsp; In
+pratica,
+quando la tensione di controllo sale, deve essere possibile che la
+percentuale duty-cicle possa incrementare, ma anche decrementare.<br>
+Vediamo come ho affrontato questi 2 problemi.&nbsp; E&#8217; utile uno
+schemino con gli esempi:</font></p>
+      <p style="text-align: center;"><img style="width: 799px; height: 632px;" alt="" src="gfx/04_GFX_ESEMPI_PWM_799.jpg"></p>
+      <div style="text-align: justify;"><font color="#0000ff" size="4">In figura A &egrave riportato il
+sistema di controllo pi&ugrave semplice.&nbsp;
+Attraverso i due trimmer v1Adj e v2Adj si creano i riferimenti di
+tensione corrispondenti ai valori di picco del segnale e che,
+attraverso il potenziometro portano l&#8217;ingresso invertente del
+comparatore a valori compresi tra v1 e v2.&nbsp; La tensione di
+controllo &egrave sommata a quella di Bias con un sommatore
+resistivo.&nbsp; In figura B un primo upgrade. Non &egrave pi&ugrave necessario
+l&#8217;uso di trimmers di taratura: gli OpAmp
+funzionano come rivelatori di picco positivo e negativo.&nbsp; Le
+rispettive uscite forniscono esattamente i valori v1 e v2.&nbsp;
+Anche
+in questo caso, per&ograve, la tensione di controllo viene trattata
+attraverso un sommatore resistivo.&nbsp; In figura C la versione
+definitiva:
+collegando in modo opportuno due amplificatori differenziali la
+tensione di controllo pu&ograve essere sommata o sottratta alla tensione di
+bias.&nbsp; Per la precisione, se la tensione di controllo &egrave a zero
+e/o
+il relativo potenziometro &egrave in posizione centrale la percentuale pwm &egrave
+determinata esclusivamente dall&#8217;assetto del potenziometro
+&#8220;Bias&#8221;.&nbsp;
+Se invece la tensione di controllo &egrave maggiore di zero il suo valore va
+a incrementare o decrementare il livello di tensione applicato al
+piedino invertente del comparatore.&nbsp;&nbsp; Notare che
+nella versione
+definitiva, anche il potenziometro &#8220;Cntl&#8221;, come quello &#8220;Bias&#8221;, dispone
+della posizione &#8220;zero&#8221; al centro. Partendo da questa posizione e
+ruotando &#8220;Cntl&#8221; in un senso o nell&#8217;altro la percentuale di duty-cycle
+cresce o decresce proporzionalmente alla tensione di controllo e alla
+posizione del potenziometro, dando anche l&#8217;opportunit&agrave di gestire &#8211;
+come se fosse &#8220;rovesciato&#8221; - il livello analogico di controllo in
+ingresso.</font><br>
+      <font color="#0000ff" size="4">Nello schema
+elettrico, il comparatore &egrave IC2/d, gli OpAmp rivelatori di
+picco sono IC1/b e IC1/c e gli amplificatori&nbsp; differenziali
+sono
+costruiti attorno agli operazionali IC2/a e IC2/b</font><br>
+      </div>
+      <font color="#0000ff" size="4"><br>
+      </font><font color="#0000ff" size="4"><br>
+      </font><font color="#800000"><strong><font size="5">10. Scrambler Pwm</font></strong></font>
+      <p style="text-align: justify;"><font color="#0000ff" size="4">Come gi&agrave
+accennato, i componenti relativi a questo circuito prendono posto sullo
+specifico Pcb.&nbsp; Si tratta del comparatore IC4 e delle porte
+logiche IC5/a e IC5/b, entrambe XOR.&nbsp; C&#8217;&egrave anche un diodo e
+giusto qualche
+resistenza/condensatore: pi&ugrave che altro relativi ai partitori di uscita
+&#8220;migrati&#8221; dal Pcb principale.&nbsp; Come si pu&ograve evincere dai
+collegamenti, l&#8217;uscita Pwm-2 viene generata attraverso l&#8217;uscita Pwm-1,
+in XOR con la Fdo triangolare &#8220;squadrata&#8221; attraverso il comparatore
+IC4.&nbsp; L&#8217;uscita Pwm-3, a sua volta, si appoggia sulla Pwm-2 ed
+&egrave
+&#8220;contaminata&#8221;, anche dalla uscita F/2, che gira a met&agrave della
+frequenza.&nbsp; A differenza della Pwm-1, in queste Fdo, il tipo
+di
+modulazione Pwm presenta svariati &#8220;nodi&#8221; dovuti al contributo dei
+segnali non modulati (triangle, F/2) utilizzati per generarla.<br>
+      <br>
+      </font><font color="#800000"><strong><font size="5">11. I Pcb</font></strong></font></p>
+      <p style="text-align: center;"><img style="width: 799px; height: 500px;" alt="" src="gfx/05_IPL_LS_05_799.jpg"></p>
+      <div style="text-align: justify;"><font color="#0000ff" size="4">Questa grafica, insieme a
+tutte le altre in alta risoluzione - compreso
+quelle dei master - &egrave possibile trovarla in fondo all&#8217;articolo,
+nell&#8217;area download.&nbsp; Vediamo a sinistra il Pcb del VCO TC9400
+(cio&egrave quello &#8220;base&#8221;) e a destra, quello del circuito &#8220;PWM
+Scrambler&#8221;.&nbsp;
+Nel caso interessino solo le quattro Fdo principali &egrave sufficiente
+realizzare solo il Pcb di sinistra.&nbsp; Volendo, invece, disporre
+anche delle uscite Pwm-2 e Pwm-3 sar&agrave indispensabile realizzare anche
+il Pcb di destra.&nbsp; In quest&#8217;ultimo caso, nel Pcb principale si
+dovr&agrave
+sostituire i componenti con sfondo celeste con resistenze Zero Ohm (o
+ponticelli) e si dovr&agrave evitare il montaggio dei componenti con sfondo
+giallo (nulla si crea e nulla si distrugge&#8230;questi componenti troveranno
+posto sulla scheda &#8220;PWM Scrambler&#8221;).&nbsp; Come si pu&ograve vedere, le
+schede sono entrambe monofaccia, viste lato rame, e realizzate con
+tecnologia
+di montaggio mista: sul lato rame trovano posto resistenze, capacit&agrave e
+diodi smd.&nbsp; Sul lato opposto, invece, gli IC (DIL), i
+regolatori e
+un transistor (TO39), i trimmers multigiri cermet e gli immancabili
+ponticelli.&nbsp; Il Pcb di destra &egrave disegnato per poter essere
+montato
+affiancato o appena sovrapposto al Pcb del VCO, non a caso la gran
+parte dei collegamenti sono allineati, perci&ograve &egrave&nbsp; possibile
+realizzarli
+con filo rigido o addirittura, per il massimo della ispezionabilit&agrave,
+con striscie di pin-strip maschio-femmina che consentono di sfilare le
+schedine una dall&#8217;altra. La alimentazione di ciascuna schedina &#8220;PWM
+Scrambler&#8221; sar&agrave collegata al +/- 5 volt dei regolatori di tensione del
+relativo VCO.&nbsp; </font><br>
+      </div>
+      <font color="#0000ff" size="4"><br>
+      </font><font color="#800000"><strong><font size="5">12. Liste componenti</font></strong></font><br>
+      <font color="#0000ff" size="4"><br>
+Lista 1: Fabbisogno per la realizzazione di n.1 VCO TC9400 (Pcb
+principale) con le 4 forme d&#8217;onda &#8220;base&#8221;: Triangle,&nbsp;
+Ramp,&nbsp;
+Pwm-1, Rettangolare F/2<br>
+      <br>
+      </font>
+      <table class="MsoNormalTable" style="width: 90%; border-collapse: collapse;" border="0" cellpadding="0" cellspacing="0" width="90%">
+        <tbody>
+          <tr style="">
+            <td style="border: 1pt solid windowtext; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">1<o:p></o:p></p>
+            </td>
+            <td style="border-style: solid solid solid none; border-color: windowtext windowtext windowtext -moz-use-text-color; border-width: 1pt 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Pcb &#8220;VCO
+TC9400&#8221;<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">1<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">TL082 DIP
+14<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">1<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">MC33204
+DIP14<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">1<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">TC9400
+DIP14<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">1<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">BC337 TO39<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">1<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">78L05 TO39<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">1<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">79L05 TO39<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">3<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Zoccolo
+DIL 14<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">1<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Trimmer
+5K Cermet Multigiro Verticale<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">1<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Trimmer
+50K Cermet Multigiro Verticale<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">2<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">1N4148
+0805 SMD<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">2<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Resistore
+10K&nbsp; &frac14 w 5%<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">3<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Resist.
+0R0 0805 SMD<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">1<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Resist.
+1K5 0805 SMD<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">2<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Resist.
+2K7 0805 SMD<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">1<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Resist.
+3K3 0805 SMD<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">3<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Resist.
+6K8 0805 SMD<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">6<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Resist.
+10K 1% 0805 SMD<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">2<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Resist.
+68K 0805 SMD<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">7<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Resist.
+100K 1% 0805 SMD<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">2<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Resist.
+330K 0805 SMD<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">1<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Resist.
+360K 0805 SMD<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">4<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Resist.
+390K 0805 SMD<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">1<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Resist.
+510K 0805 SMD<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">1<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Resist.
+560K 1% 0805 SMD<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">1<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Resist.
+680K 0805 SMD<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">1<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Cond.
+ceramico 1n5 0805 SMD<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">1<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Cond.
+ceramico 390p 0805 SMD<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">6<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Cond.
+ceramico 100n 0805 SMD<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">4<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Cond.
+ceramico 2u2 SMD<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">2<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Cond.
+tantalio 1u 12v SMD<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">2<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Cond.
+tantalio 10u 16v SMD<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">2<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Cond.
+tantalio 100u 6.3v SMD<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">1<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Potenziometro
+10K Lin<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">1<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Potenziometro
+22K Lin<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">1<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Deviatore
+a slitta 1 via<o:p></o:p></p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="text-align: justify;">&nbsp;</p>
+      <p style="text-align: justify;"><font color="#0000ff" size="4">Lista 2: Fabbisogno per la
+realizzazione di n.1 Pcb PWM_Scrambler per le 2 forme d&#8217;onda aggiuntive
+Pwm-2 e Pwm-3<br>
+      <br>
+      </font>
+      <table class="MsoNormalTable" style="width: 90%; border-collapse: collapse;" border="0" cellpadding="0" cellspacing="0" width="90%">
+        <tbody>
+          <tr style="">
+            <td style="border: 1pt solid windowtext; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">1<o:p></o:p></p>
+            </td>
+            <td style="border-style: solid solid solid none; border-color: windowtext windowtext windowtext -moz-use-text-color; border-width: 1pt 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Pcb
+&#8220;PWM_SCRAMBLER&#8221;<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">1<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">MAX931
+DIP 8<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">1<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">4030 DIP
+14<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">1<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Zoccolo
+DIL 8<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">1<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Zoccolo
+DIL 14<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">1<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">1N4148
+0805 SMD<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">3<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Resist.
+1K5 0805 SMD<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">1<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Resist.
+2K7 0805 SMD<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">3<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Resist.
+6K8 0805 SMD<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">2<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Resist.
+10K 0805 SMD<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">1<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Resist.
+120K 0805 SMD<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">1<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Resist.
+270K 0805 SMD<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">4<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Resist.
+390K 0805 SMD<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">2<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Cond.
+ceramico 100n 0805 SMD<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p class="MsoNormal" style="">4<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p class="MsoNormal" style="">Cond.
+ceramico 2u2 SMD<o:p></o:p></p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      </p>
+      <p style="text-align: justify;">&nbsp;</p>
+      <p style="text-align: justify;"><font color="#0000ff" size="4">Lista 3: Fabbisogno altri
+componenti distribuiti (cablaggio/pannello)</font></p>
+      <p>
+      <o:smarttagtype name="metricconverter" namespaceuri="urn:schemas-microsoft-com:office:smarttags"></o:smarttagtype>
+      <table style="width: 90%; border-collapse: collapse;" class="MsoNormalTable" border="0" cellpadding="0" cellspacing="0" width="90%">
+        <tbody>
+          <tr style="">
+            <td style="border: 1pt solid windowtext; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p style="" class="MsoNormal">1<o:p></o:p></p>
+            </td>
+            <td style="border-style: solid solid solid none; border-color: windowtext windowtext windowtext -moz-use-text-color; border-width: 1pt 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p style="" class="MsoNormal">Potenziometro
+470 Ohm Lin<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p style="" class="MsoNormal">2<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p style="" class="MsoNormal">Potenziometro
+10K Lin<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p style="" class="MsoNormal">2<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p style="" class="MsoNormal">Resistore
+1K&nbsp; &frac14 w 5%<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p style="" class="MsoNormal">1<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p style="" class="MsoNormal">Commutatore
+2 vie 6 posizioni (o 4 posizioni *)<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid; border-color: -moz-use-text-color windowtext; border-width: medium 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p style="" class="MsoNormal">5<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid none none; border-color: -moz-use-text-color windowtext -moz-use-text-color -moz-use-text-color; border-width: medium 1pt medium medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p style="" class="MsoNormal">Mini Jack
+            <st1:metricconverter w:st="on" productid="2.5 mm">2.5
+mm</st1:metricconverter> da pannello<o:p></o:p></p>
+            </td>
+          </tr>
+          <tr style="">
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 16.38%;" valign="top" width="16%">
+            <p style="" class="MsoNormal">-<o:p></o:p></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 83.62%;" valign="top" width="83%">
+            <p style="" class="MsoNormal">Pin-Strip
+maschio e femmina a seconda delle esigenze<o:p></o:p></p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      </p>
+      <p>&nbsp;</p>
+      <p style="text-align: justify;"><font color="#0000ff" size="4">Per chi
+desideri realizzare il progetto completo &egrave indispensabile procurarsi il
+materiale delle liste 1 e 2 moltiplicato per 2, pi&ugrave il materiale della
+lista 3.&nbsp;&nbsp; Volendo, invece, realizzare la versione
+limitata a
+quattro forme d&#8217;onda &egrave necessario procurarsi solo il materiale della
+lista 1 moltiplicato per 2, pi&ugrave il materiale della lista
+3*.&nbsp;&nbsp; Se vi basta provare una unit&agrave VCO singola,
+magari per utilizzarla
+singolarmente, &egrave sufficiente dotarsi del materiale della lista 1,
+aggiungendo i potenziometri &#8220;frequency range&#8221; da collegare direttamente
+all&#8217;ingresso di controllo VCO (invece che al cursore del potenziometro
+&#8220;Detune&#8221;).<br>
+Ma per chiarire questo particolare &egrave necessario vedere come sono
+organizzate le connessioni verso il pannello comandi. <br>
+      <br>
+      </font><font color="#800000"><strong><font size="5">13. Cablaggio Pcb-Pannello comandi</font></strong></font></p>
+      <p style="text-align: center;"><img style="width: 799px; height: 463px;" alt="" src="gfx/06_COLL_VCO_04_799.jpg"></p>
+      <div style="text-align: justify;"><font color="#0000ff" size="4">S1 ed&nbsp; S2 sono i
+deviatori che permettono di escludere/includere
+ciascun VCO dal mini-jack della linea di uscita.&nbsp; Il
+commutatore C1 seleziona la forma d&#8217;onda.&nbsp; L&#8217;ingresso Pw &egrave il
+mini-jack per la
+tensione di controllo di modulazione PWM comune.&nbsp;
+Connettendosi
+agli ingressi Pw1 e Pw2 &egrave possibile usufruire di controlli Pwm separati
+per ciascun VCO.&nbsp;&nbsp; L&#8217;ingresso Cv &egrave il mini-jack per
+la
+tensione di controllo della frequenza di entrambi i VCO.&nbsp;
+Oltre ai
+necessari potenziometri, da notare le due resistenze di uscita e quella
+sul lato &#8220;freddo&#8221; del potenziometro &#8220;Coarse&#8221;, che sono cablate
+direttamente sul pannello.</font><br>
+      </div>
+      <font color="#0000ff" size="4"><br>
+      </font><font color="#800000"><strong><font size="5">14. Il Pannello comandi</font></strong></font>
+      <p style="text-align: center;"><img style="width: 799px; height: 493px;" alt="" src="gfx/07_PAN_TWINVCO_08_799.jpg"></p>
+      <div style="text-align: justify;"><font color="#0000ff" size="4">Dimensioni 11x18 cm, la
+parte superiore mette a disposizione i controlli &#8220;comuni&#8221; del doppio
+oscillatore: forma d&#8217;onda selezionata, &#8220;Frequency
+Range&#8221; cio&egrave la gamma di oscillazione e &#8220;Detune&#8221; che permette di
+calibrare lo scostamento in frequenza tra i due
+VCO.&nbsp;&nbsp; I
+potenziometri pi&ugrave in basso servono ad impostare separatamente per
+ciascun VCO, i parametri relativi alla rispettiva uscita PWM.&nbsp;
+Ancora pi&ugrave in basso, i Jack di collegamento e, agli estremi, per
+ciascun VCO i deviatori di abilitazione/disabilitazione. Per i
+particolari
+costruttivi relativi al pannello comandi, vi rimando alla descrizione
+dettagliata fatta nella pagina </font><a href="../pms/pms.html"><span style="color: rgb(255, 0, 0);"><font size="4">&#8220;</font></span><font color="#0000ff" size="4"><span style="color: rgb(255, 0, 0);">Picmicro Music Sequencer</span></font><span style="color: rgb(255, 0, 0);"><font size="4">&#8221;</font></span></a><font color="#0000ff" size="4">.&nbsp; Devo aggiungere
+che questa volta, forato il pannello, ho pensato di
+dare una fresatina per assottigliare posteriormente di circa 1 mm il
+pannello per tutta la fascia che trova allineati i mini-jack da
+2.5mm.&nbsp; In questo modo le ghiere frontali dei jack riescono ad
+impanare pi&ugrave a fondo.&nbsp; </font><br>
+      </div>
+      <font color="#0000ff" size="4"><br>
+      </font><font color="#800000"><strong><font size="5">15. Realizzazione pratica</font></strong></font><br>
+      <font color="#0000ff" size="4"><br>
+Qualche foto del lavoro realizzato pu&ograve servire, pi&ugrave delle parole, a
+rendere maggiormente comprensibile il tutto. </font>
+      <p style="text-align: center;"><img style="width: 799px; height: 502px;" alt="" src="gfx/08_IMG_4foto.jpg"></p>
+      <p style="text-align: center;"><img style="width: 799px; height: 677px;" alt="" src="gfx/09_IMG_VBACK.jpg"></p>
+      <font color="#800000"><strong><font size="5">16.
+Calibrazione &#8220;Zero intercept&#8221;</font></strong></font><br>
+      <font color="#0000ff" size="4"><br>
+      </font>
+      <div style="text-align: justify;"><font color="#0000ff" size="4">Perch&eacute il VCO possa operare
+correttamente, la retta caratteristica di
+risposta deve passare con la miglior approssimazione possibile per
+l&#8217;origine degli assi.&nbsp;&nbsp; Questo si ottiene attraverso
+la
+regolazione del trimmer &#8220;Offset Adj&#8221;.&nbsp;&nbsp; Ritengo che,
+avendo a
+disposizione gli strumenti necessari, sia conveniente iniziare
+effettuando la procedura indicata nel datasheet del TC9400, ma chi non
+avesse a disposizione un alimentatore variabile, un voltmetro ed un
+frequenzimetro digitali non disperi: per la calibrazione che conta, se
+avete uno strumento funzionante, al frequenzimetro potranno sostituirsi
+le vostre orecchie. Iniziamo, quindi, dalla taratura &#8220;strumentale&#8221;
+dello &#8220;Zero intercept&#8221;.&nbsp; Alimentato il VCO, collegare il
+voltmetro
+all&#8217;ingresso VCO In del Pcb &#8220;VCO TC9400&#8221; ed il frequenzimetro sulla
+uscita &#8220;OUT RAMP&#8221;.&nbsp; Controlli &#8220;Frequency range&#8221; a met&agrave,
+l&#8217;alimentatore variabile, al minimo, va collegato al jack
+&#8220;Cv&#8221;.&nbsp;&nbsp; A quel punto &egrave possibile agire sulla tensione
+dell&#8217;alimentatore e sui potenziometri &#8220;Frequency range&#8221; fino a leggere
+sul voltmetro esattamente 10mV.&nbsp; Ruotare il trimmer &#8220;Offset&#8221;
+fino a leggere sul frequenzimetro 10 Hz.&nbsp;&nbsp; Aumentare
+la tensione di
+controllo fino a leggere sul voltmetro esattamente 10
+Volt.&nbsp;&nbsp;
+Ruotare il trimmer &#8220;Offset&#8221; fino a leggere sul frequenzimetro
+esattamente 10 KHz.&nbsp; Microchip giura e spergiura che
+effettuando
+queste due semplici operazioni in questo ordine si pu&ograve gi&agrave riporre il
+cacciavite nel cassetto.&nbsp;&nbsp; Mi sembra indispensabile,
+per&ograve, una verifica che dimostri la congruenza della taratura e che
+permetta
+eventuali ritocchi, pi&ugrave o meno lievi.&nbsp;&nbsp; L&#8217;obbiettivo
+&egrave
+verificare che, per multipli della tensione di ingresso, corrispondano
+gli stessi multipli della frequenza di uscita.&nbsp; Messo quindi
+da
+parte il frequenzimetro, Collegate l&#8217;uscita del VCO all&#8217;amplificatore
+(finalmente!), tirate fuori il vostro strumento &#8220;campione&#8221; ( un synth o
+un organo&#8230; purch&egrave sia accordato) , e collegate il voltmetro per leggere
+la tensione di uscita dell&#8217;alimentatore variabile.&nbsp; I
+controlli
+&#8220;Frequency Range&#8221; vanno impostati in modo che, variando solo la
+tensione dell&#8217;alimentatore si riesca a portare agevolmente il VCO tra
+la nota
+pi&ugrave bassa e quella pi&ugrave alta dello strumento.&nbsp;&nbsp; Entro
+quale
+intervallo potremo effettuare la taratura?&nbsp;&nbsp; Dipende
+dalla
+estensione dello strumento.&nbsp;&nbsp; Se come il mio M1
+possiede una
+tastiera di 4 ottave +1 (Do-Do) la frequenza del Do acuto sar&agrave
+esattamente 2^4=16 volte la frequenza del primo Do.&nbsp; Premuto
+il Do
+grave, si agisce sull&#8217;alimentatore perch&eacute il VCO sia perfettamente
+all&#8217;unisono (come dice Jannacci&#8230; ci vuole orecchio)&nbsp; e si
+annota il valore di tensione misurato moltiplicato per
+16.&nbsp;&nbsp; Premuto il Do acuto, la frequenza del vostro
+strumento sale di quattro ottave (16
+volte).&nbsp; Riportando attraverso l&#8217;alimentatore variabile il
+nostro
+VCO all&#8217;unisono con lo strumento dovrete leggere sul voltmetro la
+tensione calcolata, cio&egrave quella gi&agrave misurata moltiplicata per
+16.&nbsp;&nbsp; In caso contrario si dovr&agrave ritoccare il trimmer
+e
+ripetere la prova.&nbsp;&nbsp; Non fidandosi dell&#8217;orecchio, ma
+avendo a
+disposizione l&#8217;oscilloscopio si pu&ograve verificare esattamente il tuning
+dei suoni attraverso il metodo delle figure di Lissajous, collegando
+una
+delle uscite audio al verticale e l&#8217;altra all&#8217;orizzontale: come si sa,
+per frequenze identiche apparir&agrave una singola figura ellittica stabile.</font></div>
+      <p style="text-align: justify;"><font color="#0000ff" size="4"><br>
+      </font><font color="#800000"><strong><font size="5">17. Taratura simmetr&igravea Fdo Triangolare</font></strong></font><font color="#0000ff" size="4"><br>
+      <br>
+E&#8217; necessario allineare i due semiperiodi attraverso cui il
+convertitore costruisce la Fdo Triangolare partendo dalla
+rampa.&nbsp;&nbsp; Avendo a disposizione l&#8217;oscilloscopio &egrave
+presto fatto: agendo sul trimmer
+&#8220;Triangle Sym Adj&#8221; si deve fare in modo che il vertice della fdo
+triangolare sia &#8220;chiuso&#8221; regolarmente, cos&igrave da rendere perfettamente
+simmetrici il semiperiodo positivo con quello
+negativo.&nbsp;&nbsp; Non
+c&#8217;&egrave dubbio per&ograve che questa regolazione, per niente critica, si possa
+effettuare anche ad &#8220;orecchio&#8221;.&nbsp;&nbsp; Portato il VCO ad
+una
+frequenza piuttosto bassa (200~300 Hz), con il trimmer si cerca la
+posizione in cui il suono risulta pi&ugrave &#8220;pulito&#8221;.<br>
+      <br>
+      </font><font color="#0000ff" size="4"><br>
+      </font><font color="#800000"><strong><font size="5">18. Allineamento indici manopole!</font></strong></font><br>
+      <font color="#0000ff" size="4"><br>
+&#8220;Last but not least&#8221;, &egrave molto importante allineare le posizioni delle
+manopole di certi potenziometri se si vuole avere idea di dove si va a
+parare con i relativi controlli.&nbsp;&nbsp; Se con quelle
+relative a
+&#8220;Frequency Range&#8221; &egrave valido l&#8217;universale &#8220;pi&ugrave o meno&#8230;nd&ograve cojo cojo&#8221;, per
+le altre invece &egrave importante che il punto di zero centrale corrisponda
+con precisione.&nbsp;&nbsp; Come?&nbsp;&nbsp; Bloccando
+la manopola
+sull&#8217;alberino nella posizione opportuna.&nbsp;&nbsp; Per quella
+del
+&#8220;Detune&#8221; si posiziona la manopola in modo che quando i due oscillatori
+sono all&#8217;unisono l&#8217;indice della stessa sia esattamente a
+&#8220;0&#8221;.&nbsp;&nbsp; Le manopole Pw Bias vanno sistemate un
+oscillatore per
+volta.&nbsp;&nbsp; Escludere l&#8217;oscillatore non interessato
+senza
+collegare nulla all&#8217;ingresso di controllo Pw.&nbsp;&nbsp; A
+questo punto bisogna posizionare il potenziometro perch&eacute il Duty-Cycle
+relativo
+all&#8217;uscita Pwm-1 sia esattamente al 50%.&nbsp;&nbsp;
+Come?&nbsp;&nbsp;
+Si sente.&nbsp;&nbsp; Ruotando lentamente il potenziometro, pi&ugrave
+o meno
+nella zona centrale c&egrave un punto &#8211; un punto solo &#8211; in cui il suono
+appare pi&ugrave aggraziato, pi&ugrave naturale.&nbsp;&nbsp; Siamo a PWM
+50%.&nbsp;&nbsp;
+Bisogna inserire la manopola rispetto all&#8217;alberino perch&eacute in quel punto
+indichi lo &#8220;0&#8221;.&nbsp;&nbsp;&nbsp; Rimane da tarare la
+posizione delle
+manopole Pw Cntl.&nbsp; Anche qui &egrave necessario procedere con un
+oscillatore per volta, disabilitando l&#8217;uscita
+dell&#8217;altro.&nbsp;&nbsp; Si posiziona il controllo Pw Bias a &#8220;0&#8221;
+e si introduce un segnale
+nell&#8217;ingresso Pw.&nbsp;&nbsp; L&#8217;ideale sarebbe quello di un LFO
+a
+qualche decina di Hz&#8230; ma toccando l&#8217;ingresso con un dito si ottiene pi&ugrave
+o meno lo stesso effetto: il segnale PWM all&#8217;uscita si &#8220;sporca&#8221; perch&eacute
+viene modulato.&nbsp;&nbsp; Bisogna ruotare lentamente il
+potenziometro
+fino a che (nei dintorni della zona centrale) la modulazione sparisca
+completamente.&nbsp;&nbsp; La manopola dovr&agrave indicare &#8220;0&#8221; con
+l&#8217;alberino in quella posizione.<br>
+      <br>
+      <br>
+      </font><font color="#800000"><strong><font size="5">19. Un&#8217;occhiata all&#8217;oscilloscopio</font></strong></font></p>
+      <p style="text-align: center;"><img style="width: 799px; height: 460px;" alt="" src="gfx/10_IMG_OSCILL_799.jpg"></p>
+      <p style="text-align: justify;"><font color="#0000ff" size="4">Ecco come si presentano le
+varie forme d&#8217;onda di uscita di un singolo VCO quando
+il Duty-Cycle del Pwm &egrave al 50% circa.&nbsp;&nbsp; Da notare che
+ho
+scelto di abbondare con l&#8217;ampiezza della triangolare.&nbsp; Essendo
+la
+pi&ugrave povera di armoniche il suo valore efficace (che poi &egrave quello che
+l&#8217;orecchio avverte) normalmente &#8220;stenta a venire fuori&#8221; rispetto alle
+altre.&nbsp; Quando, come adesso, la Pwm-1 (quella &#8220;classica&#8221;)
+mostra di essere modulata al 50% la Pwm-2 sembra sbucata fuori da un
+Frequency-Doubler, ma basta modulare PWM un po&#8217; pi&ugrave alto o pi&ugrave in basso
+per capire che c&#8217;&egrave dell&#8217;altro: si formano dei simpatici &#8220;spilli&#8221; che,
+nella misura opportuna, saranno come il cacio sui maccheroni quando
+sar&agrave il momento di straziare il segnale con un bel filtro passa-basso o
+phase-shifter che sia.&nbsp;&nbsp; Per la Pwm-3 stesso
+discorso, con la
+variante che l&igrave dentro, ci troviamo anche la componente della ottava
+sotto, proveniente dalla F/2.<br>
+      <br>
+      </font><font color="#800000"><strong><font size="5">20. Demo audio</font></strong></font></p>
+      <p style="text-align: justify;"><font color="#0000ff" size="4">Per farsi una idea, <a href="Audio_Demo.rar"><span style="color: rgb(255, 0, 0);">qui</span></a>
+&egrave disponibile un archivio contenente 3 brevi audio
+dimostrativi.&nbsp;&nbsp; Nessun filtro, nessun effetto, niente
+di
+niente: quello che c&#8217;&egrave esce direttamente dal modulo.<br><a style="color: red;" href="demo/Bass_Ramp_Single_Double_Single.mp3">
+Audio1</a>: Fdo Rampa, nota bassa, in testa e in coda alla traccia un
+oscillatore singolo, solo nella parte centrale vengono usati entrambi,
+con un leggerissimo Detune.<br><a style="color: red;" href="demo/Middle_Ramp_Single_Double_Single.mp3">
+Audio2</a>: Fdo Rampa, nota media, in testa e in coda alla traccia un
+oscillatore singolo, solo nella parte centrale vengono usati entrambi,
+con un Detune un p&ograve pi&ugrave accennato.<br><a style="color: red;" href="demo/Sequence_Double_Pwm1_Pwm2_Pwm3_Mod.mp3">
+Audio3</a>:L&#8217;ingresso Cv del &#8220;TC9400 matched pair VCO&#8221; &egrave controllato da </font><a href="../pms/pms.html"><span style="color: rgb(255, 0, 0);"><font size="4">&#8220;</font></span><font color="#0000ff" size="4"><span style="color: rgb(255, 0, 0);">Picmicro Music Sequencer</span></font><span style="color: rgb(255, 0, 0);"><font size="4">&#8221;</font></span></a><font color="#0000ff" size="4"> ed il Duty-Cycle del PWM &egrave
+impostato a circa il 50%. Si succedono l&#8217;uscita Pwm1, la Pwm-2 e la
+Pwm-3 (circa 10 sec. ognuna)<br>
+      <br>
+      </font><font color="#800000"><strong><font size="5">21. Area Download</font></strong></font></p>
+      <font color="#0000ff" size="4">In <a href="Grafiche_pdf.rar"><span style="color: rgb(255, 0, 0);">questo</span></a>
+archivio &egrave possibile trovare le grafiche in alta risoluzione di tutto
+ci&ograve che serve alla realizzazione, e cio&egrave:<br>
+      <br>
+      <span style="color: black;">Schema Elettrico</span><br style="color: black;">
+      <span style="color: black;">Master Pcb</span><br style="color: black;">
+      <span style="color: black;">Layout Componenti</span><br style="color: black;">
+      <span style="color: black;">Schema Cablaggio</span><br style="color: black;">
+      <span style="color: black;">Pannello Comandi</span><br>
+      <br>
+      <font color="#0000ff" size="4">Il demo su
+Youtube:<br>
+      <br>
+      </font></font>
+      <center><iframe src="https://www.youtube.com/embed/bbfdZrPnNF0" height="345" width="420">
+      </iframe></center>
+      <font color="#0000ff" size="4"><br>
+      <font color="#0000ff" size="4">
+
+<table width="100%"><tbody><tr>
+<td><left><a href="../index.html"><span style="color: rgb(255, 0, 0);">Synth Page</span></a></left></td>
+<td style="text-align: right;"><a href="mailto:black-cloud@libero.it"><span style="color: rgb(255, 0, 0);">Stefano</span></a></td>
+</tr></tbody></table>
+
+      </font></font></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</body></html>

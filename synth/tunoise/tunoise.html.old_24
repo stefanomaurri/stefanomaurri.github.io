@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Schemi elettrici e documentazione per l'autocostruzione del modulo Tunoise per synth modulare - Stefano Maurri.">
+    <link rel="canonical" href="https://black-cloud.freecluster.eu/synth/tunoise/tunoise.html">
+    <link rel="icon" type="image/vnd.icon" href="../circuit.png">
+    <title>Diy "Tunoise" Circuit | Stefano Maurri</title>
+    <meta name="author" content="Stefano">
+    <style>
+        /* STILI GLOBALI VALIDATI */
+        body {
+            background-color: #000000;
+            color: #FFFFFF;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        /* CONTENITORE PRINCIPALE (EX TABELLA) */
+        .main-container {
+            max-width: 1024px;
+            margin: 0 auto;
+            background: url("../icons/STUCCO_S_n_v.gif") repeat;
+            border: 1px solid #ffffff;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* FORMATTAZIONE TESTI */
+        .title-cyan {
+            color: #008080;
+            font-size: 2.5em;
+            text-align: center;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle-darkred {
+            color: #800000;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .heading-section {
+            color: #800000;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: justify;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+.text-blue {
+    color: #0000ff;
+    font-size: 1.2em;
+    text-align: justify;
+    font-family: serif;
+    line-height: 1.2;
+}
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* IMMAGINI RESPONSIVE */
+        .responsive-img {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .img-header { width: 870px; }
+        .img-panel { width: 799px; }
+
+        /* STRUTTURE ELENCHI */
+        .index-list {
+            color: #800000;
+            font-weight: bold;
+            font-size: 1.15em;
+            line-height: 1.6;
+            padding-left: 20px;
+        }
+        
+        .index-list a {
+            color: #800000;
+            text-decoration: none;
+        }
+        
+        .index-list a:hover {
+            text-decoration: underline;
+        }
+
+        .features-list {
+            color: #000000;
+            font-size: 1.15em;
+            line-height: 1.5;
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* TABELLE STRUTTURATE E VALIDE */
+
+.retro-table {
+  width: 100%;
+  border-collapse: separate; 
+  border-spacing: 2px; 
+  background-color: transparent; 
+  
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.95rem;   /* iniziale 0.85 */
+  color: #000000;
+
+  /* --- LUCI E OMBRE BORDO ESTERNO --- */
+  border-top: 2px solid rgba(255, 255, 255, 0.4);    /* Luce bianca trasparente al 60% */
+  border-left: 2px solid rgba(255, 255, 255, 0.4);   /* Luce bianca trasparente al 60% */
+  border-bottom: 2px solid rgba(0, 0, 0, 0.2);       /* Ombra nera trasparente al 40% */
+  border-right: 2px solid rgba(0, 0, 0, 0.2);        /* Ombra nera trasparente al 40% */
+}
+
+.retro-table td {
+  vertical-align: top;
+  padding: 2px; 
+  background-color: transparent;
+
+  /* --- LUCI E OMBRE CELLE INTERNE --- */
+  border-top: 1px solid rgba(0, 0, 0, 0.3);          /* Ombra nera trasparente al 30% */
+  border-left: 1px solid rgba(0, 0, 0, 0.3);         /* Ombra nera trasparente al 30% */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5); /* Luce bianca trasparente al 50% */
+  border-right: 1px solid rgba(255, 255, 255, 0.5);  /* Luce bianca trasparente al 50% */
+}
+
+
+  /* Link rossi */
+  .retro-table a {
+    color: #ff0000;
+    text-decoration: underline;
+  }
+
+  .retro-table a:hover {
+    color: #cc0000;
+  }
+
+    </style>
+</head>
+<body>
+
+    <h1>DIY FREQUENCY DRIVE NOISER</h1>
+
+    <main class="main-container">
+        
+        <p class="title-cyan">TUNOISE</p>
+        
+        <p class="subtitle-darkred">
+            Modulo generatore di "noise colorato" a frequenze multiple di quella del segnale drive applicato in ingresso. Controllo in tensione (CV) del Feedback (Enfasi).
+        </p>
+        
+        <p class="subtitle-darkred">Per sintetizzatore analogico.</p>
+        
+        <div class="text-center">
+            <img class="responsive-img img-header" alt="Tunoise Box" src="gfx/00_IMG_3463_870.jpg" width="870" height="333">
+        </div>
+
+        <p class="heading-section">Introduzione</p>
+        
+        <p class="text-blue">
+Permette di generare un pink noise (apparentemente) filtrato, con enfasi a frequenze multiple del segnale drive di ingresso. Ho cercato a lungo un progetto simile, ma non avendolo trovato, ho provato a progettarlo. Non funziona attraverso una Noise-Source filtrata, ma attraverso un moltiplicatore di frequenza ed una delay line con feedback controllabile in tensione. Rielaborando la uscita assieme a qualche variante del segnale drive di ingresso si possono ottenere dei bei suoni "soffiati".<br><br>
+        Inoltre…
+Da questo progetto in poi, non posso più espandere in altezza il <a style="color: red;" href="../index.html" target="_blank">Synth Analogico Modulare</a> che ho costruito e sono stato costretto a utilizzare il poco spazio rimasto installando il "modulo" in un box che ho appoggiato sopra il sintetizzatore.
+Questo articolo riguarda in modo principale gli appassionati di musica elettronica, ma... attenzione, come spesso succede anche altri potrebbero trovare soluzioni utili a qualche loro problema circuitale.  Visto che si tratta di un modulo "non standard" che contiene soluzioni circuitali molto originali, mi sembra opportuno iniziare con lo schema a blocchi, che dovrebbe chiarire il principio di funzionamento.  Cliccando sulla immagine si accede al pdf dello schema.
+
+        
+      </p>
+
+        <p class="text-blue">
+
+      
+<div class="text-center"> </div>
+<p id="sec1" class="heading-section">1. Schemi</p>
+        
+        <div class="text-center">
+      <a href="allegati/01_blocchi_.pdf"><img class="responsive-img img-panel" alt="Block Diagram" src="gfx/01_blocchi_870.jpg" width="870" height="550"></a>
+    </div>   
+           
+           
+           <p class="text-blue">
+L'ingresso Drive supporta una qualsiasi forma d'onda purchè sia elementare (square, sine, triangle, ramp) di ampiezza compresa tra 50mV a qualche volt. Come si vede il segnale passa attraverso uno squadratore che alimenta l'ingresso di un circuito PLL moltiplicatore di frequenza.  Alla uscita del PLL si troverà una onda rettangolare di frequenza f0 x 32. La uscita del PLL alimenta l'ingresso di clock di una delay line tipo "Bucket Brigade Delay" a 8 celle che funziona come uno Shift Register analogico.  All'ingresso di campionamento della BBD, attraverso un sommatore è collegata una noise source.  La uscita della BBD, oltre a rappresentare la uscita del circuito, attraverso il feedback controller rientra nel sommatore all'ingresso della BBD.  Questo genera 3 enfasi di risonanza per le armoniche 2 f0, 4 f0 e 8 f0 di ampiezza variabile.  Il feedback controller, attraverso le impostazioni dei potenziometri, è in grado di reazionare con più o meno profondità la BBD, sia in fase che in controfase. Questo permette di privilegiare una armonica piuttosto che un'altra.  Quando i potenziometri sono in posizione centrale, il feedback controller è ininfluente.  Da notare che il potenziometro CV, applicata una tensione di controllo (CvIn: 0-5volt) al relativo ingresso, se ruotato in senso antiorario, ha la possibilità di capovolgere la risposta del circuito (come per un CvIn: 5-0volt).  Attraverso lo switch di uscita è possibile introdurre un filtro high pass.  Lo ritengo molto utile in quanto le componenti a bassa frequenza del materiale in uscita sono molto evidenti, e non fanno parte del range di lavoro desiderato perchè più che un "soffio" ricordano un "terremoto".  Segue lo schema elettrico.  Per motivi di leggibilità lo schema che segue mostra in dettaglio tutti i componenti della mainboard,  La controller board, invece, è sintetizzata in un blocco.  Cliccando sulla immagine si accede al pdf dello schema.
+        </p>
+
+               <div class="text-center">
+      <a href="allegati/02_Tunoise5_SCH_10.pdf"><img class="responsive-img img-panel" alt="ALC &amp; Preamp" src="gfx/02_Tunoise5_SCH_10_870.jpg" width="870" height="557"></a>
+    </div>   
+           
+           
+           <p class="text-blue">
+Questo
+circuito necessita di alimentazione duale: +6/-6 volt.&nbsp; Come si
+pu&ograve; vedere c'&egrave; della circuiter&igrave;a che non &egrave; documentata nello schema a
+blocchi.&nbsp; A sinistra si nota che la noise source &egrave; realizzata con
+un PIC12F675.&nbsp; Idea, schema e codice sono disponibili su
+      <a style="color: red;" href="https://electricdruid.net/white-noise-source-mm5837-mm5437-replacement/">electricdruid.net</a>.&nbsp;
+In alto si pu&ograve; notare che tre porte nor e due
+op amp sono impiegati a fornire alla BBD due linee di clock in
+controfase.&nbsp; Inoltre assicurano che non possa esserci overlapping
+positivo tra le due linee.&nbsp; Pi&ugrave; in basso a sinistra si nota che
+una uscita del contatore 4040, attraverso un fet, provoca una
+interruzione del noise ad una frequenza&nbsp; 4 f0.&nbsp; Questo
+favorisce una maggiore intensit&agrave; delle armoniche prodotte.&nbsp;
+Inoltre ci sono vari op amp di filtro, questi sono utili a contrastare
+la ampiezza degli artefatti audio dovuti alla BBD, presenti sopratutto
+con profondit&agrave; di feedback elevata.&nbsp; Il trimmer Loop adj si regola
+perch&egrave; il 4046
+"agganci" il segnale di ingresso fino ad un minimo di circa 70 Hz, che
+&egrave; la minima frequenza di lavoro.&nbsp; Il trimmer feedback limiter si
+regola per evitare che, per qualsiasi posizione del potenziometro
+cutoff, possa innescarsi una risonanza inarrestabile.&nbsp; Il trimmer
+clock reject serve a ridurre la presenza di residui della frequenza di
+clock sulla uscita.&nbsp; La sezione "Din connector option", era
+prevista e montata per realizzare tre collegamenti in un solo colpo
+verso un altro sintetizzatore... ma pu&ograve; essere omessa.&nbsp; Segue lo schema della controller board, che
+ospita il feedback controller e il filtro high pass di uscita, cliccando sulla immagine si accede al pdf dello schema.
+        </p>
+ 
+ 
+ 
+          <div class="text-center">
+      <a href="allegati/03_Tunoise_Cntlr_SCH_02.pdf"><img class="responsive-img img-panel" alt="Mainboard: VCA +Wavefolder" src="gfx/03_Tunoise5_Cntlr_SCH_02_870.jpg" width="870" height="372"></a>
+    </div>   
+
+
+           <p class="text-blue">
+Questo circuito necessita, come il precedente, di alimentazione duale: +6/-6 volt, ma anche di una alimentazione singola +12 volt, 
+indispensabile per AD633, impiegato come VCA. Attraverso il controllo del piedino 3, esso può amplificare il segnale presente sul pienino 1 
+in fase, in controfase o non amplificarlo affatto (caso il cui il potenziometro cutoff si trovi a metà).  
+Insieme all'impostazione del potenziometro Cv rendono possibile "rovesciare" la logica della tensione di controllo all'ingresso Cv IN. 
+I trimmers Sym Adj e Gain Adj, si impostano per ottenere i valori indicati sul piedino 8 di IC1 con ingresso Cv nullo, ruotando il 
+potenziometro cutoff  alle 2 estremità,  Questo consente di avere in feedback, nelle 2 posizioni estreme del potenziometro cutoff, 
+ampiezze del segnale di uscita identiche, ma in controfase.  In posizione centrale del potenziometro il ritorno feedback sarà nullo (no feedback).  Il filtro di uscita disegnato attorno a IC3b e IC3c riduce le componenti a frequenza troppo bassa, e in modo più blando, anche quelle ad alta frequenza oltre la banda udibile.  Segue la grafica della mainboard, cliccando sulla immagine si accede al pdf in grandezza naturale.
+        </p>
+
+
+        <p id="sec2" class="heading-section">2. Circuiti stampati</p>
+<div class="text-center">
+    <a href="allegati/04_Tunoise5_PCB_09.pdf"><img class="responsive-img img-panel" alt="PCB" src="gfx/04_Tunoise5_PCB_09_870.jpg" width="870" height="453"></a>
+    </div>   
+           
+           
+           <p class="text-blue">
+E' un pcb a singola faccia con numerosi ponticelli.  Le piazzole indicate con l'asterisco rosso vanno collegate insieme.  A parte questo collegamento, sulla posizionale sono indicati tutti gli altri componenti compreso i ponticelli SMD, che in tutto sono 8. La grafica del lato rame è vista in trasparenza.  Segue la grafica della controller board, cliccando sulla immagine si accede al pdf in grandezza naturale.
+      </p>
+
+               <div class="text-center">
+      <a href="allegati/05_Tunoise5_Cntlr_PCB_05.pdf"><img class="responsive-img img-panel" alt="pcb controller" src="gfx/05_Tunoise5_Cntlr_PCB_05_870.jpg" width="870" height="573"></a>
+    </div>   
+           
+           
+           <p class="text-blue">
+E' un pcb a singola faccia, ed eccettuato una resistenza, i circuiti integrati, i trimmers e le connessioni, tutto il resto dei componenti è di tipo SMD.  Questo ha consentito di limitare al minimo le dimensioni della scheda.  Per agevolare il montaggio dei componenti SMD, in questo caso la grafica della posizionale è vista lato rame.  Segue una foto del progetto cablato.
+        </p>
+       
+        <p id="sec3" class="heading-section">3. Cablaggio</p>
+          <div class="text-center">
+      <img class="responsive-img img-panel" alt="Cablaggio" src="gfx/06_IMG_3461_870.jpg" width="870" height="756">
+    </div>   
+           
+           
+           <p class="text-blue">
+I circuiti sono ospitati all'interno di un box in materiale plastico. Come già evidenziato, è necessario un power supply che disponga di tre tensioni di alimentazione: +12,+6,-6.
+
+        </p>
+
+
+
+      <p id="sec4" class="heading-section">4. Considerazioni</p>
+        <div class="text-center"> </div>
+<p class="text-blue">
+  Per evitare incertezze nell' "aggancio" del PLL, è opportuno collegare l'ingresso drive direttamente ad un segnale "pulito" (per esempio di un VCO), e comunque a monte di eventuali filtri e/o modulatori.  Basandosi su un moltiplicatore di frequenza PLL, TuNoise risponde con una certa latenza ai cambi di frequenza.  Maggiore è il "salto" di frequenza del segnale drive, maggiore è il tempo di latenza.  La latenza si traduce in una sorta di piccolo "glide" nella risposta del circuito, quando si tratta di pochi millisecondi non si avverte.  In altri casi, questa caratteristica, può portare a risultati  interessanti.  Inoltre, per come ho pensato di utilizzare il modulo, l'uscita è destinata ad accompagnare "in sfondo" una elaborazione "in primo piano" del segnale drive filtrato, che finisce per "nascondere" questo particolare.  Come è chiaro, il timbro di uscita non dipende dalla forma d'onda di ingresso, ma solo dalla sua frequenza e sopratutto dal tipo / profondità del feedback applicato.   Il "materiale" in uscita può ricordare un soffio di vento, qualcuno sotto la doccia, o che soffia in un tubo, o anche... lo "scarico" di un WC.  Gli artefatti audio del processo di campionamento della BBD sono più evidenti quanto più è elevata la profondità del feedback e quanto più bassa è la frequenza del segnale drive.  Si manifestano come crepitii più o meno udibili. La presenza di tali elementi, però, in alcuni casi, può costituire proprio la soluzione audio ricercata.  Altro particolare di cui occuparsi: TuNoise è sempre attivo, anche senza un segnale drive di ingresso.  In questo caso il PLL tentando l'aggancio di un segnale che non esiste introduce rumore nella rete di feedback.  Il risultato è che l'uscita produce suoni gorgoglianti simili ai misteriosi rumori di un vecchio ricevitore radio ad onde corte fuori sintonìa.  Premesso che anche questi suoni hanno la loro dignità, è comunque opportuno (in special modo per un uso musicale) prelevare la uscita attraverso un VCA o un VCF, che possono modularne l'intervento quando e come richiesto.
+</p>
+
+ 
+
+
+        <p id="sec6" class="heading-section">5. Audio Samples</p>
+        
+ 
+
+        <p class="text-blue">
+            Segue una serie di campioni audio adatti ad "esplorare" alcune sonorità (canale sinistro) generabili attraverso il modulo .
+        </p>
+
+ 
+      <!-- Tabella Componenti PCB3 integrata e validata -->
+
+<table class="retro-table">
+  <tbody>
+    <tr>
+      <td><a href="demo/demo1_02.mp3">Demo 1</a></td>
+      <td>Left: TuNoise (uscita diretta) con variazioni controllo feedback :: Right: segnale drive.</td>
+    </tr>
+    <tr>
+      <td><a href="demo/demo2_01.mp3">Demo 2</a></td>
+      <td>Left: TuNoise (uscita diretta) con variazioni controllo feedback :: Right: segnale drive elaborato</td>
+    </tr>
+    <tr>
+      <td><a href="demo/demo3_01.mp3">Demo 3</a></td>
+      <td>Left: TuNoise (filtrato) :: Right: segnale drive elaborato + sequenza (Song of the Whale - Tangerine dream)</td>
+    </tr>
+    <tr>
+      <td><a href="demo/demo4_01.mp3">Demo 4</a></td>
+      <td>Left: TuNoise (filtrato) :: Right: segnale drive elaborato (sequenza Moments in Love - Art of Noise)</td>
+    </tr>
+    <tr>
+      <td><a href="demo/demo5_01.mp3">Demo 5</a></td>
+      <td>Left: TuNoise (elaborato con modulazione profondità feedback: The devil's breath ! ) </td>
+    </tr>
+    <tr>
+      <td><a href="demo/demo6_02.mp3">Demo 6</a></td>
+      <td>Left: TuNoise (elaborato con modulazione profondità feedback) :: Right: segnale drive elaborato (Canyon Voices - Tangerine Dream)</td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+        <!-- Sezione Video YouTube Flexbox (Sostituisce la vecchia tabella layout) -->
+        <!-- Footer dei Collegamenti -->
+        <div style="display: flex; justify-content: space-between; border-top: 1px solid #ffffff; padding-top: 20px; margin-top: 30px;">
+            <div>
+                <a href="../index.html" style="color: #ff0000; text-decoration: underline; font-size: 1.15em;">Synth Page</a>
+            </div>
+            <div>
+                <a href="https://black-cloud.freecluster.eu/" style="color: #ff0000; text-decoration: underline; font-size: 1.15em;">Home</a>
+            </div>
+        </div>
+
+    </main>
+
+</body>
+</html>
+

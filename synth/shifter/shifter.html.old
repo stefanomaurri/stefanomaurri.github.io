@@ -1,0 +1,1390 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="it"><head>
+<meta content="text/html;charset=ISO-8859-1" http-equiv="Content-Type"><title>PH6S - Audio Phaser per sintetizzatore</title>
+
+<meta content="Stefano" name="author"></head>
+<body bgcolor="#000000">
+<div style="text-align: center;">
+<table style="width: 1024px; text-align: left; margin-left: auto; margin-right: auto;" border="1" cellpadding="20" cellspacing="50">
+<tbody nosave="" background="../icons/STUCCO_S_n_v.gif">
+<tr>
+<td style="text-align: center;">
+<h1 align="center"><font><font color="#008080" size="7">PH6S - Audio Phaser per
+sintetizzatore</font></font></h1>
+<h1 align="center"><img style="width: 870px; height: 703px;" alt="" src="gfx/00_PAN_Phase%20Shifter1080_870.JPG"></h1>
+<span style="color: rgb(0, 128, 128);"><font size="4"><span style="font-size: larger;">Filtro
+Phase Shifter a 6 stadi che include selettore di polarit&agrave e controllo
+di Feedback</span></font></span><font color="#0000ff" size="4"><br>
+<br>
+</font>
+<br>
+<div style="text-align: justify;"><font color="#800000"><strong><font size="5">Introduzione</font></strong></font><br>
+<font color="#0000ff" size="4">Per concludere
+la saga iniziata con &#8220;<a href="../pms/pms.html"><span style="color: rgb(255, 0, 0);">Picmicro Music Sequencer</span></a>&#8221;
+e proseguita con &#8220;<a href="../vco/vco.html"><span style="color: rgb(255, 0, 0);">TC9400 matched pair VCO</span></a>&#8221;
+, ecco il progetto di un Audio Phaser.&nbsp; Questo modulo &#8220;nasce&#8221;
+per
+sintetizzatore, dove la tensione di controllo viene fornita da vari
+tipi di modulatori esterni (LFO, ma anche tastiera, o altre sorgenti di
+modulazione sub-audio).&nbsp; Al momento di scrivere l&#8217;articolo
+perci&ograve,
+ho pensato di includere nel progetto anche un LFO che permetta di
+servirsi del filtro gi&agrave controllato da una Fdo triangolare, come la
+maggior parte degli effetti Phase-Processor
+commerciali.&nbsp;&nbsp;&nbsp; Si tratta di un progetto
+originale, ma
+maturato traendo spunto da numerose fonti, di cui alle principali
+rimander&ograve via via, e nella sezione &#8220;Bibliografia&#8221;.&nbsp;&nbsp;
+L&#8217;obbiettivo immediato: quello di &#8220;riempire&#8221; l&#8217;ultimo spazio rimasto a
+disposizione nel mio Synth modulare con un VCF Phase Shifter dotato di
+queste caratteristiche.&nbsp;&nbsp; In seguito ho pensato di
+realizzare
+la &#8220;All Pass Network&#8221; o &#8220;rete di sfasamento&#8221; (composta da 6 stadi) su
+un piccolo modulo indipendente, in modo da rendere possibile, in
+seguito,
+l&#8217;impiego di pi&ugrave moduli in cascata per poterli eventualmente impiegare
+nella realizzazione di Phaser con un maggiore numero di stadi.</font><br>
+<font color="#0000ff" size="4">Anche chi non
+si cura di musica potrebbe trovare in questo articolo
+qualche spunto interessante.&nbsp; Esempio: vi &egrave mai capitato di
+aver
+bisogno di una mezza dozzina di resistenze variabili controllate in
+tensione?&nbsp; Roba un p&ograve particolare eh? Che ne direste di
+utilizzare
+un buffer Cmos 4049? Incredibile ma vero!&nbsp;&nbsp; Date una
+occhiata
+alla sezione 4</font><br>
+</div>
+<font color="#0000ff" size="4"><br>
+<br>
+</font>
+<div style="text-align: justify;"><font color="#800000"><strong><font size="5">Indice</font></strong></font><br>
+<span style="color: rgb(0, 0, 0);"><font size="4">1.
+Piccolo glossario</font></span><br>
+<span style="color: rgb(0, 0, 0);"><font size="4">2.
+Principio di funzionamento.</font></span><br>
+<span style="color: rgb(0, 0, 0);"><font size="4">3.
+Schema a blocchi</font></span><br>
+<span style="color: rgb(0, 0, 0);"><font size="4">4.
+La &#8220;All-Pass Network&#8221; (APN): rete di sfasamento del PH6S</font></span><br>
+<span style="color: rgb(0, 0, 0);"><font size="4">5.
+Schema elettrico del PH6S.</font></span><br>
+<span style="color: rgb(0, 0, 0);"><font size="4">6.
+Sensibilit&agrave di ingresso</font></span><br>
+<span style="color: rgb(0, 0, 0);"><font size="4">7.
+Schema elettrico LFO</font></span><br>
+<span style="color: rgb(0, 0, 0);"><font size="4">8.
+I Pcb</font></span><br>
+<span style="color: rgb(0, 0, 0);"><font size="4">9.
+Liste componenti</font></span><br>
+<span style="color: rgb(0, 0, 0);"><font size="4">10.
+Il pannello comandi</font></span><br>
+<span style="color: rgb(0, 0, 0);"><font size="4">11.
+Realizzazione pratica</font></span><br>
+<span style="color: rgb(0, 0, 0);"><font size="4">12.
+Calibrazione</font></span><br>
+<span style="color: rgb(0, 0, 0);"><font size="4">13.
+Bibliografia</font></span><br>
+<span style="color: rgb(0, 0, 0);"><font size="4">14.
+Area Download</font></span><br>
+<span style="color: rgb(0, 0, 0);"><font size="4">15.
+Ma, alla fine, come "suona" questo filtro? Audio Samples.</font></span><br>
+</div>
+<font color="#0000ff" size="4"><br>
+<br>
+</font>
+<div style="text-align: justify;"><font color="#800000"><strong><font size="5">1.
+Piccolo glossario</font></strong></font><br>
+<br>
+<font color="#0000ff" size="4"><u><strong>Fdo
+</strong></u>= Forma d&#8217;onda</font><br>
+<font color="#0000ff" size="4"><u><strong>LFO</strong></u>=&#8221;Low
+Frequency Oscillator&#8221;: Oscillatore a Bassa Frequenza (nella
+fattispecie, sub-audio)</font><br>
+<font color="#0000ff" size="4">Frequenza di
+Cutoff=In un filtro corrisponde alla frequenza di taglio, o di centro
+banda.</font><br>
+<font color="#0000ff" size="4"><u><strong>VCF</strong></u>
+= &#8220;Voltage Control Filter&#8221;: &#8220;Filtro
+controllato in tensione&#8221; in cui la frequenza di Cutoff &egrave funzione di
+una tensione di controllo.</font><br>
+<font color="#0000ff" size="4"><u><strong>CV</strong></u>
+= &#8220;Control Voltage&#8221;:&nbsp; in campo musicale
+indica strumenti, dispositivi o moduli i cui parametri possono variare
+attraverso una tensione di controllo.</font><br>
+<font color="#0000ff" size="4"><u><strong>Armoniche</strong></u>=Componenti
+sinusoidali di frequenze
+multiple rispetto alla componente &#8220;Fondamentale&#8221;.&nbsp; Per
+Fourier, una forma d&#8217;onda di qualsiasi tipo pu&ograve essere ricondotta alla
+sommatoria
+tra tutte le sue componenti sinusoidali &#8220;armoniche&#8221;, pi&ugrave la
+&#8220;fondamentale&#8221;, che per convenzione &egrave la armonica a frequenza minore.</font><br>
+<font color="#0000ff" size="4"><u><strong>Fase,
+sfasamento, differenza o rotazione di fase tra due sinusoidi</strong></u>=
+Si misura in gradi, quando due segnali sono sfasati di zero gradi (o di
+360&deg o multipli) hanno la stessa fase, se invece sono sfasati di 180&deg
+(o multipli di 360&deg + 180&deg) risultano in opposizione di fase, per cui,
+sommandosi, si elidono.</font><br>
+</div>
+<font color="#0000ff" size="4"><br>
+<br>
+</font>
+<div style="text-align: justify;"><font color="#800000"><strong><font size="5">2.
+Principio di funzionamento</font></strong></font><br>
+<br>
+<font color="#0000ff" size="4">Anche se in
+giro si trovano trattazioni molto esaurienti sull&#8217;argomento, tenter&ograve di
+dare &#8211; a modo mio (e senza formule o calcoli matematici,
+perch&eacute non &egrave il mio forte!) &#8211; una descrizione pratica del funzionamento
+di un Phaser nella sua configurazione classica.</font><br>
+<font color="#0000ff" size="4">Tipicamente,
+il &#8220;Phaser&#8221;, o Phase Shifter&#8221; &egrave costituito da un certo
+numero di celle di filtro &#8220;VCF All-Pass&#8221; collegate in serie e
+controllate in comune.&nbsp; Vedremo, per&ograve, che l&#8217;uscita vera e
+propria
+non sar&agrave prelevata a valle dell&#8217;ultimo filtro come ci si potrebbe
+aspettare.&nbsp; </font><br>
+<font color="#0000ff" size="4">A differenza
+della maggior parte dei filtri audio, processando un
+segnale attraverso un filtro &#8220;All-Pass&#8221;, ed ascoltando la resa in
+uscita, non sentiremmo manifestarsi nessun effetto
+apprezzabile.&nbsp;
+Questo perch&eacute all&#8217;uscita del filtro All-Pass (letteralmente &#8220;passa
+tutto&#8221;) non troviamo variazioni sulla ampiezza del segnale introdotto
+in ingresso, ma solo sulla fase.&nbsp; Anzi, per meglio dire, sul
+ritardo
+di fase per ciascuna delle armoniche che compongono il segnale (serie
+di Fourier).</font><br>
+</div>
+<br>
+<img style="width: 799px; height: 264px;" alt="" src="gfx/01_allpass_single_01_799.jpg"><br>
+<br>
+<div style="text-align: justify;"><font color="#0000ff" size="4">Il filtro All-Pass &egrave
+generalmente realizzato attorno ad un Op Amp.&nbsp; Notare
+che, sia il piedino invertente (attraverso R1) che quello non
+invertente (attraverso C) sono collegati all&#8217;ingresso (Vi).&nbsp;
+R1 ed R2 hanno
+lo stesso valore.&nbsp; Per armoniche di frequenza sufficientemente
+bassa il condensatore &egrave un circuito aperto ed il filtro si comporta
+come un amplificatore invertente (fase 180&deg) a guadagno
+unitario.&nbsp; Per
+armoniche di frequenza sufficientemente alta il condensatore pu&ograve essere
+considerato come un corto circuito ed il tutto si comporta come un
+amplificatore &#8211; sempre a guadagno unitario - ma questa volta non
+invertente.&nbsp; La costante di tempo RC determina la frequenza di
+cutoff (nel grafico Fo), dove il segnale risulta sfasato esattamente di
+90&deg.</font><br>
+<br>
+<font color="#0000ff" size="4">In definitiva,
+l&#8217;unico risultato (si fa per dire) di questo filtraggio
+consiste nel fatto che le armoniche a frequenze minori sono
+progressivamente ritardate per tendere fino ad un massimo di 180&deg
+rispetto all&#8217;ingresso.&nbsp; Visto che questa operazione avviene in
+modo progressivo, sar&agrave molto difficile riuscire ad avvertire &#8220;ad
+orecchio&#8221;
+l&#8217;intervento di un filtro All-Pass.&nbsp; Ma allora che ci facciamo
+con
+questa sottospecie di filtro?&nbsp;&nbsp; B&egrave, cominciamo a
+metterne 2
+uguali in serie, magari realizzando una uscita addizionale attraverso
+due resistenze aggiuntive.</font><br>
+</div>
+<br>
+<img style="width: 799px; height: 215px;" alt="" src="gfx/02_allpass_double_01_799.jpg"><br>
+<br>
+<div style="text-align: justify;"><font color="#0000ff" size="4">Visto che i ritardi (cio&egrave
+gli sfasamenti) si sommano, per alte frequenze la
+rotazione di fase vista tra l&#8217;ingresso e la uscita V2 sar&agrave 0&deg+0&deg=0&deg:
+come prima, l&#8217;uscita &egrave in fase con l&#8217;ingresso.&nbsp;&nbsp; Per
+le
+frequenze pi&ugrave basse: 180&deg+180&deg=360&deg=0&deg&#8230; per&ograve!... anche in questo caso
+il segnale lo ritroviamo in fase.&nbsp; Alla frequenza Fo di
+cutoff,
+invece, il segnale sulla uscita V2 sar&agrave sfasato di: 90&deg+90&deg=180&deg , cio&egrave
+in opposizione di fase rispetto all&#8217;ingresso!&nbsp; Manco a dirlo,
+a
+frequenze intermedie corrisponderanno relativi sfasamenti
+intermedi.&nbsp; Ma ritorniamo alla nostra armonica situata a
+centro
+banda, e amplificata in controfase.&nbsp; Le due resistenze Rs1 ed
+Rs2
+(identiche) costituiscono un sommatore.&nbsp; Sommando due
+sinusoidi in
+opposizione di fase e di ampiezza costante, sulla uscita Vu si otterr&agrave&#8230;
+un bel nulla!&nbsp; Non sembra, ma &egrave un gran risultato: vuol dire
+che,
+quando la frequenza del segnale in ingresso &egrave la stessa di cutoff della
+coppia di filtri, dalla uscita Vu del sommatore non esce niente:
+abbiamo a che fare con un filtro &#8220;Notch&#8221;: in italiano, ad eliminazione
+di
+banda.</font><br>
+<font color="#0000ff" size="4">Ricapitolando.&nbsp;
+Con una coppia di celle All-Pass abbiamo realizzato un filtro &#8220;Notch&#8221;:
+questo &egrave gi&agrave un Phaser a due stadi.&nbsp; Cosa
+succede aggiungendo altri stadi?&nbsp; B&egrave, &egrave difficile non cadere
+nel
+tranello come chi, aggiungendo un filtro identico in serie, si aspetta
+di vedere aumentata la selettivit&agrave&#8230;&nbsp; No, bisogna ricordare che
+l&#8217;All-Pass non influisce sull&#8217;ampiezza dei segnali, e la nostra uscita
+non &egrave prelevata a valle dell&#8217;ultima cella, ma all&#8217;uscita del
+sommatore.&nbsp; Ogni coppia di celle che aggiungeremo introdurr&agrave
+uno
+sfasamento aggiuntivo di 360&deg, che determiner&agrave un ulteriore &#8220;minimo&#8221;
+nella curva di risposta, ad una frequenza diversa.</font><br>
+</div>
+<br>
+<img style="width: 799px; height: 382px;" alt="" src="gfx/03_IMG_stadi_01_799.jpg"><br>
+<p style="text-align: justify;"><font color="#0000ff" size="4">Qui
+sopra, la curve di risposta di Phasers a 2, 4, o 6 stadi.&nbsp; E&#8217;
+conveniente aggiungere le celle All-Pass in coppia, perch&eacute quando il
+loro numero &egrave dispari la parte finale della curva di risposta non
+risalir&agrave completamente, causando un comportamento passa basso, con
+relativo smorzamento delle frequenze pi&ugrave alte.&nbsp; Come si vede,
+per
+ogni coppia di All-Pass, sulla curva di risposta si forma un
+comportamento &#8220;minimo&#8221;, e di conseguenza, un &#8220;massimo&#8221; per ogni coppia
+di &#8220;minimi&#8221;.&nbsp; Se vi dovesse venire la curiosit&agrave di conoscere
+la
+frequenza Fo di cutoff e quelle dei vari minimi/massimi, senza
+diventare matti con i calcoli&#8230; nessun problema.&nbsp; Su un sito
+giapponese un
+sant&#8217;uomo ha reso disponibile una pagina flash che le
+calcola.&nbsp;
+Basta introdurre il numero degli stadi dell&#8217; All-Pass ed il valore dei
+componenti C ed R!&nbsp; La potete trovare <a href="http://www.aleph.co.jp/%7Etakeda/radio/psDesigner.swf"><span style="color: rgb(255, 0, 0);">qui</span></a>.<br>
+<br>
+</font><font color="#800000"><strong><font size="5">3. Schema a blocchi</font></strong></font><br>
+<font color="#0000ff" size="4"><br>
+Ecco lo schema a blocchi di base del progetto.&nbsp; </font></p>
+<font color="#0000ff" size="4"><br>
+<img style="width: 799px; height: 202px;" alt="" src="gfx/04_BLK_Ph_03_799.jpg"></font><br>
+<br>
+<div style="text-align: justify;"><font color="#0000ff" size="4">Il
+progetto &egrave suddiviso in tre Pcb.&nbsp; Il primo &#8220;All-Pass Network&#8221;
+(che
+d&#8217;ora in avanti, per amor di sintesi chiamer&ograve semplicemente APN)
+consiste nella rete di sfasamento, che &egrave formata 6 filtri &#8220;All-Pass&#8221; in
+serie, ciascuno dei quali &egrave in grado di ritardare la fase del segnale
+fino a 180&deg.&nbsp;&nbsp; Il massimo sfasamento della catena
+quindi,
+risulta essere pari a 180&degx 6=1080&deg, caratterizzando una curva di
+risposta che esibisce 3 minimi e, all&#8217;interno di questi, 2 massimi.</font><br>
+<font color="#0000ff" size="4">Il secondo Pcb
+(MainBoard), comprende tutta l&#8217;elettronica necessaria al Phaser incluso
+il modulo APN stesso.&nbsp; </font><br>
+<font color="#0000ff" size="4">Il terzo Pcb
+(opzionale), mette a disposizione un LFO triangolare e pu&ograve
+essere utile a chi volesse utilizzare il Phaser &#8220;Stand-Alone&#8221;,
+fornendogli anche la sorgente di modulazione, verosimilmente gi&agrave
+disponibile se il Phaser &egrave destinato ad equipaggiare di un
+sintetizzatore. </font><br>
+<font color="#0000ff" size="4">Il controllo
+Feedback (a volte detto anche Regeneration, o Recycle)
+dalla uscita inietta verso l&#8217;ingresso una reazione positiva , questo
+tende ad enfatizzare i &#8220;massimi&#8221; della curva di risposta fino a
+generare picchi di risonanza.&nbsp; Il selettore &#8220;Polarity&#8221;
+consente di
+invertire la fase del segnale che rientra dal sommatore, questo
+accorgimento d&agrave la possibilit&agrave di ribaltare la curva di risposta: i
+&#8220;minimi&#8221; diventano &#8220;massimi&#8221; e viceversa.&nbsp; Il potenziometro
+Efx (in alcuni casi Dry/Wet o Blend) sostituisce il sommatore di
+uscita.e
+permette di dosare la quantit&agrave dell&#8217;effetto. Il tutto necessita di un
+alimentatore duale da 9 volt.&nbsp;&nbsp; A chi lo dovesse
+realizzare
+apposta consiglio l&#8217;alimentatore del &#8220;<a href="../pms/pms.html"><span style="color: rgb(255, 0, 0);">Picmicro Music Sequencer</span></a>&#8221;
+utilizzando solo le uscite +/- 9 volt (perci&ograve si pu&ograve evitare di montare
+i componenti che realizzano le altre
+alimentazioni).&nbsp;&nbsp; In
+alternativa, chi volesse utilizzare il progetto al di fuori di un
+sintetizzatore, perch&eacute no? Pu&ograve anche decidere di &#8220;portabilizzarlo&#8221;
+utilizzando due pile da 9 volt!</font><br>
+<br>
+<br>
+<font color="#800000"><strong><font size="5">4.
+La &#8220;All-Pass Network&#8221; (APN): rete di sfasamento del PH6S</font></strong></font><br>
+<br>
+<font color="#0000ff" size="4">La maggior
+parte dei Phaser utilizzano proprio celle All-Pass realizzate
+attraverso Op Amp&#8217;s.&nbsp;&nbsp; Fa eccezione qualcuno
+realizzato con
+amplificatori di Norton, detti anche OTA&nbsp;&nbsp; Poi c&#8217;&egrave il
+mitico
+chip <a href="http://pdf1.alldatasheet.com/datasheet-pdf/view/94000/ETC/SSM2040.html"><span style="color: rgb(255, 0, 0);">SSM2040</span></a>
+(non vi illudete: &egrave fuori produzione e introvabile da molti anni) che
+era realizzato apposta per sintetizzatori analogici.&nbsp;
+Includeva 6
+filtri configurabili e disponeva gi&agrave del piedino per poterli
+controllare in CV: magico&#8230; ma dimentichiamocelo.&nbsp;&nbsp;
+Dunque, volendo
+realizzare la APN nella sua configurazione classica, mediante
+l&#8217;utilizzo di amplificatori operazionali, il principale problema da
+risolvere si &egrave rivelato proprio quello di trovare il modo migliore per
+controllare in
+tensione la frequenza di Cutoff dei filtri.&nbsp; Visto che questa
+&egrave
+determinata dai valori di R e di C &egrave necessario variare uno di questi,
+in modo preciso, e contemporaneamente su tutte le celle.&nbsp; Dopo
+estenuanti ricerche, ed esaminando tutti gli schemi che sono riuscito a
+trovare, ho potuto constatare l&#8217;esistenza di svariate soluzioni, alcune
+anche particolarmente bizzarre, se non incredibili.&nbsp;
+Mhhhh&#8230;cattivo
+segno&#8230;&nbsp; Comunque si parte dal presupposto comune di rendere
+variabile la resistenza R.&nbsp; Come fare?&nbsp; Ecco le
+principali
+soluzioni adottate all&#8217;interno degli svariati schemi che sono riuscito
+ad esaminare:</font><br>
+<br>
+<font color="#0000ff" size="4">Componente
+custom: </font><br>
+<font color="#0000ff" size="4">Alcuni effetti
+commerciali si affidano a chip appositamente costruiti
+che probabilmente esplicano giusto la funzione di resistenze variabili
+in tensione.&nbsp; Bello, ma i componenti sono irreperibili in
+commercio.&nbsp; Soluzione impraticabile.</font><br>
+<br>
+<font color="#0000ff" size="4">Utilizzo di
+Fet selezionati:</font><br>
+<font color="#0000ff" size="4">Forse la
+soluzione pi&ugrave utilizzata.&nbsp; Entro certi limiti un fet pu&ograve
+comportarsi come una resistenza variabile.&nbsp; Ho fatto qualche
+tentativo ma i risultati non mi hanno entusiasmato&#8230; mi &egrave parso arduo
+trovare almeno una decina di fet che si somigliassero abbastanza
+(magari forse comprandone 100!).</font><br>
+<font color="#0000ff" size="4">Soluzione
+scartata.</font><br>
+<br>
+<font color="#0000ff" size="4">Utilizzo di
+fotoresistenze LDR inglobate con resina insieme a led.</font><br>
+<font color="#0000ff" size="4">Devo dire che
+a questa soluzione c&#8217;&egrave un autocostruttore che ci ha
+lavorato molto seriamente, cercando il modo migliore di allineare le
+curve di risposta delle LDR, compensare le derive in temperatura
+ecc.&nbsp; Rimane per&ograve l&#8217;estrema lentezza di risposta delle
+fotoresistenze (non si parla di millisecondi&#8230; ma diversi decimi di
+secondo!)&nbsp; Inoltre&#8230; troppo macchinoso&#8230;</font><br>
+<font color="#0000ff" size="4">Soluzione
+scartata.</font><br>
+<br>
+<font color="#0000ff" size="4">Utilizzo di
+fotoresistenze LDR affacciate a lampadine ad incandescenza!</font><br>
+<font color="#0000ff" size="4">E&#8217; da non
+crederci, ma uno dei Guru dell&#8217;autocostruzione&nbsp; (il
+tedesco Jurgen Haible, vi invito a visitare il suo meraviglioso <a href="http://www.jhaible.com/"><span style="color: rgb(255, 0, 0);">sito</span></a>)
+ha costruito anche un Phaser utilizzando proprio questo sistema per
+rendere variabili le resistenze dei suoi All-Pass.&nbsp; Sono a
+vista&#8230;
+bello, il fascino &egrave lo stesso degli amplificatori valvolari.&nbsp;
+Ma al ritardo della LDR si aggiunge anche quello del filamento delle
+lampade, che scaldano, quindi introducono derive termiche, e non
+possono essere
+inglobate nella resina come i led.&nbsp;&nbsp; Soluzione molto
+chic, ma
+tutt&#8217;altro che &#8220;solid state&#8221;&#8230; e veramente poco pratica&#8230;scartata.</font><br>
+<br>
+<font color="#0000ff" size="4">Utilizzo di un
+circuito integrato Cmos tipo CD4049 ?!</font><br>
+<font color="#0000ff" size="4">Ma cosa
+c&#8217;entra il 4049 con una &#8211; anzi &#8211; con 6 resistenze controllabili in
+tensione? B&egrave, se andate a vedere <a href="http://www.synthdiy.com/files/2004/eti447.pdf"><span style="color: rgb(255, 0, 0);">qui</span></a>&nbsp;
+e troverete il progetto del&nbsp; Phaser proposto dalla rivista
+&#8220;Electronic Today International&#8221; (&#8220;ETI&#8221;) del Settembre 1976.&nbsp;
+Dei
+sei buffer invertenti inclusi nel CD4049 vengono sfruttati i mosfet
+finali, che, privati della alimentazione, si comportano (abbastanza
+bene) come altrettante resistenze variabili. </font><br>
+</div>
+<br>
+<img style="width: 799px; height: 203px;" alt="" src="gfx/05_IMG_Ap_type_01_799.jpg"><br>
+<div style="text-align: justify;"><font color="#0000ff" size="4"><br>
+Possibile che un comunissimo 4049, 20 centesimi di costo, potesse
+offrire una soluzione valida al problema?&nbsp;&nbsp; Cos&igrave sono
+corso a
+prenderne uno dal cassettino per cacciarlo nella breadboard gi&agrave pronta
+con la sua bella mezza dozzina di All-Pass collegati in serie, il
+sommatore di uscita sostituito da un trimmer.&nbsp;&nbsp;
+Potenza dei
+buffer Cmos&#8230; ha funzionato subito.&nbsp; Con il rumore bianco in
+ingresso del primo Op-Amp, variando la tensione all&#8217;ingresso dei buffer
+all&#8217;uscita si &egrave subito manifestato il classico effetto &#8220;jet in
+partenza&#8221; che contraddistingue proprio le &#8220;buche&#8221; nelle curve di
+risposta dei
+filtri.&nbsp;&nbsp; In seguito, proseguendo nel progetto, ho
+potuto
+verificare che il range dinamico del filtro era un po&#8217; scarso (la
+distorsione si manifestava molto prima del &#8220;clipping &#8221; naturale degli
+operazionali) e inoltre il controllo CV dava l&#8217;impressione di essere un
+p&ograve critico.&nbsp; Onore al merito del progetto proposto da &#8220;ETI&#8221;,
+ma si, quello &egrave proprio un effetto legato all&#8217;utilizzo del
+4049.&nbsp; Poi mi &egrave venuto in mente che all&#8217;epoca (1976 d.c.)
+quando si parlava di un Cmos
+40XX&nbsp; non era cos&igrave scontato che si trattasse di 40XXB, cio&egrave
+Buffered.&nbsp;&nbsp; Del resto, la lista componenti
+dell&#8217;articolo ETI,
+riporta &#8220;4049 CMOS&#8221; senza specificare &#8220;B&#8221;.&nbsp;&nbsp; Adesso,
+se chiedi un 4049 sai che ti daranno un 4049B, ma allora, il tipo B era
+ancora
+una alternativa non scontata al tipo con le uscite non
+bufferizzate.&nbsp;&nbsp; Cos&igrave, procuratomi un 4049 &#8220;old style&#8221;
+(ora
+bisogna chiedere proprio quello con suffisso &#8220;UB&#8221;=UnBuffered)&nbsp;
+ho
+potuto testare che&#8230; non sembrava essere cambiato poi molto!</font><br>
+<font color="#0000ff" size="4">Al che, stavo
+per farmene una ragione (in fondo, le caratteristiche
+erano comunque accettabili), quando, durante una ricerca su
+Google&nbsp; immagini, ne ho scorta una che sembrava promettere
+bene gi&agrave dalla
+icona: eccola <a href="http://www5b.biglobe.ne.jp/%7Ehoushu/synth/PhaseFet0205.GIF"><span style="color: rgb(255, 0, 0);">qua</span></a>.&nbsp;&nbsp;
+Chiss&agrave&nbsp; perch&eacute, la terra del sol levante sembra essere piena
+di
+estimatori di Phaser!&nbsp;&nbsp; Proprio quello che ci
+voleva!&nbsp;&nbsp; Chi penserebbe di &#8220;controreazionare &#8220; una
+porta
+Cmos?&nbsp;&nbsp; Eppure qualcuno ci ha
+provato.&nbsp;&nbsp; Nelle
+figure qui sopra, la &#8220;B&#8221; rappresenta la soluzione &#8220;ETI&#8221;, la &#8220;C&#8221; il
+circuito definitivo, che con solo 2 resistenze in pi&ugrave, migliora
+sensibilmente le caratteristiche del filtro.&nbsp;&nbsp;
+Questo, quindi, &egrave il circuito che ho utilizzato per i 6 filtri della
+APN. </font><br>
+<font color="#0000ff" size="4">Prima di
+passare ad una descrizione dello schema elettrico in generale, ancora
+qualche considerazione riguardo questa parte.</font><br>
+<font color="#0000ff" size="4">Ho notato che
+la maggior parte dei pedali Phaser per chitarra dispongono di All-Pass
+a 4 stadi. Per la verit&agrave, in rete si pu&ograve trovare traccia di Phasers di
+tutte le taglie: anche a 48 stadi!&nbsp;&nbsp; Ho
+strutturato il modulo Pcb che ospita la APN perch&egrave i collegamenti tra
+un filtro e quello successivo &#8220;passino&#8221; dalla Pin-Strip di
+connessione.&nbsp;&nbsp; In questo modo, se necessario, &egrave
+possibile
+raggiungere i vari punti della catena di filtri direttamente dalla
+scheda principale.&nbsp;&nbsp; Inoltre, &egrave possibile collegare
+in catena
+pi&ugrave moduli, per poter realizzare Phasers con 2, 4, o (teoricamente)
+anche 10 moduli (12, 24, 60 stadi!).&nbsp;&nbsp; Devo osservare
+per&ograve,
+che (almeno sulla Breadboard), gi&agrave con 2 moduli (12 stadi) sono
+comparsi un certo rumore di fondo e qualche segno di instabilit&agrave, senza
+peraltro ottenere performance sensibilmente migliori nel colore dei
+suoni in
+uscita.&nbsp;&nbsp; Non ho indagato troppo perch&eacute al momento ho
+deciso
+di fermarmi comunque a 6 stadi.&nbsp;&nbsp; Questa modularit&agrave,
+per&ograve, con i dovuti accorgimenti, rende possibili eventuali sviluppi del
+progetto&#8230;&nbsp; </font><br>
+<br>
+<font color="#800000"><strong><font size="5">5.
+Schema elettrico PH6S</font></strong></font><br>
+<font color="#0000ff" size="4">Tutte le
+grafiche in alta risoluzione
+compresa quella di questo schema, sono scaricabili nell&#8217;area Download,
+in fondo all&#8217;articolo.</font><br>
+</div>
+<br>
+<img style="width: 799px; height: 550px;" alt="" src="gfx/06_SCH_PH6S_10_799.jpg"><br>
+<br>
+<div style="text-align: justify;"><font color="#0000ff" size="4">Gi&agrave precedentemente chiariti
+i requisiti di alimentazione, passiamo ad
+analizzare il progetto. In alto a sinistra, il circuito di ingresso.
+IC5/a realizza un filtro che restringe blandamente la banda di risposta
+eliminando tutto quello che non si sente.&nbsp;&nbsp; Segue
+IC5/b,
+che&nbsp; &egrave un preamplificatore a guadagno unitario, inoltre il suo
+ingresso non invertente viene utilizzato per innescare il Feedback
+positivo proveniente dalla uscita.&nbsp;&nbsp; In alto a destra
+il
+circuito di uscita.&nbsp;&nbsp; IC6/a, connesso alla uscita
+della rete
+di sfasamento APN, &egrave un amplificatore che, controllato dal selettore
+&#8220;Polarity&#8221; funziona come amplificatore invertente o non invertente,
+segue IC6/b che &egrave l&#8217;amplificatore di uscita.&nbsp;&nbsp; </font><br>
+<font color="#0000ff" size="4">Al centro
+dello schema si trova la APN.&nbsp;&nbsp; Questa &egrave ospitata
+sull&#8217;apposito modulo Pcb.&nbsp;&nbsp; La relativa Pin Strip di
+collegamento mette a disposizione gli ingressi/uscite dei singoli
+filtri, che in questo caso saranno semplicemente connessi tra loro
+sulla scheda principale.&nbsp;&nbsp; Per il resto, a parte i
+terminali di
+alimentazione e di massa, il modulo &egrave connesso al circuito solo da tre
+terminali: ingresso, controllo e uscita.&nbsp;&nbsp; In caso si
+desideri provare ad utilizzare pi&ugrave moduli APN, andranno collegati in
+cascata,
+l&#8217;uscita del primo nell&#8217;ingresso del secondo e cos&igrave
+via.&nbsp;&nbsp; I
+terminali di controllo, invece, andranno collegati insieme.</font><br>
+<font color="#0000ff" size="4">Nella zona
+inferiore dello schema c&#8217;&egrave il circuito di
+controllo.&nbsp;&nbsp; Non c&#8217;&egrave dubbio che, dovendo controllare
+il Phaser esclusivamente con una singola sorgente (es. un LFO
+triangolare), il
+circuito di controllo sarebbe potuto risultare un p&ograve pi&ugrave
+&#8220;asciutto&#8221;.&nbsp;&nbsp; Questo, invece, lo ho&nbsp;
+progettato per
+consentire la massima flessibilit&agrave di controllo del filtro per ogni
+dinamica o livello di bias che si presenti all&#8217;ingresso di
+modulazione.&nbsp;&nbsp; Basta dire che si pu&ograve pilotare anche
+con
+livelli di tensione negativa e permette di &#8220;rovesciare&#8221; la dinamica di
+controllo.&nbsp;&nbsp; IC4/a &egrave l&#8217;amplificatore invertente/non
+invertente di ingresso.&nbsp;&nbsp; Con il potenziometro &#8220;Cntl&#8221;
+a met&agrave il guadagno di controllo &egrave zero.&nbsp;&nbsp; Ruotando il
+potenziometro in senso
+orario, la tensione di controllo interverr&agrave sul filtro in modo diretto,
+in senso antiorario invece, in modo inverso (al salire della tensione
+applicata all&#8217;ingresso quella inviata al modulo APN scende, e
+viceversa).&nbsp;&nbsp; Gli operazionali IC4/b, IC4/c, IC4/d
+determinano la tensione di controllo fornita alla APN, che deve essere
+compresa tra 1.8 e 3.8 volt circa.&nbsp;&nbsp; IC7/a e IC7/b
+realizzano un driver a
+finestra per il led bicolore.&nbsp;&nbsp; Quale &egrave la necessit&agrave
+di
+quest&#8217;ultimo?&nbsp;&nbsp; Quando si ha a che fare con un filtro
+tradizionale &egrave difficile &#8220;perdere la tramontana&#8221;.&nbsp;&nbsp;
+Esempio:
+dal filtro passa basso non esce nulla? La tensione di controllo &egrave
+insufficiente.&nbsp;&nbsp; Il VCA &egrave sempre
+&#8220;aperto&#8221;?&nbsp;&nbsp; La
+tensione di controllo rimane sempre alta!&nbsp;&nbsp; Ma con il
+Phaser
+non sempre &egrave facile rendersi conto del punto in cui ci si trova&#8230; passa
+sempre roba&#8230;.&nbsp;&nbsp; Sar&agrave troppo
+&#8220;aperto&#8221;?&nbsp;&nbsp; O &egrave&nbsp;
+troppo &#8220;chiuso&#8221;??&nbsp;&nbsp; Insomma, il led di segnalazione &egrave
+una
+specie di &#8220;voltmetro&#8221;.&nbsp;&nbsp; Verde intenso? Siamo al
+limite
+inferiore dalla gamma di controllo.&nbsp;&nbsp; Rosso
+brillante?&nbsp;&nbsp; Siamo al limite
+superiore.&nbsp;&nbsp; Luce
+fioca, colore indefinibile?&nbsp;&nbsp; Siamo nel bel mezzo
+della gamma
+di controllo.</font><br>
+<br>
+<font color="#800000"><strong><font size="5">6.
+Sensibilit&agrave di ingresso</font></strong></font><br>
+<br>
+<font color="#0000ff" size="4">Il Phaser
+funziona con un fattore di amplificazione grossomodo unitario
+tra l&#8217;ingresso e l&#8217;uscita.&nbsp;&nbsp; Ma questo non vuol dire
+che sia
+indifferente fargli processare segnali di un microvolt piuttosto che di
+10 volt.&nbsp;&nbsp; Ci sono almeno 3 validi
+motivi.&nbsp;&nbsp; Il
+primo: oltre i 4 Vpp il poveretto distorce, ma per quello, si sa, &egrave
+sufficiente ridurre il livello di ingresso.&nbsp;&nbsp; Secondo
+motivo:
+La APN, insieme agli altri Op Amp impiegati, produce un certo rumore di
+fondo.&nbsp;&nbsp; Se si processa un segnale di livello troppo
+basso,
+sicuramente in uscita lo troveremo in (buona?) compagnia del rumore di
+fondo.&nbsp; Terzo motivo: ovunque ci sia un controllo di Feedback
+realizzato attraverso una reazione positiva, l&#8217;effetto ottenuto &egrave
+proporzionale all&#8217;ampiezza dello stimolo, cio&egrave al segnale in
+ingresso.&nbsp;&nbsp; Intendiamoci, non &egrave un fattore critico,
+ma va
+tenuto conto che la rete di Feedback &egrave dimensionata per rispondere in
+modo equilibrato a segnali tra qualche centinaio di millivolt e circa 2
+Volt pp.&nbsp;&nbsp; Anche col potenziometro al massimo, sotto
+questo
+intervallo il &#8220;Feedback&#8221; pu&ograve non essere in grado di &#8220;colorare&#8221;
+efficacemente l&#8217;uscita, sopra invece, sar&agrave cos&igrave efficiente che tender&agrave
+ad innescarsi l&#8217;auto-oscillazione (per la verit&agrave, quest&#8217;ultimo
+risultato pu&ograve entrare a far parte a pieno titolo del &#8220;parco effetti&#8221;
+del Phaser).</font><br>
+<font color="#0000ff" size="4">Morale della
+favola: volendo divertirsi con segnali di basso livello
+(chitarra, microfono ecc.) ci sono 2 alternative: preamplificarli prima
+oppure apportare una modifica al filtro di ingresso trasformandolo in
+un amplificatore, diciamo per 100.&nbsp;&nbsp; Per fare questo
+(vedi
+schema), i valori dei componenti attorno a IC5/a andranno modificati
+con quelli tra parentesi.&nbsp;&nbsp; Dove compare l&#8217;asterisco
+significa
+che il componente non andr&agrave montato.</font><br>
+<br>
+<font color="#800000"><strong><font size="5">7.
+Schema elettrico LFO</font></strong></font><br>
+</div>
+<br>
+<img style="width: 799px; height: 200px;" alt="" src="gfx/07_SCH_LFO_12_799.jpg"><br>
+<br>
+<p style="text-align: justify;"><font color="#0000ff" size="4">Ricordo
+che questo circuito &egrave indispensabile solo quando si debba utilizzare il
+Phaser al di fuori di un sintetizzatore, non disponendo, cio&egrave, di alcun
+LFO triangolare.&nbsp;&nbsp; E&#8217; il classico oscillatore
+square/triangle
+che appare in innumerevoli applications di integrati
+operazionali.&nbsp; Tra l&#8217;altro questo &egrave derivato da quello
+proposto nel Phaser
+&#8220;ETI&#8221;.&nbsp;&nbsp; Lo ho adattato per alimentazione duale, ho
+ritoccato i valori per ottenere una Fdo triangolare di circa 5Vpp e per
+estendere
+leggermente il range di frequenza.&nbsp; Inoltre ho aggiunto il led
+sulla uscita Ut, che produce una Fdo triangolare a valor medio
+nullo.&nbsp;&nbsp; IC1/a viene usato come comparatore, IC1/b,
+come
+generatore di corrente costante.&nbsp;&nbsp; Quando l&#8217;uscita Ur
+va alta, IC1/b decrementa la tensione su Ut in modo lineare, una parte
+di questa tensione raggiunge il piedino 3 di IC1/a,&nbsp; quando
+scende sotto la
+soglia inferiore, e IC1/a torna &#8220;basso&#8221;,&nbsp; di conseguenza IC1/b
+tende a far risalire linearmente Ut.&nbsp;&nbsp; Quando si
+arriva al
+livello di soglia superiore IC1/a commuter&agrave in &#8220;alto&#8221; e il ciclo si
+ripete.&nbsp;&nbsp; Da notare i due condensatori elettrolitici
+in
+anti-serie.&nbsp;&nbsp; E&#8217; un accorgimento utilizzato per
+&#8220;creare&#8221;
+capacit&agrave di alto valore in alternata, componenti poco
+diffusi.&nbsp;&nbsp; Ciascun condensatore elettrolitico, se
+contropolarizzato, si comporta (quasi) da corto circuito, perci&ograve quando
+&egrave in anti-serie ad un altro sar&agrave quest&#8217;ultimo (quello polarizzato
+correttamente) a caricarsi/scaricarsi.&nbsp;&nbsp; Il
+potenziometro
+&#8220;Rate&#8221; permette di ottenere un segnale di uscita di frequenza compresa
+tra 0.06 Hz e 6 Hz.<br>
+<br>
+<br>
+</font><font color="#800000"><strong><font size="5">8. I Pcb</font></strong></font>
+</p>
+<p style="text-align: center;"><img style="width: 799px; height: 409px;" alt="" src="gfx/08_IPL_All_03_799.jpg"></p>
+<p style="text-align: justify;"><font color="#0000ff" size="4">Ricordo
+che l&#8217;archivio con tutte le grafiche in alta risoluzione, compreso
+questa e quelle dei Master, &egrave disponibile in fondo all&#8217;articolo,
+nell&#8217;area Download.&nbsp;&nbsp; Tutti i Pcb sono monofaccia,
+quello
+della APN &egrave realizzato con componenti SMD (eccetto i ponticelli!),
+mentre gli altri sono a montaggio tradizionale.&nbsp;&nbsp; Il
+modulo
+APN si inserisce nella Main Board attraverso una Pin-Strip maschio a
+90&deg, 18 contatti.&nbsp;&nbsp; La maggior parte dei collegamenti
+tra la
+Mainboard ed i potenziometri si possono fare con spezzoni relativamente
+corti di filo rigido.&nbsp;&nbsp; In questo modo non c&#8217;&egrave la
+necessit&agrave di fissare la scheda al pannello perch&eacute &egrave sostenuta dai suoi
+potenziometri.&nbsp;&nbsp; I resistori relativi agli ingressi
+Cv1 (47K) e Cv2 (82K), collegati all&#8217;ingresso &#8220;Control Voltage&#8221; della
+Mainboard
+sono montati direttamente sui jack degli ingressi
+corrispondenti.&nbsp;&nbsp; Anche il piccolo Pcb LFO, essendo
+solidale
+con il suo potenziometro, non necessita di essere
+fissato.&nbsp;&nbsp;
+Va alimentato attraverso i relativi terminali, e la sua uscita pu&ograve
+essere collegata all&#8217;ingresso Cv2, che &egrave quello a minor sensibilit&agrave.<br>
+<br>
+</font><font color="#800000"><strong><font size="5">9. Liste Componenti</font></strong></font><br>
+<font color="#0000ff" size="4"><br>
+Modulo APN<br>
+</font></p>
+<table style="border-collapse: collapse;" class="MsoNormalTable" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr style="">
+<td style="border: 1pt solid windowtext; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">1</p>
+</td>
+<td style="border-style: solid solid solid none; border-color: windowtext windowtext windowtext -moz-use-text-color; border-width: 1pt 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal">Circuito
+Stampato &#8220;All Pass Network 6&#8221;</p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">2</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal">Resistore
+0 Ohm SMD Case 0805</p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">12</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal">Resistore
+27K 1% SMD Case 0805</p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">6</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal">Resistore
+82K 1% SMD Case 0805</p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">6</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal">Resistore
+150K 1% SMD Case 0805</p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">12</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal">Resistore
+300K 1% SMD Case 0805</p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">6</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal">Cond.
+ceramico 22n 5% SMD Case 0603</p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">4</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal">Cond.
+ceramico 100n SMD Case 0603</p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">2</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal">TL084 SMD
+Case SOIC 14</p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">1</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal">4049UB
+SMD Case SOIC 16</p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">1</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal">Fila Pin
+Strip passo 2,54 maschio 90&deg 18 contatti</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p><font color="#0000ff" size="4">&nbsp;&nbsp;&nbsp;
+<br>
+</font></p>
+<p style="text-align: left;"><font color="#0000ff" size="4">Main Board + Varie pannello<br>
+</font></p>
+<table style="border-collapse: collapse;" class="MsoNormalTable" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr style="">
+<td style="border: 1pt solid windowtext; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">1</p>
+</td>
+<td style="border-style: solid solid solid none; border-color: windowtext windowtext windowtext -moz-use-text-color; border-width: 1pt 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal">Circuito
+Stampato &#8220;PHS6&#8221;</p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">3</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal"><span style="" lang="EN-GB">Resistore 1K2 1/4W 5% </span></p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">1</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal"><span style="" lang="EN-GB">Resistore 3K3 1/4W 5%</span></p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">1</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal"><span style="" lang="EN-GB">Resistore 6K8 1/4W 5%</span></p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">5</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal"><span style="" lang="EN-GB">Resistore 10K 1/4W 1%</span></p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">4</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal"><span style="" lang="EN-GB">Resistore 18K 1/4W 5%</span></p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">4</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal"><span style="" lang="EN-GB">Resistore 22K 1/4W 5%</span></p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">2</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal"><span style="" lang="EN-GB">Resistore 47K 1/4W 5%</span></p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">1</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal"><span style="" lang="EN-GB">Resistore 82K 1/4W 5%</span></p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">6</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal"><span style="" lang="EN-GB">Resistore 100K 1/4W 1%</span></p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">2</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal"><span style="" lang="EN-GB">Resistore 150K 1/4W 5%</span></p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">3</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal"><span style="" lang="EN-GB">Resistore 220K 1/4W 5%</span></p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">1</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal"><span style="" lang="EN-GB">Trimmer 47K orizzontale passo
+10 </span></p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">1</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal"><span style="" lang="EN-GB">Potenziometro 4K7 A</span></p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">1</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal"><span style="" lang="EN-GB">Potenziometro 22K A</span></p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">1</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal"><span style="" lang="EN-GB">Potenziometro doppio 22K A</span></p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">1</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal"><span style="" lang="EN-GB">Potenziometro 100K A</span></p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">1</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal"><span style="" lang="EN-GB">Potenziometro 100K B</span></p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">1</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal">Cond.
+Ceramico 27p</p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">1</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal">Cond.
+Ceramico 100p</p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">1</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal">Cond.
+Ceramico 270p</p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">1</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal">Cond.
+Ceramico 470p</p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">1</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal">Cond.
+Ceramico 4n7</p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">1</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal">Cond.
+Ceramico 47n</p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">5</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal">Cond.
+Ceramico 100n</p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">3</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal">Cond.
+Poliestere 1uF 16v</p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">2</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal">Diodo
+1N4148</p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">1</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal">Led 5mm
+arancio/verde (Farnell cod.1581198)</p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">2</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal">TL082 DIL
+8</p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">1</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal">TL084 DIL
+14</p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">1</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal">NE5532 DIL</p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">1</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal">Commutatore
+2 posizioni 2 vie</p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">1</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal">Fila Pin
+Strip passo 2,54 femmina 18 contatti</p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">5</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal">Mini Jack
+2.5 mm da pannello</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p><font color="#0000ff" size="4"><br>
+</font></p>
+<div style="text-align: left;"><font color="#0000ff" size="4">Modulo LFO (opzionale)</font></div>
+<table style="border-collapse: collapse;" class="MsoNormalTable" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr style="">
+<td style="border: 1pt solid windowtext; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">1</p>
+</td>
+<td style="border-style: solid solid solid none; border-color: windowtext windowtext windowtext -moz-use-text-color; border-width: 1pt 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal">Circuito
+Stampato &#8220;LFO TRI&#8221;</p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">2</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal"><span style="" lang="EN-GB">Resistore 4K7 1/4W 5%</span></p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">1</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal"><span style="" lang="EN-GB">Resistore 6K8 1/4W 5%</span></p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">1</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal"><span style="" lang="EN-GB">Resistore 22K 1/4W 5% </span></p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">1</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal"><span style="" lang="EN-GB">Resistore 27K 1/4W 5%</span></p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">1</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal"><span style="" lang="EN-GB">Potenziometro 2M2 A</span></p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">2</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal">Cond.
+ceramico 100n</p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">2</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal">Cond.
+elettrolitico 10uF 16v</p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">1</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal">TL082 DIL
+14</p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">1</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal">Led 3mm.</p>
+</td>
+</tr>
+<tr style="">
+<td style="border-style: none solid solid; border-color: -moz-use-text-color windowtext windowtext; border-width: medium 1pt 1pt; padding: 0cm 5.4pt; width: 77.4pt;" valign="top" width="103">
+<p style="" class="MsoNormal">1</p>
+</td>
+<td style="border-style: none solid solid none; border-color: -moz-use-text-color windowtext windowtext -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0cm 5.4pt; width: 411.5pt;" valign="top" width="549">
+<p style="" class="MsoNormal">Fila Pin
+Strip passo 2,54 maschio, 90&deg, 4 contatti</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p style="text-align: justify;"><font color="#0000ff" size="4">Chiaramente, la lista
+relativa al modulo LFO, va presa in considerazione solo se si intende
+realizzarlo.<br>
+</font></p>
+<p style="text-align: justify;">&nbsp;<font color="#0000ff" size="4"><br>
+</font><font color="#800000"><strong><font size="5">10. Pannello Comandi</font></strong></font><br>
+</p>
+<div style="text-align: center;"><font color="#0000ff" size="4"><img style="width: 799px; height: 638px;" alt="" src="gfx/09_PAN_Phaser_04_799.jpg"></font><br>
+</div>
+<p style="text-align: justify;"></p>
+<p style="text-align: justify;"><font color="#0000ff" size="4">Chi fosse interessato ai
+particolari costruttivi del pannello pu&ograve dare una occhiata al progetto &#8220;<a href="../pms/pms.html"><span style="color: rgb(255, 0, 0);">Picmicro Music Sequencer</span></a>&#8221;,
+dove sono spiegati
+dettagliatamente.&nbsp;&nbsp;&nbsp;&nbsp; La
+grafica in alta risoluzione necessaria alla realizzazione del pannello
+si pu&ograve scaricare, insieme a tutte le altre nell&#8217;area
+&#8220;Download&#8221;.&nbsp;&nbsp; Devo sottolineare che, chi desidera
+realizzare
+il progetto completo del modulo LFO dovr&agrave&nbsp; fare i conti con un
+potenziometro in pi&ugrave: quello di &#8220;Rate&#8221;, che determina la frequenza di
+modulazione.&nbsp;&nbsp; Come infatti ho gi&agrave accennato, ho
+realizzato il Phaser per integrarlo nel mio sintetizzatore, dove ho gi&agrave
+altri
+LFO.&nbsp;&nbsp; Questo lo ho realizzato e testato ma non mi &egrave
+indispensabile utilizzarlo.&nbsp;&nbsp; Ehm&#8230; anzi&#8230; neanche
+possibile&#8230;
+perch&eacute lo spazio a disposizione sul mio Synth si &egrave ridotto allo zero
+assoluto. <br>
+<br>
+</font><font color="#800000"><strong><font size="5">11. Realizzazione Pratica</font></strong></font><br>
+<font color="#0000ff" size="4"><br>
+<br>
+Qualche foto del lavoro realizzato pu&ograve servire, pi&ugrave delle parole, a
+rendere maggiormente comprensibile il tutto. <br>
+</font></p>
+<p style="text-align: center;"><img style="width: 799px; height: 868px;" alt="" src="gfx/10_IMG_REA01_799.jpg"></p>
+<font color="#0000ff" size="4">Le foto
+in basso mostrano il modulo LFO e quello APN.&nbsp;&nbsp; Come
+gi&agrave
+specificato, il modulo LFO non rientra nelle foto di insieme in quanto
+&egrave un &#8220;retrofit&#8221; esterno: chi volesse realizzarlo dovr&agrave approntare il
+pannello con un foro in pi&ugrave, destinato al potenziometro &#8220;rate&#8221;
+dell&#8217;LFO. <br>
+<br>
+</font>
+<div style="text-align: justify;"><font color="#800000"><strong><font size="5">12.
+Calibrazione</font></strong></font><br>
+<br>
+<font color="#0000ff" size="4">Perch&eacute il
+filtro possa operare correttamente, &egrave necessario che il
+&#8220;sommatore&#8221; risulti esattamente &#8220;bilanciato&#8221;.&nbsp;&nbsp; Per
+fare
+questo non sono necessari strumenti.&nbsp;&nbsp; Pu&ograve essere
+utile, ma
+non indispensabile, un <a href="http://www.grix.it/viewer.php?page=4813"><span style="color: rgb(255, 0, 0);">generatore di rumore bianco</span></a>
+da connettere all&#8217;ingresso audio.&nbsp;&nbsp; Non disponendone,
+si pu&ograve
+procedere egregiamente collegando all&#8217;ingresso audio un bel pezzo di
+death metal, trance, noisy, insomma, un brano musicale di quelli che
+saturano il pi&ugrave possibile tutti gli indici dell&#8217;analizzatore di spettro
+del vostro lettore mp3.&nbsp;&nbsp; Posizione di partenza del
+trimmer
+sulla scheda principale: a met&agrave.&nbsp;&nbsp; Posizione delle
+manopole:
+Efx: al massimo, Cutoff: a met&agrave. Feedback: al minimo, Control: a met&agrave,
+Polarity:+.&nbsp;&nbsp; Con &#8220;Cutoff&#8221; in questa posizione il led
+dovrebbe accendersi a malapena, in quanto il filtro lavora a circa met&agrave
+della
+banda audio.&nbsp;&nbsp; Collegata l&#8217;uscita, regolate il volume
+di
+ingresso (inp.lev.) per ascoltare ad un livello
+sufficiente.&nbsp;&nbsp; Ruotando lentamente avanti ed indietro
+il trimmer troverete un punto,
+un punto solo, in cui si avverte la massima diminuzione dell&#8217;ampiezza
+di uscita.&nbsp; Fatto.&nbsp;&nbsp; In realt&agrave, attraverso
+questa
+calibrazione, si ottiene una eliminazione totale delle armoniche che
+corrispondono ai tre &#8220;minimi&#8221; della curva di
+risposta.&nbsp;&nbsp;
+Rimane da tarare la posizione della manopola
+Control.&nbsp;&nbsp; Si
+posiziona il controllo Cutoff a &#8220;0&#8221; e si introduce il segnale di un LFO
+in uno degli ingressi Cv..&nbsp;&nbsp; Meglio portare l&#8217;LFO
+alla
+frequenza massima (si parla di qualche Hertz&#8230;)&nbsp;&nbsp;
+Bisogna
+ruotare lentamente l&#8217;alberino del potenziometro Control fino a che (nei
+dintorni della zona centrale) la modulazione sparisca
+completamente.&nbsp;&nbsp; La manopola dovr&agrave indicare &#8220;0&#8221; con
+l&#8217;alberino in quella posizione.</font><br>
+<font color="#0000ff" size="4">Tutto
+qui.&nbsp;&nbsp; Se aveste a disposizione una sinusoide di
+buona
+qualit&agrave a qualche centinaio di Hz non &egrave difficile verificare, come ho
+fatto io, la validit&agrave della taratura.&nbsp;&nbsp; In questo
+caso,
+ruotando lentamente il potenziometro &#8220;Cutoff&#8221; ci saranno tre punti in
+cui la sinusoide in uscita scompare completamente:&nbsp;&nbsp;
+abbiamo
+variato il cutoff del filtro fino a far corrispondere ciascuno dei tre
+&#8220;minimi&#8221; della curva di risposta con la frequenza della sinusoide in
+ingresso.</font><br>
+<br>
+<font color="#800000"><strong><font size="5">13.
+Bibliografia</font></strong></font><br>
+<br>
+<font color="#0000ff" size="4">Phaser
+&#8220;Colorsound Phasex&#8221;</font><br>
+<font color="#0000ff" size="4"><a href="http://analogguru.an.ohost.de/193/schematics/Colorsound_Phazex.gif"><span style="color: rgb(255, 0, 0);">http://analogguru.an.ohost.de/193/schematics/Colorsound_Phazex.gif</span></a></font><br>
+<br>
+<font color="#0000ff" size="4">Phaser
+&#8220;Smoothphaser&#8221;</font><br>
+<font color="#0000ff" size="4"><a href="http://img.photobucket.com/albums/v474/mhammer/Smthphsr-1.gif"><span style="color: rgb(255, 0, 0);">http://img.photobucket.com/albums/v474/mhammer/Smthphsr-1.gif</span></a></font><br>
+<br>
+<font color="#0000ff" size="4">&#8220;Electronic
+Today International&#8221; Audio Phaser</font><br>
+<font color="#0000ff" size="4"><a href="http://www.synthdiy.com/files/2004/eti447.pdf"><span style="color: rgb(255, 0, 0);">http://www.synthdiy.com/files/2004/eti447.pdf</span></a></font><br>
+<br>
+<font color="#0000ff" size="4">Lunga lista di
+schemi</font><br>
+<font color="#0000ff" size="4"><a href="http://experimentalistsanonymous.com/diy/Schematics/Phasers/"><span style="color: rgb(255, 0, 0);">http://experimentalistsanonymous.com/diy/Schematics/Phasers/</span></a></font><br>
+<br>
+<font color="#0000ff" size="4">Datasheet
+SSM2040</font><br>
+<font color="#0000ff" size="4"><a href="http://pdf1.alldatasheet.com/datasheet-pdf/view/94000/ETC/SSM2040.html"><span style="color: rgb(255, 0, 0);">http://pdf1.alldatasheet.com/datasheet-pdf/view/94000/ETC/SSM2040.html</span></a></font><br>
+<br>
+<font color="#0000ff" size="4">Applicazione
+di calcolo curva di risposta</font><br>
+<font color="#0000ff" size="4"><a href="http://www.aleph.co.jp/%7Etakeda/radio/psDesigner.swf"><span style="color: rgb(255, 0, 0);">http://www.aleph.co.jp/~takeda/radio/psDesigner.swf</span></a></font><br>
+<br>
+<font color="#0000ff" size="4">Migliorare
+prestazioni di mosfet utilizzato come resistenza variabile</font><br>
+<font color="#0000ff" size="4"><a href="http://www5b.biglobe.ne.jp/%7Ehoushu/synth/PhaseFet0205.GIF"><span style="color: rgb(255, 0, 0);">http://www5b.biglobe.ne.jp/~houshu/synth/PhaseFet0205.GIF</span></a></font><br>
+<br>
+<font color="#0000ff" size="4">Realizzazione
+di resistenze variabili mediante LDR+Led</font><br>
+<font color="#0000ff" size="4"><a href="http://www.aleph.co.jp/%7Etakeda/radio/phaser/indexE.html"><span style="color: rgb(255, 0, 0);">http://www.aleph.co.jp/~takeda/radio/phaser/indexE.html</span></a></font><br>
+<br>
+<br>
+<font color="#800000"><strong><font size="5">14.
+Area Download</font></strong></font><br>
+<font color="#0000ff" size="4">In <a href="pdf.rar"><span style="color: rgb(255, 0, 0);">questo</span></a>
+archivio &egrave possibile trovare le grafiche in alta risoluzione di tutto
+ci&ograve che serve alla realizzazione, e cio&egrave:</font><br>
+<br>
+<font style="color: black;" color="#0000ff" size="4">Schemi Elettrici</font><br style="color: black;">
+<font style="color: black;" color="#0000ff" size="4">Master Pcb</font><br style="color: black;">
+<font style="color: black;" color="#0000ff" size="4">Layout Componenti</font><br style="color: black;">
+<font style="color: black;" color="#0000ff" size="4">Pannello Comandi</font><br>
+<br>
+<br>
+<font color="#800000"><strong><font size="5">15.
+Come "suona" questo filtro? Audio Samples</font></strong></font><br>
+<br>
+<font color="#0000ff" size="4">Cosa
+aspettarsi da questo filtro?&nbsp;&nbsp; Come &#8220;colora&#8221; i
+suoni?&nbsp;&nbsp; L&#8217;archivio <a href="demo/AudioSamples.rar"><span style="color: rgb(255, 0, 0);">qui</span></a>
+disponibile raccoglie 3 brevi audio stereo che presentano le
+caratteristiche del Phaser PH6S.&nbsp;&nbsp; In questa versione degli
+audio "demo" &egrave&nbsp; possibile
+confrontare il materiale &#8220;filtrato&#8221; (sinistra) da quello &#8220;non filtrato&#8221;
+(destra).&nbsp;&nbsp; Nelle prime 2 clip si trovano due
+estratti di
+materiale musicale &#8211; da notare il &#8220;parlato&#8221; al termine della seconda
+clip.&nbsp;&nbsp; I comandi sono cos&igrave posizionati: Efx=100%,
+Feedback:
+80%, Polarity:+; I comandi &#8220;Cutoff&#8221; e &#8220;Control&#8221; sono disposti perch&eacute
+l&#8217;LFO &#8220;sweeppi&#8221; su quasi tutta la banda audio.&nbsp;&nbsp; La
+terza clip &egrave creata attraverso il mio
+sintetizzatore.&nbsp;&nbsp; Il Sequencer &egrave
+connesso al VCO e di seguito c&egrave il Phaser, che in questo caso, non &egrave
+controllato solo dall&#8217;LFO, ma anche attraverso un Sample &amp;
+Hold.&nbsp;&nbsp; Pure qui &egrave possibile confrontare in ogni
+momento il
+materiale filtrato (a sinistra) con quello non filtrato (a
+destra).&nbsp;&nbsp; La mia opinione &egrave che, utilizzando il
+filtro su
+materiale musicale &#8220;composito&#8221;, polistrumentistico, si avverte quello
+che succede nella realt&agrave, e cio&egrave che &#8211; piaccia o non piaccia il
+risultato - &#8220;si toglie&#8221; qualcosa alla musica.&nbsp;&nbsp;
+Processando
+invece suoni singoli (es. VCO, lead guitar distorta, ma anche voce
+umana), il risultato filtrato mi d&agrave l&#8217;impressione di disporre di tutta
+la &#8220;dignit&agrave&#8221; di un suono &#8220;nuovo&#8221; e &#8220;originale&#8221;. Qui sotto, per un
+ascolto "on-line" gli audio&nbsp;demo in versione "solo filtrata":<br><br><a style="color: red;" href="demo/01_ProdigySmBu_efx.mp3">01_ProdigySmBu_efx.mp3</a><br><a style="color: red;" href="demo/02_PachCanon_efx.mp3">02_PachCanon_efx.mp3</a><br><a style="color: red;" href="demo/03_Sample&amp;Hold_efx.mp3">03_Sample&amp;Hold_efx.mp3</a></font><br>
+<br>
+<font color="#0000ff" size="4">Inoltre&#8230;</font><br>
+<font color="#0000ff" size="4">&#8230; con PHS6
+"Audio Phaser" si conclude la serie di 3 moduli iniziata con &#8220;<a href="../pms/pms.html"><span style="color: rgb(255, 0, 0);">Picmicro Music Sequencer</span></a>&#8221;
+e proseguita con "<a href="../vco/vco.html"><span style="color: rgb(255, 0, 0);">TC9400 Matched Pair VCO</span></a>".&nbsp;&nbsp;
+Ecco un "giro di prova" su Youtube:</font></div>
+<font color="#0000ff" size="4"><font color="#0000ff" size="4"><br>
+</font></font>
+<center><iframe src="https://www.youtube.com/embed/bbfdZrPnNF0" height="345" width="420"> </iframe></center>
+<font color="#ff0000" size="4"><br>
+
+<table width="100%"><tbody><tr>
+<td><left><a href="../index.html"><span style="color: rgb(255, 0, 0);">Synth Page</span></a></left></td>
+<td style="text-align: right;"><a href="mailto:black-cloud@libero.it"><span style="color: rgb(255, 0, 0);">Stefano</span></a></td>
+</tr></tbody></table>
+
+</font><font color="#0000ff" size="4"><font color="#0000ff" size="4">
+</font></font></td>
+</tr>
+</tbody>
+</table>
+</div>
+</body></html>
