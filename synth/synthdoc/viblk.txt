@@ -1,0 +1,17 @@
+
+                        SINTETIZZATORE ANALOGICO MODULARE - TASTIERA
+
+                                 VIBRATO - Schema a blocchi
+
+Il file viblk.jpg mostra lo schema a blocchi della suddetta unita'.     L'effetto vibrato
+si estrinseca con una oscillazione della tensione di controllo.     La ampiezza di questa
+oscillazione deve risultare percentuale al livello tensione che dovra' modulare.   Questo
+si ottiene modulando in ampiezza la tensione di  alimentazione del  decodificatore.
+Questa  unita' vibrato  utilizza un VCO  come oscillatore  di vibrato  seguito da un  VCA
+accoppiato in continua.   La configurazione circuitale permette quindi il controllo della
+frequenza e della profondita' di modulazione;    queste possono variare anche in funzione
+degli inviluppi  generati dai  rispettivi generatori di transiente  oppure dal generatore
+ADSR esterno.  Le funzioni dei comandi operativi sulla unita' vibrato sono descritte  nel
+file keybrpl.txt relativo alla descrizione del pannello comandi della tastiera. 
+------------------------------------------------------------------------------------------
+-viblk.txt-

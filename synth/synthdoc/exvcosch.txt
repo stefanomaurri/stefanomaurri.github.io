@@ -1,0 +1,12 @@
+
+           SINTETIZZATORE ANALOGICO MODULARE - V.C.O. Esponenziale con SSM2038
+
+Il file exvcosch.jpg mostra lo schema elettrico dell'oscillatore relativo al modulo VCO6.
+Sono disponibili le fdo  triangolare, rampa e pulse (con pulse width voltage controlled).
+Per la sua curva di risposta questo oscillatore  si presta ad essere controllato in scala
+temperata da tastiere con uscita 1volt/ottava o direttamente da convertitori dac.
+Anche in  questo modulo , l'utilizzo dei connettori  di ingresso  sul pannello  esclude
+il collegamento alle relative linee di ingresso sulle matrici di programmazione. 
+
+------------------------------------------------------------------------------------------
+-exvcosch.txt-

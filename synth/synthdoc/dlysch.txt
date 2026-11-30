@@ -1,0 +1,26 @@
+
+                         - SINTETIZZATORE ANALOGICO MODULARE - 
+                               DELAY LINE con TDA 1022
+
+NOTE
+Il file dlysch.jpg   mostra lo schema elettrico  del circuito che  equipaggia il modulo
+DELAY LINE.     Questa unita' e' costituita da due linee di ritardo "bucket brigate" in
+cascata collegate ad un clock controllabile in tensione.   Mediante il comando Feedback
+e' possibile reiniettare in ingresso parte del segnale uscente.      Per ottimizzare il
+rapporto segnale/rumore dell'unita' e' possibile selezionare la posizione piu'opportuna
+del comando  DR Pre sel.  mediante il quale si dosa, in due range operativi, l'ampiezza
+dei segnali che transitano attraverso IC1 ed IC2 pur mantenendo il guadagno complessivo
+dell'unita'(con comando Feedback a "0") pari a 1.
+Con  clock di frequenza operativa  molto bassa  si possono ottenere ritardi elevati  ma
+sotto un certo limite si entra nel range operativo audio, il clock diventa udibile e si
+produce una notevole distorsione nella "ricostruzione" del segnale uscente.
+L'ingresso e la uscita del modulo raggiungono la matrice dei segnali  mentre l'ingresso
+di  controllo relativo  all' oscillatore di clock e' a disposizione  sulla  matrice dei
+controlli.
+Attraverso il trimmer Adj si regola il punto di lavoro di IC1-IC2.  In fase di calibra_
+zione si collega  una sinusoide  di ampiezza variabile in ingresso  e si regola Adj per
+ottenere il clipping contemporaneo (semionda positiva e negativa) del segnale uscente.
+Con l'utilizzo di questa unita'  e' possibile ottenere effetti di phasing , di feedback
+e distorsivi.
+------------------------------------------------------------------------------------------
+-dlysch.txt-

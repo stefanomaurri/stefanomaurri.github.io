@@ -1,0 +1,20 @@
+
+             SINTETIZZATORE ANALOGICO MODULARE - INTERFACCIA MIDI TASTIERA
+
+Il file miditovc.jpg mostra lo schema elettrico della interfaccia midi di tastiera.
+Questa interfaccia, e' attiva esclusivamente  per i messaggi midi  in ingresso alla
+tastiera.  L'interfaccia,  puo' essere attiva per tutti  o per uno qualsiasi dei 16
+canali midi selezionando opportunamente il relativo banco di interruttori. L'uscita
+consiste in un codice di nota ( 4 bit )  e da un codice di ottava  ( 2bit ) per una
+copertura totale di 4 ottave.    L'interfaccia, inoltre, e' provvista di una uscita
+analogica  proporzionale al valore midi  relativo alla velocita'  di pressione  del
+tasto e di 4 uscite che replicano in forma diretta e negata gli LSB ed MSB  a monte
+del convertitore DA che possono essere usati in luogo di gate o segnali di control_
+lo verso i moduli del sintetizzatore.   Come si puo' notare, il circuito si basa su
+un microcontrollore ( Motorola 68HC711 ) in cui e' stato implementato uno specifico
+software di gestione.   Come risulta evidente, attraverso il collegamento di questa
+interfaccia con i moduli essenziali della tastiera si ottiene la completa funziona_
+lita' di conversione MIDI-C.V. per il controllo di oscillatori lineari v/f. 
+
+------------------------------------------------------------------------------------------
+-miditovc.txt-

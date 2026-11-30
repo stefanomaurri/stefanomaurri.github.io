@@ -1,0 +1,25 @@
+
+             SINTETIZZATORE ANALOGICO MODULARE - TASTIERA C.V. LINEARE
+
+Il file keyblk.jpg mostra il diagramma a blocchi relativo alla tastiera da me sviluppata.
+E' importante  notare  che svariate funzioni  "accessorie"  possono essere sacrificate a
+vantaggio  della semplicita' realizzativa  pur mantenendo le funzioni indispensabili.
+Infatti i circuiti relativi all'interfacciamento MIDI, quelli al VIBRATO, e al generatore
+di INVILUPPO interno, possono essere soppressi senza altre modifiche.
+Ecco le caratteristiche tecniche:
+
+CONVERSIONE lineare su 4 ottave + 1 tono.
+CONGELAMENTO attraverso latch sul dato relativo all'ultimo tasto premuto.
+GLISSATO selezionabile in 4 modalita' diverse.
+GENERATORE di inviluppo interno utilizzabile anche da unita' esterne.
+VIBRATO con controlli proporzionali sul ritardo dell'azionamento e della modulazione sulla
+        frequenza di intervento.
+INTERFACCIAMENTO midi che consente la guida della tastiera attraverso un collegamento midi
+                 standard. Questa interfaccia inoltre,rende disponibile l'uscita analogica
+                 relativa ai dati midi di  "velocita' pressione del tasto" e quattro  flag
+                 attivi per: "dato dispari", "dato pari",  "dato < 64", "dato > 64" che si
+                 riferiscono allo stato logico della porta "velocita' pressione del tasto"
+                 I suddetti flag possono essere utilizzati in luogo di "gate"  adatti alla
+                 connessione con svariati moduli del sintetizzatore.  
+------------------------------------------------------------------------------------------
+-keyblk.txt-

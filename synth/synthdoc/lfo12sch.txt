@@ -1,0 +1,20 @@
+
+                          - SINTETIZZATORE ANALOGICO MODULARE - 
+                      L.F.O. Voltage controlled, 4 fdo selezionabili
+
+NOTE
+Il file  lfo12sch.jpg  mostra  lo  schema elettrico dell' oscillatore a bassa frequenza
+equipaggiante i moduli LFO1-LFO2. L'oscillatore e' controllabile in tensione e fornisce
+, selezionabili da pannello comandi, le seguenti fdo:
+
+)Triangolare 50%
+)Dente di sega
+)Dente di sega invertito
+)Rettangolare 50%
+
+Sia l'ingresso di controllo, sia l'uscita di questo modulo  sono collegate alla matrice
+"controlli".     L'uscita rettangolare, inoltre e' collegata alla matrice "gate" e puo'
+essere usata per controllare gli ADSR oppure come clock per i moduli SAMPLE & HOLD.
+
+------------------------------------------------------------------------------------------
+-lfo12sch.txt-

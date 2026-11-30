@@ -1,0 +1,22 @@
+
+                         - SINTETIZZATORE ANALOGICO MODULARE - 
+                  EXTERNAL INPUT voltage controlled clipping limiter
+
+NOTE
+Il file exisch.jpg   mostra lo schema elettrico  del circuito che  equipaggia il modulo
+EXTERNAL INPUT.  Questa unita' consiste in uno stadio preamplificatore a forte guadagno
+in grado di normalizzare la ampiezza di sorgenti di segnale esterne anche molto deboli.  
+Inoltre, il modulo  EXTERNAL INPUT  e' provvisto di uno  squadratore ( distorsore ) con
+valore di soglia arbitrario e controllabile in tensione (matrice controlli).     Questa
+opportunita'  permette  di usare l'unita'  in luogo, ad es. ,  di sustain - compressore
+per chitarra elettrica.       Se si parte da un segnale povero di armoniche, lo si puo'
+arricchire opportunamente modulando l'ingresso di controllo CLIP.        Questo modulo,
+inoltre,  rende  disponibile  un  flag di  "GATE", attivo quando il segnale di ingresso
+supera un certo livello.  Questa funzione risulta utilissima se si vuol controllare, ad
+esempio, la partenza di un ADSR mediante un segnale audio proveniente dall'esterno.
+Il potenziometro ed il selettore GAIN, insieme, permettono di fissare il guadagno dello
+stadio, il comando CUT LEV determina i valori soglia del clipping operato sul segnale.
+Anche in  questo modulo , l'utilizzo dei connettori  di ingresso  sul pannello  esclude
+il collegamento alle relative linee di ingresso sulle matrici di programmazione. 
+------------------------------------------------------------------------------------------
+-exisch.txt-

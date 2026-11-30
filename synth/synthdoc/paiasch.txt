@@ -1,0 +1,77 @@
+
+                                   VCO LINEARE 4720
+
+Lo schema relativo a questo oscillatore contiene tutte le informazioni indispensabili
+per la sua realizzazione. Ecco, tradotta, riveduta a corretta, la procedura di
+calibrazione di questo VCO, progettato dalla Paia Electronics Inc.
+
+                                VCO 4720 - CALIBRAZIONE
+
+CALIBRAZIONE INIZIALE:
+
+I due parametri di maggior importanza negli oscillatori di questo tipo sono lo "zero 
+intercept" dell'oscillatore e la ampiezza massima della rampa.	Lo "zero intercept" e' 
+importante perche' senza la relazione di controllo tensione/frequenza che l'oscillatore 
+estrapola da Voltaggio =0,  Frequenza =0 esso non puo' rispettare la trasposizione 
+cromatica da una nota all' altra. La ampiezza della rampa deve essere molto prossima 
+a quella di progetto (in questo caso 4.5 volt) perche' la costruzione delle altre forme 
+d'onda e' legata a questa caratteristica.  Ampiezze maggiori o minori della rampa 
+possono causare problemi diversi incluso: fdo sinusoidale eccessivamente distorta o 
+inesistente, compressione od espansione dell' azione del pulse width modulator, 
+spegnimento dell' oscillatore alle alte frequenze e altro.  Nella procedura con 
+oscilloscopio, la ampiezza della rampa si tara semplicemente misurandola. Prima di 
+cominciare la procedura ruotare i controlli  "init pitch" e "init pw" sul pannello di 
+comando completamente in senso antiorario ed i 6 trimmers sul pcb in posizione 
+centrale.  La procedura di calibrazione inizia regolando l'integratore cosi che  con zero 
+corrente di ingresso non si abbiano oscillazioni in uscita.  Per questa regolazione il 
+sommatore e relativo convertitore tensione/corrente a monte dell'oscillatore devono 
+essere disabilitato per avere la certezza assoluta che nessuna corrente sia fornita 
+all'integratore.	Il modo piu' semplice di realizzare questa condizione e' quello di 
+fornire una tensione negativa ad uno degli ingressi di controllo.	Dall'ingresso di 
+controllo, rimuovere il positivo usato durante il rodaggio dell'oscillatore e applicare il 
+"-9Volt" della alimentazione.  A questo punto si puo' misurare la tensione alla uscita 
+dell'integratore (pin TP1 tra Q3 e Q5).  Utilizzare l' oscilloscopio accoppiato in 
+continua e riferito a gnd. Con R11 (INT TRIM) in posizione estrema TP1 assumera' un 
+valore di tensione fisso VA di circa -7volt. Ruotare R11 in senso opposto, il livello 
+della tensione salira' lentamente fino ad un livello di tensione superiore VB. Ruotare 
+lentamente R11 per stabilizzare la tensione su TP1 ad un valore intermedio della 
+escursione tra VA e VB. Non e' necessaria una totale stabilita': se durante 5 secondi di 
+osservazione la tensione non compie apprezzabili variazioni questa taratura e' da 
+considerarsi effettuata. Scollegare il terminale negativo dall'ingresso di controllo.  
+Applicare una moderata tensione (circa 1 volt) ad un ingresso del VCO e predisporre 
+l'ingresso verticale dell'oscilloscopio ad 1v/cm.  Connettere l'ingresso 
+dell'oscilloscopio su TP1 regolando triggering e base dei tempi per un oscillogramma 
+stabile.  Tarare R51 (RANGE) per ottenere una rampa di ampiezza 4.5 volt pp.  
+Spostare il probe dell'oscilloscopio sulla uscita triangolare dell'oscillatore e regolare 
+R49 (TRI SYM) cosi da "chiudere" la parte inferiore della fdo triangolare.  Si procede 
+collegando l'oscilloscopio alla uscita sinusoidale e regolando R21 (SINE SYM) per 
+ottenere una sinusoide piu' simmetrica possibile.  Spostare la sonda dell'oscilloscopio 
+sulla uscita rettangolare e ruotare R35 (PW TRIM) completamente in senso antiorario.  
+Portare GND  ad uno degli ingressi di modulazione e ruotare R35 in senso orario fino 
+a che siano visibili in oscilloscopio impulsi sempre piu' stretti.  Questo completa la 
+calibrazione iniziale del VCO 4720.
+
+SETTING ZERO:
+
+Questa parte della calibrazione non puo' essere effettuata con misure dirette ma solo 
+attraverso la connessione del VCO ad una tastiera gia' tarata e l'utilizzo di un 
+oscillatore campione in do medio (261.625 Hz). In alternativa alla tastiera e' possibile
+utilizzare due reference di tensione molto precisi che simulino i do estremi di una 
+tastiera a 4 ottave: 0.250 volt (do basso) e 4.000 volt (do alto). Come oscillatore 
+campione e' possibile usare la nota prodotta con un sintetizzatore gia' accordato.
+Collegare l'oscillatore campione e l'uscita sinusoidale del vco agli ingressi verticale
+e orizzontale dell'oscilloscopio per ottenere figure di Lissajous.
+
+     1)Collegare la tastiera ad un ingresso VCO
+
+     2)Premere il do piu' alto, regolare "init pitch"
+       per Lissajous 4X stabile.
+
+     3)Premere il do piu' basso, regolare R6 -"pitch zero"
+       per Lissajous X/4 stabile.
+
+     4)Se premendo il do piu' alto la figura (4X) e' stabile
+       la procedura termina, altrimenti ritornare al punto 2
+
+-----------------------------------------------------------------------------------------
+-paiasch.txt-

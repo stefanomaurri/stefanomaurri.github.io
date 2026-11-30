@@ -1,0 +1,23 @@
+
+                         - SINTETIZZATORE ANALOGICO MODULARE - 
+                               RING MODULATOR con LS025
+
+NOTE
+Il file ringsch.jpg  mostra lo schema elettrico  del ring modulator  che  equipaggia il 
+modulo RING MOD.   Oltre la regolazione della sensibilita' degli ingressi questa unita'
+e' dotata di un controllo che permette di dosare la quantita' di segnale non processato
+che raggiunge l'uscita.      Attraverso un opportuno selettore si puo' prelevare questo
+segnale da ciascuno dei due ingressi.     E' importante notare che, previa eliminazione
+dei condensatori di  disaccoppiamento , questo circuito  puo' funzionare  correttamente
+processando i livelli di tensione continua applicati ai suoi ingressi.   In questo caso
+il RM funziona come un VCA non invertente se si applica un segnale ad un ingresso ed un 
+valore di tensione positivo all'altro.      Nel caso quest'ultimo sia negativo il RM si
+comporta come un VCA inertente.    Il RM fornisce in uscita la somma e la differenza di
+ogni singolo segnale sinusoidale applicato ai suoi ingressi.     Applicando il medesimo
+segnale sinusoidale  su entrambi gli ingressi  in uscita  si otterra'  una sinusoide di
+frequenza e ampiezza doppie di quella entrante, sviluppata in campo positivo.     Se la
+fase dei segnali entranti  risulta in opposizione  il segnale uscente si sviluppera' in
+campo negativo.   In caso i segnali di ingresso risultino scorrelati il valor medio del
+segnale di uscita sara' pressoche' nullo.
+------------------------------------------------------------------------------------------
+-ringsch.txt-

@@ -1,0 +1,24 @@
+
+                        SINTETIZZATORE ANALOGICO MODULARE - VCA
+
+Il VCA raffigurato nello schema presenta l'ingresso di controllo collegato ad una linea di 
+uscita della matrice dei controlli.    L'ingresso e la uscita di segnale fanno invece capo 
+alle opportune terminazioni sulla matrice dei segnali.
+
+CALIBRAZIONE:
+La procedura  di  calibrazione  consiste  nel  regolare  il trimmer "gain" per il guadagno 
+richiesto (con il potenziometro "bias" al massimo).   Successivamente si regola "d.c.null"
+cosi' da eliminare sulla uscita ogni deriva in continua dovuta alla tensione di controllo.
+
+1)Connettere un segnale di 1 vpp sull'ingresso relativo.
+2)Portare il potenziometro "bias" al massimo.
+3)Regolare il trimmer "gain" per ottenere, in uscita, un segnale di 2 vpp
+4)Sconnettere il segnale di ingresso.
+5)Portare il potenziometro "bias" a 0 e il potenziometro "control" al massimo.
+6)Applicare, all'ingresso appropriato, una tensione di controllo rettangolare di circa 4 v
+  100 Hz (prelevandola, per esempio, da un LFO)
+7)Amplificando  l'uscita  del  VCA ruotare "d.c. null" fino a ridurre il piu' possibile il
+  segnale presente in uscita.  
+
+------------------------------------------------------------------------------------------
+-vcasch.txt-

@@ -1,0 +1,14 @@
+
+      PROGRAMMA VCOCNTL.EXE: CALCOLO DELLE TENSIONI DI CONTROLLO IN SCALA TEMPERATA
+                        PER OSCILLATORI A RISPOSTA LINEARE (v/f)
+
+Questo programma, che "gira" sotto DOS puo' essere utile  quando si presenta la necessita'
+di progettare o di tarare una tastiera analogica C.V. (v/f), quando si vuole verificare la
+risposta di un VCO v/f o anche solo per avere un riferimento sulla corrispondenza tra nota
+musicale e frequenza (Hz).
+VCOCNTL.EXE calcola  a 6 cifre significative le tensioni prima descritte,  partendo da una
+qualsiasi nota di riferimento di cui sia nota la tensione di controllo, per una estensione
+massima di 9 ottave.  I risultati del calcolo possono essere stampati su lpt1.
+         
+------------------------------------------------------------------------------------------
+-vcocntl.txt-

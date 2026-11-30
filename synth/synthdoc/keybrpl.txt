@@ -1,0 +1,78 @@
+
+             SINTETIZZATORE ANALOGICO MODULARE - PANNELLO COMANDI TASTIERA
+
+Il pannello comandi della tastiera di questo SAM, riprodotto nel file relativo, controlla
+le seguenti funzioni: 
+
+
+                                    PITCH CONTROL
+                 
+Gate:     Azzeramento della memoria di nota: la tensione di uscita (TU) si porta a 0.
+
+Tuning:   Controllo di accordo che agisce su TU per un equivalente di circa 4 semitoni.
+
+Glide:    Controllo del ritardo nel passaggio da una TU a quella successiva.
+
+Mode:     Modalita' di risposta alla pressione del tasto (per l'utilizzo con glide):
+          1)normale  * quando si preme un tasto TU passa da un valore ad un altro 
+                       con costante di tempo dipendente da glide (CTG).
+          2)gate-    * quando si preme un tasto TU passa istantaneamente al valore relativo,
+                       al rilascio del tasto TU tende a 0 con CTG.
+          3)trigger+ * quando si preme un tasto TU scende istantaneamente a 0 per poi
+                       risalire, con CTG al valore relativo all'ultimo tasto premuto.
+          4)trigger- * quando si preme un tasto TU sale istantaneamente al massimo valore
+                       per poi ridiscendere,con CTG al valore relativo all'ultimo tasto 
+                       premuto.
+
+                  
+                                    VIBRATO SWEEP
+
+Mod.:     Quantita' della modulazione applicata alla tensione TU (vibrato).
+
+Bias:     Profondita' del vibrato a tasto premuto
+
+Delay:    Pendenza dell'inviluppo con cui il vibrato passa da valore di bias
+          a valore massimo (aumento della profondita' di vibrato)
+
+Rev.:     Se attivo inverte la logica di modulazione, il valore di bias 
+          costituira' la profondita' massima del vibrato, al rilascio del 
+          tasto la profondita' calera' progressivamente fino a 0 con
+          pendenza dipendente da delay.  
+
+
+                                  VIBRATO FREQUENCY
+
+
+Mod.:     Frequenza della modulazione applicata alla tensione TU (vibrato).
+
+Bias:     Frequenza del vibrato a tasto premuto.
+
+Delay:    Pendenza dell'inviluppo con cui la frequenza di vibrato passa dal 
+          valore di bias al valore massimo (aumento della frequenza di vibrato).
+
+Rev.:     Se attivo inverte la logica di modulazione, il valore di bias 
+          costituira' la profondita' massima del vibrato, al rilascio del 
+          tasto la profondita' calera' progressivamente fino a 0 con
+          pendenza dipendente da delay.  
+
+
+                                  ENVELOPE
+
+
+Attack:   Tempo di attacco dell'inviluppo.
+
+Decay:    Tempo di decay e release dell'inviluppo.
+
+Sustain:  Tensione di sustain dell'inviluppo.
+
+Function: Funzione del generatore di inviluppo interno:
+          1)vsweep   * il gen. di inviluppo viene assunto come modulatore di profondita'
+                       del vibrato escludendo i controlli bias, delay e rev. di profondita'.
+          2)off      * l'inviluppo generato non viene usato per funzioni interne.
+                       
+          3)vfreq    * il gen. di inviluppo viene assunto come modulatore della frequenza
+                       del vibrato escludendo i controlli bias, delay e rev. di frequenza.
+          
+------------------------------------------------------------------------------------------
+-keybrpl.txt-
+                      

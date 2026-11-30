@@ -1,0 +1,15 @@
+
+                          - SINTETIZZATORE ANALOGICO MODULARE - 
+          L.F.O. Voltage controlled, 2 fdo selezionabili, duty cycle regolabile
+
+NOTE
+Il file  lfo3sch.jpg  mostra  lo  schema elettrico dell' oscillatore a bassa  frequenza
+equipaggiante il modulo LFO3.     L'oscillatore e' controllabile in tensione e fornisce
+, selezionabili da pannello comandi, le fdo TRIANGOLARE e RETTANGOLARE.   Il duty cycle
+delle fdo prodotte e' regolabile attraverso il relativo potenziometro.
+Sia l'ingresso di controllo, sia l'uscita di questo modulo  sono collegate alla matrice
+"controlli".     L'uscita rettangolare, inoltre e' collegata alla matrice "gate" e puo'
+essere usata per controllare gli ADSR oppure come clock per i moduli SAMPLE & HOLD.
+
+------------------------------------------------------------------------------------------
+-lfo3sch.txt-

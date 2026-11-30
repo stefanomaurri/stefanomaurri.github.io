@@ -1,0 +1,30 @@
+
+             SINTETIZZATORE ANALOGICO MODULARE - Unita' KEYBOARD PROGRAM
+             Sezione n. 2 di 3 : CONTROLLI DI OTTAVA/CONTROLLI DI ACCORDO
+
+Il file kpf2sch.jpg mostra la seconda parte dello schema elettrico relativo alla unità
+KEYBOARD PROGRAM.
+
+Le uscite di questa sezione sono le seguenti:
+
+OCT CNTL VCO1 :coppia di uscite di controllo ottava dirette alla scheda VCOAUX1
+OCT CNTL VCO2 :coppia di uscite di controllo ottava dirette alla scheda VCOAUX2
+OCT CNTL VCO3 :coppia di uscite di controllo ottava dirette alla scheda VCOAUX3
+
+CHORD CNTL VCO1: due uscite di controllo (pitch preset) dirette alla scheda VCOAUX1
+CHORD CNTL VCO2: quattro uscite di controllo(pitch preset) dirette alla scheda VCOAUX2
+CHORD CNTL VCO3: tre uscite di controllo (pitch preset) dirette alla scheda VCOAUX3
+
+I terminali di ingresso di questa sezione:
+
+PAR1:  bus a 4 bit che presenta il primo dato selezionato sul latch primario.
+PAR2:  bus a 4 bit che presenta il secondo dato selezionato sul latch primario.
+CHORD REV.: mediante questo ingresso di controllo (esterno) e' possibile invertire
+            la selezione di accordo da minore a maggiore o viceversa.
+
+Alimentazione:
+Questa sezione  come le altre componenti KP  e' alimentata  mediante una sorgente (15
+volt) con il negativo riferito al negativo (-9 Volt) dell' alimentatore principale. 
+
+------------------------------------------------------------------------------------------
+-kpf2sch.txt-

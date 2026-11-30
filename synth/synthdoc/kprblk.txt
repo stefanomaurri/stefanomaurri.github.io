@@ -1,0 +1,155 @@
+
+             SINTETIZZATORE ANALOGICO MODULARE - Unita' KEYBOARD PROGRAM
+
+Il file kprblk.jpg  mostra il diagramma a blocchi relativo alla unità KEYBOARD PROGRAM:
+logica di comando  delle UNITA' FUNZIONI AUSILIARIE PER VCO  (VCOAUX1-VCOAUX2-VCOAUX3).
+Attraverso KEYBOARD PROGRAM e' possibile controllare senza l'ausilio di cavetti un gran
+numero di funzioni  relative  agli  oscillatori  normalmente  collegati  alla tastiera.
+Per ciascun oscillatore  si puo' controllare ( in un ambito di 3 ottave )  l'ottava  di
+lavoro, inoltre  si puo' inviare in uscita  una o piu' delle 6 fdo uscenti dal medesimo
+utilizzando delle combinazioni presettate  oppure selezionando singolarmente  ogni fdo.
+E' possibile, poi, selezionare l'init pitch dei VCO all' UNISONO, in ACCORDO MAGGIORE ,
+in ACCORDO MINORE o in MANUALE, attivando così, per ciascun VCO il controllo RANGE  sul
+pannello comandi.  
+Il PRIMO DIGIT  del  display  visualizza  il  dato  relativo  al  CONTROLLO  DI OTTAVA.
+Il SECONDO DIGIT  del  display  visualizza  il dato relativo  al CONTROLLO  DI  ACCORDO
+e all' oscillatore di riferimento assunto dal CONTROLLO DI OTTAVA.
+Il TERZO DIGIT del display visualizza Il dato relativo al set di oscillatori  abilitati
+dalla selezione di preset delle fdo di uscita.
+Il QUARTO DIGIT  del  display  visualizza il dato relativo alle forme d'onda  abilitate 
+dalla selezione di preset delle fdo di uscita.
+Il tasto STEP seleziona il dato da modificare,identificato dal lampeggiamento del digit
+relativo.
+Il tasto OCT abilita o meno la funzione di CONTROLLO DI OTTAVA che, disabilitata, porta
+tutti i VCO in ottava centrale.
+
+Anche se non riportato in schema, le uscite di controllo relative alla ottava di lavoro
+e quelle relative alla selezione delle fdo  sono collegate a rispettivi led di segnala_
+zione sul pannello comandi, questo permette di avere una facile lettura  dello stato di
+ogni singolo controllo.
+
+                                      ALIMENTAZIONE
+
+E' importante notare che tutti i circuiti componenti questa unita'  sono alimentati da
+un alimentatore indipendente (15 Volt) la cui uscita  a potenziale minore (-Vkp) sara'
+connessa alla uscita negativa (-9 Volt) dell' alimentatore principale.          Questo
+accorgimento consente la corretta funzionalita'  degli interruttori analogici control_
+lati dalla unita'.  Essi, infatti, richiedono una tensione di controllo "off" negativa
+rispetto a massa.  
+
+                            SEGNALAZIONI E UTILIZZO DEI COMANDI:
+
+TASTO STEP:
+Sul display avanza di un passo la posizione del dato da modificare.  La posizione viene
+identificata attraverso il lampeggiamento del digit relativo.   Quando non si manifesta
+nessun lampeggiamento del display si e' in MODALITA' di PROGRAMMAZIONE ARBITRARIA delle
+FDO di uscita.
+
+TASTO OCT:
+Attiva e disattiva la opzione di CONTROLLO DI OTTAVA. Se disattivata tutti gli oscilla_
+tori si troveranno nella ottava MEDIA.
+
+
+DIGIT 1 : CONTROLLO DI OTTAVA
+---------------------------------------------------------------------+
+#  !   per DIGIT 2: 0-3  !   per DIGIT 2: 4-6  !   per DIGIT 2: 7-9  !
+   !  VCO1   VCO2   VCO3 !  VCO1   VCO2   VCO3 !  VCO1   VCO2   VCO3 !
+---+---------------------+---------------------+---------------------+
+0  !   L      L      L   !   L      L      L   !   L      L      L   !
+1  !   M      L      L   !   L      M      L   !   L      L      M   !
+2  !   M      M      L   !   L      M      M   !   M      L      M   !
+3  !   M      L      M   !   M      M      L   !   L      M      M   !
+4  !   M      H      L   !   L      M      H   !   H      L      M   !
+5  !   M      L      H   !   H      M      L   !   L      H      M   !
+6  !   M      H      M   !   M      M      H   !   H      M      M   !
+7  !   M      M      H   !   H      M      M   !   M      H      M   !
+8  !   M      H      H   !   H      M      H   !   H      H      M   !
+9  !   H      H      H   !   H      H      H   !   H      H      H   !
+----------------------------------------------------------------------
+L = Ottava Bassa   M = Ottava Media   H = Ottava Alta                !
+----------------------------------------------------------------------        
+ 
+
+DIGIT 2: CONTROLLO DI ACCORDO + VCO RIF. OTTAVA
+-----------------------------------------------+
+#  !   ACCORDO dei VCO   !  VCO di riferimento !
+   !                     ! programma di ottava !
+---+---------------------+---------------------+ 
+0  !   Manuale           !   VCO 1             !
+1  !   Unisono           !   VCO 1             !
+2  !   Maggiore          !   VCO 1             !
+3  !   Minore            !   VCO 1             !
+4  !   Unisono           !   VCO 2             !
+5  !   Maggiore          !   VCO 2             !
+6  !   Minore            !   VCO 2             !
+7  !   Unisono           !   VCO 3             !
+8  !   Maggiore          !   VCO 3             !
+9  !   Minore            !   VCO 3             !
+-----------------------------------------------+ 
+
+
+DIGIT 3 : OSCILLATORI ABILITATI IN PRESET MODE e
+          RICHIAMO MODALITA' DI SELEZIONE ARBITRARIA
+-----------------------------------------------+
+#  !    VCO ABILITATO    ! PROGRAMMAZIONE  FDO !
+   !    (preset mode)    ! MODALITA' ARBITRARIA!
+---+---------------------+---------------------+
+0  !  Nessuno            !                     !
+1  !  VCO1               !                     !
+2  !  VCO2               !                     !
+3  !  VCO3               !                     !
+4  !  VCO1 + VCO2        !                     !
+5  !  VCO1 + VCO2 + VCO3 !                     !
+6  !  Nessuno (*)        !   per VCO1 (°)      !
+7  !  Nessuno (*)        !   per VCO2 (°)      !
+8  !  Nessuno (*)        !   per VCO3 (°)      !
+9  !  Nessuno            !                     !
+-----------------------------------------------+
+(*):Le fdo in uscita sono quelle programmate in!
+    modalità arbitraria.                       !
+(°):L'attivazione delle singole FDO si effettua!
+    quando la tastiera numerica non modifica i !
+    dati visualizzati (vedi tabella A)         !
+-----------------------------------------------+
+
+
+DIGIT 4 : SELEZIONE FORME D'ONDA IN PRESET MODE
+-------------------------+
+#  !    FDO ABILITATE    !
+---+---------------------+
+0  ! Nessuna             !
+1  ! Sine                !
+2  ! Tri                 !
+3  ! Ramp                !
+4  ! Pulse               !
+5  ! Count2              !
+6  ! Count4              !
+7  ! Pulse+Count2        !
+8  ! Pulse+Count4        !
+9  ! Pulse+Count2+Count4 !
+--------------------------
+ 
+
+PROCEDURA ATTIVAZIONE / DISATTIVAZIONE DELLE FDO DI USCITA IN MODALITA' ARBITRARIA
+Si dispone il DIGIT n.3 per la programmazione delle uscite di uno dei 3 VCO.
+(6=VCO1; 7=VCO2; 8=VCO3) e con il pulsante STEP si porta l'indice di programmazione in
+posizione neutra (nessun digit del display lampeggia). Premendo i tasti numerici da 0 a 6
+si possono così attivare / disattivare le fdo relative al VCO selezionato.(vedi Tabella A)
+-------------------------+
+#  !    Effetto          !
+---+---------------------+
+0  ! Disattiva tutto     !
+1  ! Attiva Sine         !
+2  ! Attiva Tri          !
+3  ! Attiva Ramp         !
+4  ! Attiva Pulse        !
+5  ! Attiva Count2       !
+6  ! Attiva Count4       !
+7  ! -                   !
+8  ! -                   !
+9  ! -                   !
+-------------------------+
+Tabella A
+
+------------------------------------------------------------------------------------------
+-kprblk.txt-

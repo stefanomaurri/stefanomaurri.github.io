@@ -1,0 +1,16 @@
+
+                         - SINTETIZZATORE ANALOGICO MODULARE - 
+                       Unita' di uscita - Modulazione panoramica
+
+NOTE
+Il file outusch.jpg  mostra lo schema elettrico dei circuiti che equipaggiano il modulo 
+OUNIT.     Questo modulo invia sulla uscita stereo del sintetizzatore i segnali immessi
+sulle righe A, B, PM ed EFX della matrice segnali.    I canali A e B vengono inviati in
+uscita con la possibilita' di PAN-POT manuale attraverso i relativi potenziometri.   Il
+canale PM dispone di un ingresso  di modulazione panoramica   proveniente dalla matrice
+controlli e che permette il controllo in tensione sul panpottaggio del segnale.      Il
+canale EFX costituisce la mandata effetti da inviare ad una unita' multieffetto esterna
+la cui uscita (stereo) viene  miscelata a valle del potenziometro Master.
+
+-------------------------------------------------------------------------------------------
+-outusch.txt-

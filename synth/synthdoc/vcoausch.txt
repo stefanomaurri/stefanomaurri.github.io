@@ -1,0 +1,42 @@
+
+      SINTETIZZATORE ANALOGICO MODULARE - UNITA' FUNZIONI AUSILIARIE PER VCO 4720
+
+Questo circuito non e' essenziale per il funzionamento dei VCO ma integra le prestazioni
+dei VCO1,VCO2 e VCO3 realizzando le funzioni che seguono.
+
+1)Init Pitch pre-regolato:
+          Quando si voglia controllare il VCO tramite tastiera ed in batteria con
+          altri VCO simili questa opzione permette di selezionare fino a 3 init 
+          pitch (IP) diversi pre-regolati piu' uno comandabile da pannello.
+          Si comanda la selezione attraverso una logica di controllo (esterna)
+          che permettera' di guidare istantaneamente gli oscillatori all'unisono,
+          in accordo maggiore, in accordo minore o in controllo manuale.
+          
+2)Selezione ottava:
+          Questa opzione permette di selezionare una, tra 3 ottave di lavoro del VCO
+          in questione, cosi' da estendere virtualmente di due ottave la tastiera
+          in input all'oscillatore.  Inoltre permette, sempre attraverso la logica
+          di controllo, il funzionamento degli oscillatori in batteria su ottave
+          diverse pur con la medesima tensione di controllo.
+
+3)Divisori di frequenza:
+          Attraverso una doppia divisione per 2 della fdo rettangolare vengono
+          rese disponibili le relative uscite a frequenza f/2 e f/4 .
+
+4)Selezione fdo di uscita:
+          Permette di selezionare una o piu' fdo provenienti dal VCO e dai
+          divisori inviandole in uscita (alla matrice di programmazione segnali).
+
+Anche questa opzione si appoggia sulla logica di controllo esterna (keyboard
+program) che permette, attraverso un tastierino numerico ed un display il comando
+rapido e completo di tutte le funzioni elencate.
+
+In questo schema, inoltre, e' compreso lo stadio MIXER, esterno alle unita' VCOAUX e
+che e' preposto ad inviare verso la matrice segnali le uscite fdo miscelate in due
+soli gruppi:
+
+VCOT che integra tutte le fdo generate direttamente dai 3 VCO (sine,tri, ramp, pulse)
+DIVT che integra tutte le fdo generate attraverso i contatori (f/2 e f/4)
+         
+------------------------------------------------------------------------------------------
+-vcoausch.txt- rev.B

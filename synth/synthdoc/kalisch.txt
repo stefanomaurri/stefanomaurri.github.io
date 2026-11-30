@@ -1,0 +1,9 @@
+
+                        SINTETIZZATORE ANALOGICO MODULARE - TASTIERA
+
+                                 ALIMENTATORE - Schema elettrico
+
+Il file kalisch.jpg mostra lo schema elettrico dell'alimentatore della tastiera. 
+
+------------------------------------------------------------------------------------------
+-kalisch.txt-

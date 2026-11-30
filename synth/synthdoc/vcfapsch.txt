@@ -1,0 +1,28 @@
+
+                         - SINTETIZZATORE ANALOGICO MODULARE - 
+                            V.C.F. Cauer/Phase shift/High
+
+NOTE
+Il file vcfapsch.jpg  mostra lo schema elettrico del filtro multifunzione equipaggiante 
+il modulo VCF3.  Sono possibili tre diverse modalita' di filtraggio selezionabili medi_
+ante commutatore sul pannello comandi.      L'applicativo originale di IC1 prevede, per
+una corretta compensazione  termica del componente, che il resistore  collegato tra pin
+7 e gnd sia da 1 Kohm 1% 3600 ppm (tempco).      Non necessitando di elevata stabilita'
+termica sul controllo del filtro  e' possibile utilizzare a questo proposito  un comune 
+resistore 1 Kohm 5%.        Per le capacita' presenti all'interno delle celle di filtro
+(2200 pF) e' preferibile utilizzare condensatori in poliestere di buona qualita'.
+
+CALIBRAZIONE
+Posizionare i trimmers RV1 e RV2 a meta' corsa, i comandi di Cutoff e Control al minimo
+, il selettore Mode su High e il potenziometro Inp.Lev. al massimo.        Collegare in
+ingresso una sorgente di rumore bianco di ampiezza 1 vpp e regolare RV1 per ottenere in
+uscita la stessa ampiezza (amplificazione in banda=1).
+Collegare un livello di tensione di 3.5 V. sull'ingresso di controllo  e posizionare il
+comando Control al massimo.
+Regolare il trimmer VR2  fino a far "scomparire"  acusticamente  il segnale  in uscita,
+in questo modo la sensibilita' sull'ingresso di controllo e' sufficiente per portare il
+filtro, con una tensione di controllo intermedia, su una  frequenza di lavoro al di la'
+dei limiti dell'udibile.
+
+------------------------------------------------------------------------------------------
+-vcfapsch.txt-

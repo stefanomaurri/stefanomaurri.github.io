@@ -1,0 +1,20 @@
+
+                        SINTETIZZATORE ANALOGICO MODULARE - TASTIERA
+
+                                 VIBRATO - Schema elettrico
+
+Il file vibsch.jpg mostra lo schema elettrico della suddetta unita'. 
+
+CALIBRAZIONE:
+Predisporre  il potenziometro Freq.Bias  a fine corsa e collegare la sonda dell' oscillo_
+pio al cursore del trimmer T1.      Regolare T1 per uno smorzamento simmetrico dei picchi
+della fdo triangolare prodotta dal vco.
+Portare il potenziometro Sweep control a 0 (lato pin 7 di IC2)e collegare il voltmetro al
+suo cursore.   Regolare T3 per una lettura di 6.46v.
+Collegare il voltmetro alla uscita (punto Vb) e regolare T4 per una lettura di 11.84v
+Il trimmer T2 va regolato per ottenere, sul pin 1 di IC2,  una fdo con valor medio pari a
+6.46v.
+Le funzioni dei comandi operativi sulla unita' vibrato sono elencate  nel file keybrpl.txt
+relativo alla descrizione del pannello comandi della tastiera. 
+------------------------------------------------------------------------------------------
+-vibsch.txt-

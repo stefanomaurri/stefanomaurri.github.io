@@ -1,0 +1,32 @@
+
+             SINTETIZZATORE ANALOGICO MODULARE - V.C.F. PASSA-BASSO
+
+Il file vcflpsch.jpg mostra lo schema elettrico del filtro passa-basso che equipaggia i 
+moduli VCF1 e VCF2.  E' preferibile utilizzare, per quanto riguarda  ogni singola cella
+di filtro, coppie di transistors selezionati ( Q4 = Q5, Q6 = Q7 ecc.).  Per le capaita'
+utilizzate all'interno delle celle di filtro  e' preferibile utilizzare condensatori in
+poliestere di buona qualita'.
+
+CALIBRAZIONE
+Posizionare i comandi di Enfasi e di Cutoff al minimo, Inp.Lev. in posizione centrale.
+Collegare in ingresso una sorgente di rumore bianco.
+Regolare il trimmer"cntl zero"per portare l'uscita appena sotto la soglia di udibilita'.
+Regolare il potenziometro cutoff per situare f0 in piena banda audio(intorno ai 500 Hz).
+Togliere il segnale di ingresso e portare il potenziometro Inp.Lev. al minimo.
+Portare il comando enphasis a 3/4 della sua corsa.
+Regolare il trimmer "risonanza" per portare l'oscillatore alla soglia della risonanza.
+
+NOTE
+Quando portato in risonanza, questo filtro produce una sinusoide di discreta qualita'.
+In questo caso, puo' essere adoperato come un VCO sinusoidale.   Va considerato pero',
+che la relazione v-f non segue un andamento lineare e quindi,controllando da tastiera,
+la frequenza di uscita non rispetta il distacco cromatico in scala temperata.
+Un altra interessante caratteristica  consiste nel comportamento a brusche variazioni
+della tensione di controllo quando il filtro si trova alla soglia della risonanza: si
+generano oscillazioni smorzate le cui caratteristiche dipendono dal livello assoluto 
+della tensione di controllo, dalla variazione relativa tra gradini di tensione succes_
+sivi e dalla posizione del comando di enfasi oltre che, naturalmente, dalla posizione
+del comando "Control".  
+
+------------------------------------------------------------------------------------------
+-vcflpsch.txt-

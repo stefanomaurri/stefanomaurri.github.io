@@ -1,0 +1,24 @@
+
+                         - SINTETIZZATORE ANALOGICO MODULARE - 
+                     Unita' divisori e selezione fdo per VCO4/VCO5
+
+NOTE
+Il file vcodvsch.jpg  mostra lo schema elettrico dei circuiti che equipaggiano i moduli 
+VCODIV4 VCODIV5.      Questa unita' effettua la divisione per 2, 3 e 4 sul segnale pro_
+dotto dal VCO ad essa collegato.    Inoltre viene effettuata la preamplificazione della
+della fdo selezionata sul VCO.   I segnali uscenti dai divisori, selezionati attraverso
+i relativi selettori  sono resi disponibili sulla uscite div4/5 della matrice segnali o
+possono essere prelevati singolarmente sul pannello comandi del relativo oscillatore.
+
+Ecco la descrizione delle connessioni sul pannello comandi dei VCO4 e VCO5:
+
+I)    Ingresso VCO: L'uso di questo jack esclude l'uso della linea di accesso dalla ma_
+      trice controlli.
+PWM)  Shape cntl: Ingresso di modulazione della simmetria sulla fdo rettangolare. L'uso
+      di questo jack esclude l'uso della linea di accesso dalla matrice controlli.
+M)    Uscita fdo selezionata
+2)    Uscita divisore per 2
+3)    Uscita divisore per 3
+4)    Uscita divisore per 4
+-------------------------------------------------------------------------------------------
+-vcodvsch.txt-

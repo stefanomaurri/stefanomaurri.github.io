@@ -1,0 +1,18 @@
+
+             SINTETIZZATORE ANALOGICO MODULARE - CARATTERISTICHE GENERALI
+
+Il file synthblk.jpg mostra il diagramma a blocchi relativo a questo sintetizzatore,
+che è composto di 31 moduli Control-Voltage (C.V.) ed una tastiera comprendente una 
+interfaccia midi in.  La interconnessione tra i vari moduli si realizza mediante tre
+matrici a incroci.  La matrice dei segnali e quella dei controlli presentano su ogni
+singola linea di uscita un sommatore resistivo mentre la matrice dei gate, che 
+seleziona la distribuzione di segnali di tipo logico gestisce ogni singola linea 
+di uscita come una wired-or cablata.  Il SAM e' provvisto di una uscita stereofonica
+nella quale il segnale uscente è distribuito sui due canali dal modulo di uscita.
+Generalmente, la ampiezza dei segnali uscenti dai vari moduli, puo' arrivare a 1 Vpp
+mentre le uscite di controllo variano tra 0 e 5 Volt circa.  Nel file di testo
+relativo alla riproduzione del pannello dei comandi sono compresi l'elenco e le
+funzioni dei moduli installati. 
+    
+------------------------------------------------------------------------------------------
+-synthblk.txt-

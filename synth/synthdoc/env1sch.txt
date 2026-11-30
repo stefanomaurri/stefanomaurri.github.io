@@ -1,0 +1,18 @@
+
+                          - SINTETIZZATORE ANALOGICO MODULARE - 
+                            A.D.S.R. 4 parametri con SSM2055
+
+NOTE
+Il file  env1sch.jpg  mostra lo  schema elettrico del generatore di inviluppo contenuto
+all'interno del modulo ENV1.     Anche se questa opzione non e' utilizzata, il circuito
+integrato impiegato (SSM2055) permette il controllo in tensione di tutti i parametri di
+inviluppo connettendo i punti AC, DC, SC, RC a rispettive tensioni di controllo anziche
+al positivo di alimentazione.
+L'ingresso "gate" del dispositivo proviene dalla matrice "gate" e da un comando manuale
+su pannello.  Come per tutti gli ingressi dei moduli l'uso del jack di ingresso esclude
+l'utilizzo della matrice di programmazione relativa.
+L'uscita di inviluppo  e' resa disponibile  sia sul pannello comandi  che sulla matrice
+"controlli". Il valore della tensione di uscita e' compreso tra 0 e 5.5 volt. 
+
+------------------------------------------------------------------------------------------
+-env1sch.txt-

@@ -1,0 +1,27 @@
+
+             SINTETIZZATORE ANALOGICO MODULARE - Unita' KEYBOARD PROGRAM
+        Sezione n. 1 di 3 : LATCH PRIMARIO/TASTIERA NUMERICA/LATCH SECONDARIO
+
+Il file kpf1sch.jpg  mostra la prima parte  dello schema  elettrico relativo alla unità
+KEYBOARD PROGRAM.
+
+Le uscite di questa sezione sono le seguenti:
+
+PAR1:  bus a 4 bit che definisce il primo dato selezionato sul latch primario.
+PAR2:  bus a 4 bit che definisce il secondo dato selezionato sul latch primario.
+PAR3:  bus a 4 bit che definisce il terzo dato selezionato sul latch primario.
+PAR1:  bus a 4 bit che definisce il quarto dato selezionato sul latch primario.
+SAR :  bus a 18 bit che definisce la impostazione arbitraria dei controlli di fdo.
+SD1-4: Uscite di identificazione dell'indice di programmazione dato.
+
+I terminali di ingresso di questa sezione:
+
+D#3 6/7/8:    tre  flag  attivi  rispettivamente per la presenza dei dati 6, 7, 8  sul
+              terzo parametro introdotto nel latch primario (terzo digit).
+
+Alimentazione:
+Questa sezione  come le altre componenti KP  e' alimentata  mediante una sorgente (15
+volt) con il negativo riferito al negativo (-9 Volt) dell' alimentatore principale. 
+
+------------------------------------------------------------------------------------------
+-kpf1sch.txt-

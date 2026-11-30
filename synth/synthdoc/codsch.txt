@@ -1,0 +1,19 @@
+
+                   SINTETIZZATORE ANALOGICO MODULARE - TASTIERA
+
+            CODIFICA DI OTTAVA - CODIFICA DI NOTA - GATE/STROBE - LATCH
+
+Il file codsch.jpg mostra gli schemi elettrici delle suddette unita'. Le modalita' di 
+collegamento di ognuna sono illustrate nella sezione riguardante  lo schema a blocchi
+della tastiera.
+
+FUNZIONE DEI MODULI:
+Ogni volta che un tasto viene premuto le unita' CODIFICA DI NOTA e CODIFICA DI OTTAVA
+presentano all'ingresso del LATCH i dati relativi.  Contemporaneamente l'unita' GATE/
+STROBE provvede ad inviare un impulso di strobe all'ingresso "clock" del LATCH.    In
+questo modo l'uscita del latch presenta i dati codificati anche dopo il rilascio,fino
+a quando non sara' premuto un altro tasto.    Il pulsante "gate" dell'unita' LATCH e'
+situato sul pannello comandi e, resettando il latch azzera l'uscita della tastiera.
+
+------------------------------------------------------------------------------------------
+-codsch.txt-

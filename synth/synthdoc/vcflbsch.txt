@@ -1,0 +1,11 @@
+
+             SINTETIZZATORE ANALOGICO MODULARE - V.C.F. LOW/BAND PASS
+
+Il file  vcflpsch.jpg  mostra lo schema elettrico del filtro passa-basso/banda  relativo 
+al modulo VCF4. La risposta di questo filtro, del tipo a variabile di stato, puo' essere
+selezionata da passa-basso a passa-banda mediante potenziometro.
+Anche  in  questo modulo , l'utilizzo dei connettori  di ingresso  sul pannello  esclude
+il collegamento alle relative linee di ingresso sulle matrici di programmazione. 
+
+------------------------------------------------------------------------------------------
+-vcflbsch.txt-

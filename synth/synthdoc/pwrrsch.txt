@@ -1,0 +1,16 @@
+
+                         - SINTETIZZATORE ANALOGICO MODULARE - 
+                                     Alimentatore
+
+NOTE
+Il file pwrrsch.jpg   mostra lo schema elettrico  dell'alimentatore del sintetizzatore.
+Ecco le tensioni fornite:
++/- 9 Volt  Alimentazione duale principale, utilizzata per la gran parte dei moduli.
++   6 Volt  Questa sorgente  e' realizzata mediante un alimentatore da 15 Volt riferito
+            alla uscita negativa della alimentazione principale ed e' riservata ad ali_
+            mentare la unita' Keyboard program.
++/-15 Volt  Alimentazione duale secondaria, utilizzata per i moduli VCO6, VCF3, VCF4.
++   3 Volt  Questa e' una tensione di riferimento  disponibile per la polarizzazione di
+            ingressi sulla matrice dei controlli.
+-------------------------------------------------------------------------------------------
+-pwrrsch.txt-

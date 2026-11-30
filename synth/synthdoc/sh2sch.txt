@@ -1,0 +1,50 @@
+
+                         - SINTETIZZATORE ANALOGICO MODULARE - 
+                               Modulo SAMPLE & HOLD SH2
+
+NOTE
+Il file sh2sch.jpg  mostra lo schema elettrico dei circuiti che  equipaggiano il modulo 
+SH2.    Oltre al Sample & Hold, questo modulo include un generatore di rumore collegato 
+al suo ingresso che consente la generazione di valori di tensione casuali. E' possibile
+utilizzare la connessione di ingresso sul pannello per campionare altri segnali.     Il
+SH2  e' provvisto  di un convertitore esponenziale  sulla uscita inviata  alla  matrice
+controlli.   In caso si desideri utilizzare  l'uscita lineare  e' necessario prelevarla
+da pannello, utilizzando la connessione "L".  Il timing della unita' viene prelevato da 
+un oscillatore collegato ad un divisore per 2. L'assetto delle connessioni alla matrice
+GATE permette di selezionare un timing di campionamento dall'esterno anche dimezzandone
+la frequenza.     Permette inoltre di condividere l'uso dell'oscillatore e del divisore
+interni con altri moduli del synth.    Il selettore S1 introduce o meno il divisore nel
+circuito di clock.
+Ecco la descrizione delle connessioni sul pannello comandi:
+
+I)Ingresso campionatore: l'uso di questo jack esclude l'uso della noise source interna.
+X)Ingresso clock: permette  l'utilizzo  di un  clock  esterno  eliminando l'oscillatore
+  interno,  il  divisore  resta comunque utilizzabile perche' la connessione e' a monte
+  del medesimo.  Questo ingresso e' presente anche nella matrice di GATE.
+O)Uscita clock: e' la copia del segnale di timing inviato al S&H. A valle del divisore,
+  questa uscita e' presente anche nella matrice di GATE.
+L)Uscita lineare S&H: Uscita LINEARE del campionatore.
+E)Uscita esponenziale S&H: Uscita ESPONENZIALE del campionatore.
+
+ 
+		       	SCHEMA A BLOCCHI DELLA UNITA'
+
+
+   --------------------------            -------------------------
+   |                         |           |                        |
+   |      NOISE SOURCE       +-----------+     SAMPLE & HOLD      +--------o OUT
+   |                         |           |                        |
+   ---------------------------           -----------------+--------
+                                                          |
+                                                          |
+                                                          |
+                                                          |
+   ----------------      -----------------      ----------+----
+   |               |     |                |     |              |
+   |  OSCILLATORE  +-----+    DIVISORE    +-----+  DERIVATORE  |
+   |               |     |                |     |              |
+   -----------------     ------------------     ----------------
+
+
+-------------------------------------------------------------------------------------------
+-sh2sch.txt-

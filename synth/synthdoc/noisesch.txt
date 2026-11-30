@@ -1,0 +1,9 @@
+
+                   SINTETIZZATORE ANALOGICO MODULARE - NOISE Source
+
+Il file  noisesch.jpg mostra lo schema elettrico  del generatore di rumore  bianco e rosa
+relativo al modulo NOISE.   Sono disponibili singolarmente i due tipi di rumore, ciascuno
+controllabile in ampiezza attraverso un proprio potenziometro.
+
+------------------------------------------------------------------------------------------
+-noisesch.txt-

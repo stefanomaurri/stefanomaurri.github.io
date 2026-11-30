@@ -1,0 +1,52 @@
+
+                         - SINTETIZZATORE ANALOGICO MODULARE - 
+                               Modulo SAMPLE & HOLD SH1
+
+NOTE
+Il file sh1sch.jpg  mostra lo schema elettrico dei circuiti che  equipaggiano il modulo 
+SH1.    Il timing del SH1 , mediante connessione da effettuare sulla matrice GATE, puo' 
+essere prelevato dall' oscillatore di clock interno, che  e' controllabile in tensione.
+Inoltre, questo modulo include una unita' "random gate" che, ad ogni fronte di ingresso
+risponde in uscita con un livello logico casuale.      Questa uscita fornisce quindi un
+treno di impulsi in fase con il clock di ingresso e di  durata minima uguale al periodo
+del suddetto clock.  Questo segnale, presente sulla matrice GATE,(linea AUX)puo' essere
+utilizzato p.es. per inviare gates non ciclici  ai generatori di inviluppo  o semplice_
+mente per controllare un filtro o un vca.      Il SH1  e' provvisto  di un convertitore
+esponenziale di uscita.      E' possibile selezionare la modalita' di conversione sulla
+uscita inviata alla matrice controlli  mediante l'apposito selettore (L=Lineare ; E=Es_
+ponenziale.     La uscita lineare e' comunque sempre disponibile sul connettore "L" del
+pannello comandi.  L'assetto delle connessioni alla matrice GATE permette di connettere
+un timing di campionamento dall'esterno  oppure di condividere l'uso  di quello interno
+con altri moduli del synth.   
+Ecco la descrizione delle connessioni sul pannello comandi:
+
+I)Ingresso campionatore:l'uso di questo jack esclude l'uso della linea di accesso dalla
+  matrice controlli.
+C)C.V. clock: Ingresso di controllo della frequenza dell'oscillatore di clock interno.
+O)Uscita clock: Uscita dell'oscillatore di clock interno.
+L)Uscita lineare S&H: Uscita LINEARE del campionatore.
+D)Uscita random gate.
+
+ 
+		       	SCHEMA A BLOCCHI DELLA UNITA'
+
+
+   --------------------------    DR OUT  --------------------------
+   |                         |     |     |                        | 
+   |      RANDOM GATE        +-----+     |     SAMPLE & HOLD      +--------o OUT
+   |                         |           |                        |          SH1
+   ------------+--------------           -----------------+--------
+               |                                          |
+               +------------------------------------------|
+                                                          |
+                                                          |
+                         -----------------      ----------+----
+                         |                |     |              |
+              C.V. +-----+ OSCILLATORE    |     |  DERIVATORE  |
+               IN        |                |     |              |
+                         --------+---------     --------+-------
+                                 |                      |
+                                 +                      +
+                                OUT                 CLOCK IN
+-------------------------------------------------------------------------------------------
+-sh1sch.txt-

@@ -1,0 +1,18 @@
+
+                          - SINTETIZZATORE ANALOGICO MODULARE - 
+                            A.D. 2 parametri GATED/TRIGGERED
+
+NOTE
+Il file  env34sch.jpg  mostra lo schema elettrico del generatore di inviluppo contenuto
+all'interno deI moduli ENV3-ENV4.    Questo tipo di envelope generator e' orientato per
+essere utilizzato con stimoli ciclici o randomici.       Utilizzato in modalita' "Gate"
+l'ampiezza e la durata dell'inviluppo generato dipendono dalla larghezza  dell' impulso 
+di controllo.  Quando invece si seleziona la modalita' "Trig" per ogni fronte di salita
+viene prodotto un inviluppo triangolare di ampiezza e durata  indipendenti  dal tipo di
+stimolo.  Questo rende molto pratica la realizzazione di sequenze di inviluppi identici
+partendo da stimoli qualsiasi.
+L'uscita di inviluppo  e' resa disponibile  sia sul pannello comandi  che sulla matrice
+"controlli". Il valore della tensione di uscita e' compreso tra 0 e 5.5 volt. 
+
+------------------------------------------------------------------------------------------
+-env34sch.txt-

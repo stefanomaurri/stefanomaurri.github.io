@@ -1,0 +1,22 @@
+
+                   SINTETIZZATORE ANALOGICO MODULARE - TASTIERA
+
+ DECODIFICATORE - CONVERTITORE IN SCALA TEMPERATA - CONVERTITORE DI OTTAVA/GLISSATO
+
+Il file decsch.jpg mostra gli schemi elettrici delle suddette unita'. Le modalita' di 
+collegamento di ognuna sono illustrate nella sezione riguardante  lo schema a blocchi
+della tastiera.
+
+FUNZIONE DEI MODULI:
+Il dato presente sul latch raggiunge l'unita' di DECODIFICA la cui tensione di alimen_
+tazione e' fornita dalla unita' di vibrato. Se questa non e' presente l'alimentazione
+dell'unita' sara' collegata alla sorgente principale (12v).   Le uscite relative alle
+note raggiungono il CONVERTITORE IN SCALA TEMPERATA, preposto a generare i livelli di
+tensione adatti a "costruire" il controllo relativo alla ottava piu' alta.La completa
+estensione del controllo alle tre ottave inferiori e' fornita dal CONVERTITORE DI OT_
+TAVA attraverso i  suoi partitori di tensione controllati dal codice di ottava.    Le
+funzioni di GLISSATO vengono svolte all'interno del convertitore di ottava con quattro
+modalita' diverse, che sono descritte nel file keybrpl.txt, relativo alla descrizione
+dei comandi della tastiera. 
+------------------------------------------------------------------------------------------
+-decsch.txt-

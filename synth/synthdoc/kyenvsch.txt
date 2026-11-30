@@ -1,0 +1,18 @@
+
+                   SINTETIZZATORE ANALOGICO MODULARE - TASTIERA
+
+                   GENERATORE DI INVILUPPO: ADSR A TRE PARAMETRI 
+
+Il file kyenvsch.jpg mostra lo schema elettrico della suddetta unita'.   Si tratta di
+un generatore di inviluppi in cui il tempo di Release e' uguale a quello di Decay. In
+realta' i parametri controllabili sono i classici 4(ADSR), ma D ed R sono controllati
+dal medesimo comando.   Questo ADSR e' adibito alla modulazione di profondita' del vi_
+brato oppure a quella di frequenza (sempre del vibrato), inoltre,  grazie al collega_ 
+mento della sua uscita sulla matrice a incroci dei controlli, puo' essere utilizzato
+per controllare ogni altro circuito del sinth.
+Questo semplice  ADSR  potrebbe essere utilizzato  con discreti risultati  anche per
+impieghi generali.      In questo caso potrebbe essere utile modificare lo stadio di
+ingresso in uno stadio "a scatto", collegando il pin 2 dell'LM324 anziche' all'uscita,
+ad una tensione di circa 1 volt.
+------------------------------------------------------------------------------------------
+-kyenvsch.txt-
