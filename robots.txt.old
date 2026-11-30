@@ -1,8 +1,0 @@
-User-agent: *
-Disallow: /
-Allow: /index.html
-Allow: /synth
-Allow: /ses2017
-Allow: /espietton
-
-Sitemap: http://black-cloud.freecluster.eu/synth/sitemap.txt
