@@ -1,57 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url>
-	<loc>https://stefanomaurri.github.io/</loc>
-	<lastmod>2026-11-30</lastmod>
-	<changefreq>weekly</changefreq>
-	<priority>0.6</priority>
-</url>
-<url>
-	<loc>https://stefanomaurri.github.io/synth/</loc>
-	<lastmod>2026-11-30</lastmod>
-	<changefreq>weekly</changefreq>
-	<priority>1.0</priority>
-</url>
-<url>
-	<loc>https://stefanomaurri.github.io/espietton/hyt/espietton.html</loc>
-	<lastmod>2026-11-30</lastmod>
-	<changefreq>monthly</changefreq>
-	<priority>0.8</priority>
-</url>
-<url>
-	<loc>https://stefanomaurri.github.io/ses2017/</loc>
-	<lastmod>2026-11-30</lastmod>
-	<changefreq>monthly</changefreq>
-	<priority>0.8</priority>
-</url>
-<url>
-	<loc>https://stefanomaurri.github.io/synth/pms/pms.html</loc>
-	<lastmod>2026-11-30</lastmod>
-	<changefreq>monthly</changefreq>
-	<priority>0.9</priority>
-</url>
-<url>
-	<loc>https://stefanomaurri.github.io/synth/shifter/shifter.html</loc>
-	<lastmod>2026-11-30</lastmod>
-	<changefreq>monthly</changefreq>
-	<priority>0.9</priority>
-</url>
-<url>
-	<loc>https://stefanomaurri.github.io/synth/tunoise/tunoise.html</loc>
-	<lastmod>2026-11-30</lastmod>
-	<changefreq>monthly</changefreq>
-	<priority>0.9</priority>
-</url>
-<url>
-	<loc>https://stefanomaurri.github.io/synth/vco/vco.html</loc>
-	<lastmod>2026-11-30</lastmod>
-	<changefreq>monthly</changefreq>
-	<priority>0.9</priority>
-</url>
-<url>
-	<loc>https://stefanomaurri.github.io/synth/wavefolder/wavefolder.html</loc>
-	<lastmod>2026-11-30</lastmod>
-	<changefreq>monthly</changefreq>
-	<priority>0.9</priority>
-</url>
+  <url>
+    <loc>https://stefanomaurri.github.io/</loc>
+  </url>
+  <url>
+    <loc>https://stefanomaurri.github.io/synth/</loc>
+  </url>
+  <url>
+    <loc>https://stefanomaurri.github.io/espietton/hyt/espietton.html</loc>
+  </url>
+  <url>
+    <loc>https://stefanomaurri.github.io/ses2017/</loc>
+  </url>
+  <url>
+    <loc>https://stefanomaurri.github.io/synth/pms/pms.html</loc>
+  </url>
+  <url>
+    <loc>https://stefanomaurri.github.io/synth/shifter/shifter.html</loc>
+  </url>
+  <url>
+    <loc>https://stefanomaurri.github.io/synth/tunoise/tunoise.html</loc>
+  </url>
+  <url>
+    <loc>https://stefanomaurri.github.io/synth/vco/vco.html</loc>
+  </url>
+  <url>
+    <loc>https://stefanomaurri.github.io/synth/wavefolder/wavefolder.html</loc>
+  </url>
 </urlset>
